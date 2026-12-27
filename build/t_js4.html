@@ -1,0 +1,172 @@
+<script>
+"use strict";
+/* ============ SIMULATION ============ */
+function tagM(){ return '<span class="tag m">' + L('مقاس','measured') + '</span>'; }
+function tagP(){ return '<span class="tag p">' + L('متوقع','projected') + '</span>'; }
+function simRow(label, val, tag, unit){
+  return '<div class="simrow"><span>' + label + ' ' + (tag||'') + '</span><span class="v">' + val + (unit||'') + '</span></div>';
+}
+function fml(s){ return '<div class="fml" dir="ltr">' + esc(s) + '</div>'; }
+
+function renderSim(){
+  var h = '';
+  h += '<h2>' + L('المحاكاة', 'Simulation') + '</h2>';
+  h += '<p class="lead">' + L('أربع محاكاكات، كل واحدة تطبع صيغتها بأرقامها، وتوسم كل ناتج بأنه مقاس من البيانات أو متوقع من نموذج، وتحسب الاتجاه العكسي من هدف.',
+    'Four simulations. Each prints its formula with real numbers, tags every output as measured from the data or projected by a model, and computes the reverse direction from a target.') + '</p>';
+
+  /* --- Sim A: BAREC-X sentence length <-> level --- */
+  h += '<div class="card" id="simA"><h3 style="margin-top:0">' + L('١) طول الجملة والمستوى في بارك-إكس', '1) Sentence length and level in BAREC-X') + '</h3>';
+  h += '<div class="inp"><label for="saL">' + L('المستوى', 'Level') + '</label><input id="saL" type="number" min="1" max="19" step="1" value="12">' +
+    '<label for="saW">' + L('أو عدد الكلمات', 'or word count') + '</label><input id="saW" type="number" min="1" max="120" step="1" value="20">' +
+    '<button type="button" class="primary" id="saGo">' + L('احسب', 'Compute') + '</button></div>';
+  h += '<div id="saOut"></div>';
+  h += exp('sim-a', {
+    what: 'يحوّل بين مستوى الجملة وطولها باستخدام خط انحدار مرسوم على 1793 جملة.',
+    analogy: 'مثل تحويل الدرجة إلى علامة: العلاقة تقريبية وتصلح للتقدير لا للحكم النهائي.',
+    where: 'خط المربعات الصغرى المحسوب من المستوى وعدد الكلمات في annotations.parquet: ' + 'words = ' + nf(X.ols_words.a, 4) + ' + ' + nf(X.ols_words.b, 4) + ' × level.',
+    why: 'لأنه يسمح بسؤال «كم كلمة يحتاج نص من هذا المستوى» والعكس، مع إظهار أن النموذج يفسر ' + nf(100*X.ols_words.r2,1) + '٪ من التباين فقط.'
+  }, {
+    what: 'Converts between a sentence level and its length using a regression line fitted on 1793 sentences.',
+    analogy: 'Like converting a grade to a mark: the relation is approximate and good for estimating, not for a verdict.',
+    where: 'Least-squares line fitted on level and word count in annotations.parquet: words = ' + nf(X.ols_words.a, 4) + ' + ' + nf(X.ols_words.b, 4) + ' × level.',
+    why: 'It lets you ask how many words a text at a level needs and the reverse, while showing the model explains only ' + nf(100*X.ols_words.r2,1) + '% of variance.'
+  }) + '</div>';
+
+  /* --- Sim B: document length <-> level --- */
+  h += '<div class="card" id="simB"><h3 style="margin-top:0">' + L('٢) طول المستند ومستواه في المدونة', '2) Document length and level in the corpus') + '</h3>';
+  h += '<div class="inp"><label for="sbL">' + L('المستوى', 'Level') + '</label><input id="sbL" type="number" min="1" max="19" step="1" value="14">' +
+    '<label for="sbW">' + L('أو عدد الكلمات', 'or word count') + '</label><input id="sbW" type="number" min="10" max="4000" step="10" value="600">' +
+    '<button type="button" class="primary" id="sbGo">' + L('احسب', 'Compute') + '</button></div>';
+  h += '<div id="sbOut"></div>';
+  h += exp('sim-b', {
+    what: 'يحوّل بين مستوى المستند وطوله بالكلمات في مدونة المسابقة.',
+    analogy: 'مثل تقدير حجم كتاب من صعوبته: العلاقة موجودة لكن كتاب صغير قد يكون أصعب من مجلد.',
+    where: 'خط انحدار على 1922 مستندًا: ' + 'words = ' + nf(D.ols_words.a, 2) + ' + ' + nf(D.ols_words.b, 2) + ' × level، بمعامل تحديد ' + nf(D.ols_words.r2, 4) + '.',
+    why: 'لأن الطول في المدونة يفسر ' + nf(100*D.ols_words.r2,1) + '٪ فقط من المستوى، والمحاكاة تُظهر ضعف هذا المؤشر بدل إخفائه.'
+  }, {
+    what: 'Converts between a document level and its length in words for the shared-task corpus.',
+    analogy: 'Estimating a book\'s size from its difficulty: the relation exists, but a short book can be harder than a large one.',
+    where: 'Regression on 1922 documents: words = ' + nf(D.ols_words.a, 2) + ' + ' + nf(D.ols_words.b, 2) + ' × level, R² = ' + nf(D.ols_words.r2, 4) + '.',
+    why: 'Length explains only ' + nf(100*D.ols_words.r2,1) + '% of level here, and the simulation shows that weakness instead of hiding it.'
+  }) + '</div>';
+
+  /* --- Sim C: reading time --- */
+  h += '<div class="card" id="simC"><h3 style="margin-top:0">' + L('٣) زمن القراءة وميزانية الدقائق', '3) Reading time and a minutes budget') + '</h3>';
+  h += '<div class="inp"><label for="scW">' + L('عدد الكلمات', 'Words') + '</label><input id="scW" type="number" min="10" max="5000" step="10" value="' + D.words_median + '">' +
+    '<label for="scV">' + L('سرعة القراءة (كلمة/دقيقة)', 'Reading speed (words/min)') + '</label><input id="scV" type="number" min="40" max="400" step="10" value="150">' +
+    '<label for="scM">' + L('أو ميزانية دقائق', 'or minutes budget') + '</label><input id="scM" type="number" min="1" max="600" step="1" value="10">' +
+    '<button type="button" class="primary" id="scGo">' + L('احسب', 'Compute') + '</button></div>';
+  h += '<div id="scOut"></div>';
+  h += exp('sim-c', {
+    what: 'يحسب زمن قراءة نص من طوله وسرعة قراءة مفترضة، ثم يعكس الاتجاه من ميزانية دقائق إلى أقصى طول ومستواه المتوقع.',
+    analogy: 'مثل حساب زمن رحلة من المسافة والسرعة: النتيجة تعتمد كليًا على السرعة التي تفترضها.',
+    where: 'الطول من البيانات (وسيط المستند ' + nf(D.words_median) + ' كلمة)، وسرعة القراءة افتراض خارجي (150 كلمة/دقيقة افتراضيًا) وليس مقاسًا من هذه الملفات.',
+    why: 'لأن تخطيط درس أو اختبار يحتاج زمنًا، ويجب أن يعرف القارئ أن الزمن متوقع من افتراض لا من قياس.'
+  }, {
+    what: 'Computes reading time from length and an assumed reading speed, then reverses from a minutes budget to a maximum length and its projected level.',
+    analogy: 'Estimating a journey from distance and speed: the result depends entirely on the speed you assume.',
+    where: 'Length comes from the data (median document ' + nf(D.words_median) + ' words); reading speed is an outside assumption (150 words/min by default), not measured from these files.',
+    why: 'Lesson or exam planning needs time, and the reader must know the time is projected from an assumption, not measured.'
+  }) + '</div>';
+
+  /* --- Sim D: corpus mix --- */
+  h += '<div class="card" id="simD"><h3 style="margin-top:0">' + L('٤) خلط فئات القراءة وأثره على متوسط الصعوبة', '4) Readership mix and mean difficulty') + '</h3>';
+  h += '<div class="inp"><label for="sdF">' + L('تأسيسي ٪', 'Foundational %') + '</label><input id="sdF" type="number" min="0" max="100" step="1" value="' + nf(D.class_share.Foundational, 0) + '">' +
+    '<label for="sdA">' + L('متقدم ٪', 'Advanced %') + '</label><input id="sdA" type="number" min="0" max="100" step="1" value="' + nf(D.class_share.Advanced, 0) + '">' +
+    '<label for="sdS">' + L('تخصصي ٪', 'Specialized %') + '</label><input id="sdS" type="number" min="0" max="100" step="1" value="' + nf(D.class_share.Specialized, 0) + '">' +
+    '<label for="sdT">' + L('هدف المتوسط', 'Target mean') + '</label><input id="sdT" type="number" min="1" max="19" step="0.1" value="14">' +
+    '<button type="button" class="primary" id="sdGo">' + L('احسب', 'Compute') + '</button></div>';
+  h += '<div id="sdOut"></div>';
+  h += exp('sim-d', {
+    what: 'يحسب متوسط مستوى مجموعة مستندات من نسبة كل فئة قراءة فيها، ثم يعكس الاتجاه ليبحث عن النسبة التي تحقق متوسطًا مستهدفًا.',
+    analogy: 'مثل خلط ثلاث درجات من الشاي للحصول على لون معين: النسب تحدد الناتج.',
+    where: 'متوسطات الفئات من البيانات: تأسيسي ' + nf(D.class_mean_level.Foundational) + '، متقدم ' + nf(D.class_mean_level.Advanced) + '، تخصصي ' + nf(D.class_mean_level.Specialized) + '.',
+    why: 'لأنه يجيب عن سؤال عملي: كم نصًا تأسيسيًا أحتاج لأخفض متوسط صعوبة مجموعة إلى مستوى معين؟'
+  }, {
+    what: 'Computes the mean level of a document set from the share of each readership class, then reverses to find the share that hits a target mean.',
+    analogy: 'Blending three teas to reach a colour: the proportions decide the result.',
+    where: 'Class means from the data: foundational ' + nf(D.class_mean_level.Foundational) + ', advanced ' + nf(D.class_mean_level.Advanced) + ', specialized ' + nf(D.class_mean_level.Specialized) + '.',
+    why: 'It answers a practical question: how many foundational texts are needed to bring a set\'s mean difficulty down to a target?'
+  }) + '</div>';
+
+  $('#s-sim').innerHTML = h;
+  $('#saGo').onclick = simA; $('#sbGo').onclick = simB; $('#scGo').onclick = simC; $('#sdGo').onclick = simD;
+  simA(); simB(); simC(); simD();
+}
+
+function num(sel){ var v = parseFloat($(sel).value); return isNaN(v) ? 0 : v; }
+
+function simA(){
+  var lv = Math.min(19, Math.max(1, Math.round(num('#saL'))));
+  var projW = X.ols_words.a + X.ols_words.b * lv;
+  var meas = X.per_level_words[String(lv)];
+  var measTxt = meas && meas.mean !== null ? nf(meas.mean) + ' ' + L('كلمة (متوسط ' + nf(meas.n) + ' جملة)', 'words (mean of ' + nf(meas.n) + ' sentences)') : '—';
+  var w = Math.max(1, num('#saW'));
+  var projL = (w - X.ols_words.a) / X.ols_words.b;
+  var projLc = Math.min(19, Math.max(1, projL));
+  var h = simRow(L('المستوى المدخل', 'Input level'), nf(lv), tagM());
+  h += simRow(L('متوسط الكلمات المقاس في هذا المستوى', 'Measured mean words at this level'), measTxt, tagM());
+  h += simRow(L('الكلمات المتوقعة من النموذج', 'Words projected by the model'), nf(projW), tagP(), ' ' + L('كلمة','words'));
+  h += fml('words = ' + nf(X.ols_words.a, 4) + ' + ' + nf(X.ols_words.b, 4) + ' × ' + nf(lv) + ' = ' + nf(projW));
+  h += simRow(L('العكس: ' + nf(w) + ' كلمة ← المستوى المتوقع', 'Reverse: ' + nf(w) + ' words → projected level'), nf(projLc), tagP());
+  h += fml('level = (' + nf(w) + ' − (' + nf(X.ols_words.a, 4) + ')) ÷ ' + nf(X.ols_words.b, 4) + ' = ' + nf(projLc));
+  h += '<div class="note" style="margin-top:8px">' + L('الفرق بين المقاس والمتوقع عند هذا المستوى: ' + nf(projW - (meas && meas.mean ? meas.mean : 0)) + ' كلمة. النموذج يفسر ' + nf(100*X.ols_words.r2,1) + '٪ من التباين فقط، فلا تُستخدم النتيجة كحكم على جملة بعينها.',
+    'Gap between measured and projected at this level: ' + nf(projW - (meas && meas.mean ? meas.mean : 0)) + ' words. The model explains only ' + nf(100*X.ols_words.r2,1) + '% of variance, so the result is not a verdict on any single sentence.') + '</div>';
+  $('#saOut').innerHTML = h;
+}
+function simB(){
+  var lv = Math.min(19, Math.max(1, Math.round(num('#sbL'))));
+  var projW = D.ols_words.a + D.ols_words.b * lv;
+  var meas = D.per_level_words[String(lv)];
+  var measTxt = meas && meas.mean !== null ? nf(meas.mean) + ' ' + L('كلمة (متوسط ' + nf(meas.n) + ' مستند)', 'words (mean of ' + nf(meas.n) + ' documents)') : L('لا مستندات في هذا المستوى','no documents at this level');
+  var w = Math.max(10, num('#sbW'));
+  var projL = (w - D.ols_words.a) / D.ols_words.b;
+  var projLc = Math.min(19, Math.max(1, projL));
+  var h = simRow(L('المستوى المدخل', 'Input level'), nf(lv), tagM());
+  h += simRow(L('متوسط الكلمات المقاس', 'Measured mean words'), measTxt, tagM());
+  h += simRow(L('الكلمات المتوقعة', 'Projected words'), nf(projW), tagP(), ' ' + L('كلمة','words'));
+  h += fml('words = ' + nf(D.ols_words.a, 2) + ' + ' + nf(D.ols_words.b, 2) + ' × ' + nf(lv) + ' = ' + nf(projW));
+  h += simRow(L('العكس: ' + nf(w) + ' كلمة ← المستوى المتوقع', 'Reverse: ' + nf(w) + ' words → projected level'), nf(projLc), tagP());
+  h += fml('level = (' + nf(w) + ' − (' + nf(D.ols_words.a, 2) + ')) ÷ ' + nf(D.ols_words.b, 2) + ' = ' + nf(projLc));
+  h += '<div class="note" style="margin-top:8px">' + L('معامل التحديد ' + nf(D.ols_words.r2, 4) + ' أي أن الطول يفسر ' + nf(100*D.ols_words.r2,1) + '٪ من المستوى. مستند قصير جدًا يمكن أن يعطي مستوى متوقعًا منخفضًا وهو صعب فعلًا.',
+    'R² = ' + nf(D.ols_words.r2, 4) + ', so length explains ' + nf(100*D.ols_words.r2,1) + '% of level. A very short document can project a low level while being genuinely hard.') + '</div>';
+  $('#sbOut').innerHTML = h;
+}
+function simC(){
+  var w = Math.max(10, num('#scW')), v = Math.max(40, num('#scV')), mins = Math.max(1, num('#scM'));
+  var t = w / v;
+  var maxW = mins * v;
+  var projL = Math.min(19, Math.max(1, (maxW - D.ols_words.a) / D.ols_words.b));
+  var h = simRow(L('الزمن المتوقع لـ ' + nf(w) + ' كلمة عند ' + nf(v) + ' كلمة/دقيقة', 'Projected time for ' + nf(w) + ' words at ' + nf(v) + ' wpm'), nf(t, 2), tagP(), ' ' + L('دقيقة','min'));
+  h += fml('minutes = ' + nf(w) + ' ÷ ' + nf(v) + ' = ' + nf(t, 3));
+  h += simRow(L('العكس: أقصى كلمات في ' + nf(mins) + ' دقيقة', 'Reverse: maximum words in ' + nf(mins) + ' minutes'), nf(maxW), tagP(), ' ' + L('كلمة','words'));
+  h += fml('words = ' + nf(mins) + ' × ' + nf(v) + ' = ' + nf(maxW));
+  h += simRow(L('المستوى المتوقع لطول كهذا', 'Projected level for that length'), nf(projL), tagP());
+  h += fml('level = (' + nf(maxW) + ' − (' + nf(D.ols_words.a, 2) + ')) ÷ ' + nf(D.ols_words.b, 2) + ' = ' + nf(projL));
+  h += simRow(L('الوسيط المقاس لطول المستند', 'Measured median document length'), nf(D.words_median) + ' ' + L('كلمة','words'), tagM());
+  h += '<div class="note" style="margin-top:8px">' + L('سرعة القراءة ' + nf(v) + ' كلمة/دقيقة افتراض خارجي لم يُقس من هذه الملفات؛ غيّرها لترى أثرها. الزمن كله متوقع لا مقاس.',
+    'The speed of ' + nf(v) + ' wpm is an outside assumption not measured from these files; change it to see its effect. All times are projected, not measured.') + '</div>';
+  $('#scOut').innerHTML = h;
+}
+function simD(){
+  var f = Math.max(0, num('#sdF')), a = Math.max(0, num('#sdA')), s = Math.max(0, num('#sdS'));
+  var tot = f + a + s || 1;
+  var pf = f/tot, pa = a/tot, ps = s/tot;
+  var mF = D.class_mean_level.Foundational, mA = D.class_mean_level.Advanced, mS = D.class_mean_level.Specialized;
+  var mean = pf*mF + pa*mA + ps*mS;
+  var target = num('#sdT');
+  // reverse: hold advanced:specialized ratio, solve for foundational share
+  var restShare = pa + ps;
+  var restMean = restShare > 0 ? (pa*mA + ps*mS)/restShare : (mA+mS)/2;
+  var needF = (target - restMean) / (mF - restMean);
+  needF = Math.min(1, Math.max(0, needF));
+  var h = simRow(L('المتوسط المتوقع للخليط', 'Projected mean of the mix'), nf(mean), tagP());
+  h += fml('mean = ' + nf(pf*100, 1) + '% × ' + nf(mF) + ' + ' + nf(pa*100, 1) + '% × ' + nf(mA) + ' + ' + nf(ps*100, 1) + '% × ' + nf(mS) + ' = ' + nf(mean));
+  h += simRow(L('المتوسط المقاس للمدونة كما هي', 'Measured mean of the corpus as published'), nf(D.mean_level), tagM());
+  h += simRow(L('نصيب التأسيسي المطلوب للوصول إلى ' + nf(target), 'Foundational share needed to reach ' + nf(target)), nf(needF*100, 1) + '٪', tagP());
+  h += fml('foundational = (' + nf(target) + ' − ' + nf(restMean) + ') ÷ (' + nf(mF) + ' − ' + nf(restMean) + ') = ' + nf(needF*100, 1) + '%');
+  h += '<div class="note" style="margin-top:8px">' + L('الحساب العكسي يفترض ثبات نسبة المتقدم إلى التخصصي داخل الباقي. لو كان الهدف أقل من متوسط الفئتين الأخريين فلن يكفي أي نصيب من التأسيسي، ولو كان أعلى من متوسط التأسيسي فالنتيجة صفر.',
+    'The reverse calculation holds the advanced-to-specialized ratio fixed inside the remainder. If the target is below the mean of the other two classes no foundational share suffices, and if it is above the foundational mean the answer is zero.') + '</div>';
+  $('#sdOut').innerHTML = h;
+}
+</script>

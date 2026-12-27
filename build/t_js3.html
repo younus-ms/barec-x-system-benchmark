@@ -1,0 +1,101 @@
+<script>
+"use strict";
+/* ============ COMPARISON ============ */
+function renderCompare(){
+  var h = '';
+  h += '<h2>' + L('المقارنة', 'Comparison') + '</h2>';
+  h += '<p class="lead">' + L('أولًا: الأنظمة الثلاثة على المهمة نفسها. ثانيًا: المجموعتان النصيتان اللتان تأتي منهما البيانات.',
+    'First the three systems on the same task. Then the two text sets the data comes from.') + '</p>';
+  h += '<h3>' + L('الأنظمة الثلاثة على المهمة نفسها', 'The three systems on the same task') + '</h3>';
+  var rows = [
+    [L('التطابق التام ٪','exact match %'), 'x.systems.gpt.exact', X.systems.gpt.exact, 'x.systems.gemini.exact', X.systems.gemini.exact, 'x.systems.rule_based.exact', X.systems.rule_based.exact],
+    [L('تطابق البُعد ٪','dimension match %'), 'x.systems.gpt.category', X.systems.gpt.category, 'x.systems.gemini.category', X.systems.gemini.category, 'x.systems.rule_based.category', X.systems.rule_based.category],
+    [L('تشابه جاكارد ٪','Jaccard %'), 'x.systems.gpt.jaccard', X.systems.gpt.jaccard, 'x.systems.gemini.jaccard', X.systems.gemini.jaccard, 'x.systems.rule_based.jaccard', X.systems.rule_based.jaccard],
+    [L('أسباب لكل جملة','reasons per sentence'), 'x.systems.gpt.labels_mean', X.systems.gpt.labels_mean, 'x.systems.gemini.labels_mean', X.systems.gemini.labels_mean, 'x.systems.rule_based.labels_mean', X.systems.rule_based.labels_mean],
+    [L('جمل بتطابق تام','sentences exactly right'), 'x.systems.gpt.exact_n', X.systems.gpt.exact_n, 'a.n.gem', Math.round(X.systems.gemini.exact * X.n / 100), 'a.n.rule', Math.round(X.systems.rule_based.exact * X.n / 100)]
+  ];
+  h += '<div class="card"><table><thead><tr><th>' + L('المقياس','measure') + '</th><th class="num">GPT-5.5</th><th class="num">Gemini-3-Flash</th><th class="num">' + L('القاعدي','rule-based') + '</th></tr></thead><tbody>';
+  rows.forEach(function(r){
+    h += '<tr><td>' + r[0] + '</td>' +
+      '<td class="num"><span data-fig="' + r[1] + '" data-v="' + r[2] + '">' + nf(r[2]) + '</span></td>' +
+      '<td class="num"><span data-fig="' + r[3] + '" data-v="' + r[4] + '">' + nf(r[4]) + '</span></td>' +
+      '<td class="num"><span data-fig="' + r[5] + '" data-v="' + r[6] + '">' + nf(r[6]) + '</span></td></tr>';
+  });
+  h += '</tbody></table>' + exp('cmp-sys', {
+    what: 'أربعة مقاييس وأربعة أعداد لنفس المهمة: أي نظام يقترب من شرح البشر أكثر.',
+    analogy: 'مثل مقارنة ثلاثة مصححين لنفس الامتحان: واحد يصيب العلامة الكاملة، وآخر يقترب، وثالث يعرف الموضوع ويخطئ التفصيل.',
+    where: 'ملفات الأنظمة الثلاثة مقابل ملف الذهب، بنفس تعريف التطابق في كل صف.',
+    why: 'لأن كل مقياس يقول شيئًا مختلفًا: النظام قد يتصدر التطابق التام ويخسر في التشابه الجزئي، والعكس.'
+  }, {
+    what: 'Four measures and four counts on the same task: which system comes closest to the human explanation.',
+    analogy: 'Three markers on one exam: one nails it, one comes close, one knows the topic and misses the detail.',
+    where: 'The three system files against the gold file, with the same match definition on every row.',
+    why: 'Each measure says something different: a system can lead on exact match and lose on partial overlap, or the reverse.'
+  }) + '</div>';
+
+  var dims = [['spelling','الإملاء','spelling'],['word_count','عدد الكلمات','word count'],['morphology','الصرف','morphology'],['syntax','التركيب','syntax'],['vocabulary','المفردات','vocabulary'],['content','المحتوى','content']];
+  h += '<h3>' + L('الدقة حسب بُعد السبب', 'Accuracy by reason dimension') + '</h3>';
+  h += '<figure>' + barsGrouped(dims.map(function(d){ return L(d[1], d[2]); }), SYSK.map(function(k){
+      return {name: sysName(k), cls: SYSC[k], values: dims.map(function(d){ return X.systems[k].per_dim[d[0]]; })};
+    }), {h:300, label:'accuracy by dimension'}) +
+    '<figcaption>' + L('نسبة الجمل التي طابقت فيها أكواد ذلك البُعد الذهب، على كل المستويات.',
+      'Share of sentences where that dimension\'s codes matched gold, across all levels.') + '</figcaption>' +
+    exp('cmp-dim', {
+      what: 'كم يصيب كل نظام في كل نوع من أنواع الصعوبة على حدة.',
+      analogy: 'مثل طبيب يعرف تشخيص القلب ويخطئ في تشخيص الجلد: المهارة تتفاوت بالمجال.',
+      where: 'مقارنة أكواد كل بُعد في ملفات الأنظمة بأكواد الذهب، جملة بجملة.',
+      why: 'لأن المتوسط العام يخفي بُعدًا واحدًا يخطئ فيه الجميع، وهو المكان الأول للإصلاح.'
+    }, {
+      what: 'How well each system does on each kind of difficulty separately.',
+      analogy: 'A doctor strong on hearts and weak on skin: skill varies by domain.',
+      where: 'Comparing each dimension\'s codes in the system files with gold, sentence by sentence.',
+      why: 'An overall average hides one dimension everyone misses, which is the first place to fix.'
+    }) + '</figure>';
+  h += '<div class="card"><h3 style="margin-top:0">' + L('أين يخطئ كل نظام: البُعد المضاف والمحذوف', 'Where each system errs: dimensions added and dropped') + '</h3>' + tableOf(
+    [L('النظام','system'), L('جمل اختلفت','sentences differing'), L('أكثر بُعد مضاف','most added'), L('أكثر بُعد محذوف','most dropped')],
+    SYSK.map(function(k){
+      return [sysName(k), nf(CF[k].differs),
+        (CF[k].added[0] ? L(dimAr(CF[k].added[0][0]), CF[k].added[0][0]) + ' (' + nf(CF[k].added[0][1]) + ')' : '—'),
+        (CF[k].dropped[0] ? L(dimAr(CF[k].dropped[0][0]), CF[k].dropped[0][0]) + ' (' + nf(CF[k].dropped[0][1]) + ')' : '—')];
+    })) + '</div>';
+
+  h += '<h3>' + L('المجموعتان: الوحدة والتداخل', 'The two sets: unit and overlap') + '</h3>';
+  h += '<div class="grid g4">' +
+    kpi('c.overlap_sentences', C.overlap_sentences, L('جملة من بارك-إكس داخل المدونة', 'BAREC-X sentences inside the corpus'), L('من ' + nf(X.distinct_sentences) + ' نصًا فريدًا', 'of ' + nf(X.distinct_sentences) + ' distinct texts')) +
+    kpi('c.docs_with_overlap', C.docs_with_overlap, L('مستندًا يحتوي جملة مشروحة', 'documents holding an explained sentence'), pc(C.docs_with_overlap_share) + ' ' + L('من المدونة','of the corpus')) +
+    kpi('c.multi_hit_n', C.multi_hit_n, L('مستندًا فيه جملتان مشروحتان أو أكثر', 'documents with two or more explained sentences'), L('عليها اختُبرت قاعدة «أصعب جملة»', 'the test bed for the hardest-sentence rule')) +
+    kpi('c.doc_eq_max', C.doc_eq_max, L('مستندًا مستواه = أصعب جملة مشروحة', 'documents whose level equals their hardest explained sentence'), pc(C.doc_eq_max_share) + ' ' + L('من المختبرة','of those tested')) +
+    '</div>';
+  h += '<div class="card"><table><thead><tr><th>' + L('المقياس','measure') + '</th><th class="num">' + L('بارك-إكس','BAREC-X') + '</th><th class="num">' + L('المدونة','corpus') + '</th></tr></thead><tbody>';
+  [
+    [L('الوحدة','unit'), L('جملة','sentence'), L('مستند','document')],
+    [L('العدد','count'), nf(X.n), nf(D.n)],
+    [L('متوسط المستوى','mean level'), '<span data-fig="x.mean_level" data-v="' + X.mean_level + '">' + nf(X.mean_level) + '</span>', '<span data-fig="d.mean_level" data-v="' + D.mean_level + '">' + nf(D.mean_level) + '</span>'],
+    [L('المستويات الحاضرة','levels present'), nf(X.n_levels_present) + ' / 19', nf(D.levels_present.length) + ' / 19'],
+    [L('نصيب ≤ 9','share ≤ 9'), '<span data-fig="c.x_share_low" data-v="' + C.x_share_low + '">' + pc(C.x_share_low) + '</span>', '<span data-fig="c.d_share_low" data-v="' + C.d_share_low + '">' + pc(C.d_share_low) + '</span>'],
+    [L('إجمالي الكلمات','total words'), nf(X.words_total), nf(D.words_total)],
+    [L('متوسط الطول','mean length'), nf(X.words_mean) + ' ' + L('كلمة','words'), nf(D.words_mean) + ' ' + L('كلمة','words')],
+    [L('التدريب ٪','train share %'), '—', '<span data-fig="d.split_share.train" data-v="' + D.split_share.train + '">' + pc(D.split_share.train) + '</span>']
+  ].slice(1).forEach(function(r){ h += '<tr><td>' + r[0] + '</td><td class="num">' + r[1] + '</td><td class="num">' + r[2] + '</td></tr>'; });
+  h += '</tbody></table></div>';
+  h += '<div class="note" style="margin-top:10px">' + L('قاعدة «مستوى المستند = أصعب جملة فيه» لا يمكن إثباتها من هذه الملفات، لأن الجمل غير المشروحة قد تكون أصعب. الذي تحققناه أن مستوى المستند لم يقل عن أصعب جملة مشروحة في أي مستند من ' + nf(C.multi_hit_n) + ' (صفر مخالفة)، وأنه يعلو عليها بمتوسط ' + nf(C.level_gap_mean) + ' مستوى. هذا توافق مع القاعدة لا إثبات لها.',
+    'The rule "document level = its hardest sentence" cannot be proven from these files, since unlabelled sentences may be harder. What we verified is that no document among the ' + nf(C.multi_hit_n) + ' tested sits below its hardest explained sentence (zero violations), and that documents sit ' + nf(C.level_gap_mean) + ' levels above it on average. That is consistency, not proof.') + '</div>';
+  h += exp('cmp-overlap', {
+    what: 'كم من نصوص مجموعة الشرح يظهر حرفيًا داخل مستندات المدونة، وكم مستندًا يتصل بها.',
+    analogy: 'مثل أن تجد فقرات من كتاب تمارين داخل كتاب القراءة المدرسي: المجموعتان ليستا منفصلتين.',
+    where: 'مطابقة نصية حرفية بين ' + nf(X.distinct_sentences) + ' نصًا فريدًا و' + nf(D.n) + ' مستندًا، مع حصر كل ظهور.',
+    why: 'لأن من يدرب على إحداهما ويختبر على الأخرى قد يختبر على نص رآه، وهذا يضخم النتائج.'
+  }, {
+    what: 'How much of the explanation set appears verbatim inside corpus documents, and how many documents connect to it.',
+    analogy: 'Finding exercise-book paragraphs inside the school reader: the two sets are not separate.',
+    where: 'Exact text matching between ' + nf(X.distinct_sentences) + ' distinct texts and ' + nf(D.n) + ' documents, counting every appearance.',
+    why: 'Training on one and testing on the other can test on text already seen, inflating results.'
+  });
+  h += siblingNote();
+  $('#s-compare').innerHTML = h;
+}
+function dimAr(d){
+  var m = {spelling:['الإملاء','spelling'], word_count:['عدد الكلمات','word count'], morphology:['الصرف','morphology'], syntax:['التركيب','syntax'], vocabulary:['المفردات','vocabulary'], content:['المحتوى','content']};
+  return L(m[d][0], m[d][1]);
+}
+</script>

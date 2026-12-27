@@ -1,0 +1,35 @@
+{
+ "started": "2026-12-27T07:00:36.200Z",
+ "screens": {
+  "overview:ar": 11,
+  "series:ar": 6,
+  "compare:ar": 13,
+  "sim:ar": 6,
+  "analyses:ar": 4,
+  "sources:ar": 9,
+  "method:ar": 12,
+  "overview:en": 11,
+  "series:en": 6,
+  "compare:en": 13,
+  "sim:en": 6,
+  "analyses:en": 4,
+  "sources:en": 9,
+  "method:en": 12
+ },
+ "controls": 0,
+ "selects": 36,
+ "buttons": 12,
+ "detailsOpened": 494,
+ "analysesSeen": 117,
+ "langs": [
+  "ar",
+  "en"
+ ],
+ "figures": 648,
+ "errors": [],
+ "notes": [],
+ "finished": "2026-12-27T07:00:36.426Z",
+ "ok": true,
+ "analysisCount": 117,
+ "screenCount": 7
+}

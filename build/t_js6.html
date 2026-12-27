@@ -1,0 +1,110 @@
+<script>
+"use strict";
+/* ============ LANGUAGE + INIT ============ */
+function setLang(l, rerender){
+  state.lang = l;
+  if (rerender !== false) rerenderAll();
+}
+function init(){
+  state.lang = loadLang();
+  var q = {};
+  location.search.replace(/^\?/, '').split('&').forEach(function(kv){ var p = kv.split('='); if (p[0]) q[p[0]] = decodeURIComponent(p[1]||''); });
+  if (q.lang === 'ar' || q.lang === 'en') state.lang = q.lang;
+  if (q.screen) state.screen = q.screen;
+  renderHeader();
+  $('#langSel').value = state.lang;
+  $('#langSel').onchange = function(){ setLang(this.value); };
+  $('#btnSave').onclick = function(){
+    var ok = storageSet('barec_lang', state.lang);
+    var note = $('#saveNote');
+    note.className = '';
+    note.textContent = ok
+      ? L('حُفظت اللغة الافتراضية: ' + (state.lang === 'ar' ? 'العربية' : 'English'), 'Default language saved: ' + (state.lang === 'ar' ? 'العربية' : 'English'))
+      : L('هذا المتصفح يمنع التخزين للملفات المحلية، فالاختيار يسري على هذه الجلسة.', 'This browser blocks storage for local files, so the choice lasts for this session.');
+    window.__saveNote = note.textContent;
+  };
+  go(state.screen || 'overview');
+  if (/verify=1/.test(location.search)) {
+    SCREENS.forEach(function(s){ renderScreen(s.id); window.__rendered[s.id] = true; });
+    $$('section.screen').forEach(function(s){ s.classList.add('on'); });
+  }
+  window.__APP_READY = true;
+  if (/selftest=1/.test(location.search)) runSelfTest();
+}
+
+/* ============ SELF-TEST ============ */
+function runSelfTest(){
+  var out = {started:new Date().toISOString(), screens:{}, controls:0, selects:0, buttons:0, detailsOpened:0,
+             analysesSeen:0, langs:['ar','en'], figures:0, errors:[], notes:[]};
+  var steps = [];
+  var langs = ['ar', 'en'];
+  langs.forEach(function(lg){
+    steps.push(function(){
+      setLang(lg);
+    });
+    SCREENS.forEach(function(s){
+      steps.push(function(){
+        go(s.id);
+        var sec = $('#s-' + s.id);
+        var n = sec ? sec.children.length : 0;
+        if (!n) out.errors.push('empty screen ' + s.id + ' [' + lg + ']');
+        out.screens[s.id + ':' + lg] = n;
+        out.figures += sec ? sec.querySelectorAll('[data-fig]').length : 0;
+        // open every explanation on the screen
+        Array.prototype.forEach.call(sec.querySelectorAll('details.exp'), function(d){ d.open = true; out.detailsOpened++; });
+      });
+      steps.push(function(){
+        var sec = $('#s-' + s.id);
+        Array.prototype.forEach.call(sec.querySelectorAll('button'), function(b){
+          try { b.click(); out.buttons++; } catch(e){ out.errors.push('button ' + (b.id||b.textContent) + ': ' + e.message); }
+        });
+      });
+      steps.push(function(){
+        var sec = $('#s-' + s.id);
+        Array.prototype.forEach.call(sec.querySelectorAll('select'), function(sel){
+          var opts = Array.prototype.map.call(sel.options, function(o){ return o.value; });
+          opts.forEach(function(v){
+            sel.value = v;
+            try { sel.dispatchEvent(new Event('change')); out.selects++; } catch(e){ out.errors.push('select ' + (sel.id||'') + ' ' + v + ': ' + e.message); }
+          });
+        });
+      });
+    });
+    steps.push(function(){
+      // every analysis card present in the DOM at least once
+      go('analyses');
+      state.anSection = 'all'; state.anQuery = ''; drawAnalyses();
+      var cards = document.querySelectorAll('#anList .an');
+      out.analysesSeen = Math.max(out.analysesSeen, cards.length);
+      if (cards.length !== ANA.length) out.errors.push('analyses rendered ' + cards.length + ' of ' + ANA.length + ' [' + lg + ']');
+      Array.prototype.forEach.call(cards, function(c){ var d = c.querySelector('details.exp'); if (d) { d.open = true; out.detailsOpened++; } });
+    });
+  });
+  steps.push(function(){
+    setLang('ar');
+    out.errors = out.errors.concat(ERRORS);
+    out.finished = new Date().toISOString();
+    out.ok = out.errors.length === 0;
+    out.analysisCount = ANA.length;
+    out.screenCount = SCREENS.length;
+    var pre = document.createElement('pre');
+    pre.id = 'selftest-out';
+    pre.textContent = JSON.stringify(out, null, 1);
+    pre.style.cssText = 'position:fixed;bottom:0;left:0;right:0;max-height:40vh;overflow:auto;background:#fff;border-top:2px solid #9c3d3d;font-size:10px;z-index:99;margin:0;padding:6px;direction:ltr;text-align:left';
+    document.body.appendChild(pre);
+    window.__SELFTEST = out;
+  });
+  var i = 0;
+  function next(){
+    if (i >= steps.length) return;
+    var s = steps[i++];
+    try { s(); } catch(e){ out.errors.push('step: ' + e.message); }
+    setTimeout(next, 0);
+  }
+  setTimeout(next, 30);
+}
+
+init();
+</script>
+</body>
+</html>

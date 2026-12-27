@@ -1,0 +1,3416 @@
+[
+ {
+  "id": "B01",
+  "sec": "bench",
+  "tar": "دقة أفضل نظام تتغير 75 نقطة بين المستويات",
+  "ten": "The best system swings 75 points across levels",
+  "figs": [
+   [
+    "bench.cross_level.acc_spread_gpt",
+    "المدى (نقطة)",
+    "spread (points)",
+    "75.04"
+   ],
+   [
+    "bench.per_level.9.gpt.exact",
+    "أفضل مستوى (9)",
+    "best level (9)",
+    "88.52"
+   ],
+   [
+    "bench.per_level.11.gpt.exact",
+    "أسوأ مستوى (11)",
+    "worst level (11)",
+    "13.48"
+   ]
+  ],
+  "far": "88.52% − 13.48% = 75.04 نقطة بين المستوى 9 والمستوى 11.",
+  "fen": "88.52% − 13.48% = 75.04 points between level 9 and level 11.",
+  "aar": "أن الدقة محسوبة لكل مستوى على جمل ذلك المستوى وحدها، وأن التطابق التام يعني تطابق مجموعة الأكواد كاملة.",
+  "aen": "That accuracy is computed within each level separately and exact match means the full code set matches.",
+  "car": "دقة GPT-5.5 ليست رقمًا واحدًا: 88.52% في المستوى 9 و13.48% في المستوى 11. المتوسط 56.4% يخفي مدى 75.04 نقطة، وهذا أهم ما في هذا القسم.",
+  "cen": "GPT-5.5's accuracy is not one number: 88.52% at level 9 and 13.48% at level 11. The 56.4% average hides a 75.04-point spread, and that is the headline of this section."
+ },
+ {
+  "id": "B02",
+  "sec": "bench",
+  "tar": "المستوى 11 يهدم GPT-5.5",
+  "ten": "Level 11 breaks GPT-5.5",
+  "figs": [
+   [
+    "bench.per_level.11.gpt.exact",
+    "تطابق تام (%)",
+    "exact (%)",
+    "13.48"
+   ],
+   [
+    "bench.per_level.11.gemini.exact",
+    "Gemini (%)",
+    "Gemini (%)",
+    "39.33"
+   ],
+   [
+    "bench.per_level.11.rule_based.exact",
+    "القاعدي (%)",
+    "rule-based (%)",
+    "44.94"
+   ]
+  ],
+  "far": "المستوى 11: GPT 13.48%، Gemini 39.33%، القاعدي 44.94%، على 89 جملة.",
+  "fen": "level 11: GPT 13.48%, Gemini 39.33%, rule-based 44.94% over 89 sentences.",
+  "aar": "أن العينة 89 جملة كافية للمقارنة لكنها لا تكفي لاستنتاج عن سبب لغوي محدد.",
+  "aen": "That 89 sentences is enough for the comparison but not for a claim about a specific linguistic cause.",
+  "car": "في المستوى 11 ينخفض GPT إلى 13.48% بينما يبقى القاعدي عند 44.94%. هذا انهيار موضعي لنموذج واحد، وليس صعوبة مشتركة في المستوى.",
+  "cen": "At level 11 GPT drops to 13.48% while the rule system stays at 44.94%. That is a local collapse of one model, not shared difficulty at the level."
+ },
+ {
+  "id": "B03",
+  "sec": "bench",
+  "tar": "المستوى 13 يهدم النظام القاعدي",
+  "ten": "Level 13 breaks the rule system",
+  "figs": [
+   [
+    "bench.per_level.13.rule_based.exact",
+    "تطابق تام (%)",
+    "exact (%)",
+    "2.15"
+   ],
+   [
+    "bench.per_level.13.rule_based.category",
+    "تطابق البُعد (%)",
+    "category (%)",
+    "59.14"
+   ],
+   [
+    "bench.per_level.13.gpt.exact",
+    "GPT (%)",
+    "GPT (%)",
+    "53.76"
+   ]
+  ],
+  "far": "المستوى 13: القاعدي 2.15% تام مقابل 59.14% في البُعد؛ وGPT 53.76%.",
+  "fen": "level 13: rule-based 2.15% exact against 59.14% on dimension; GPT 53.76%.",
+  "aar": "أن تطابق البُعد يتجاهل رقم السبب داخل البُعد، فالفارق الكبير يعني اختيار البُعد الصحيح ورقم السبب الخطأ.",
+  "aen": "That dimension match ignores the reason index inside the dimension, so a big gap means right dimension, wrong reason.",
+  "car": "النظام القاعدي يختار البُعد الصحيح في 59.14% ويخطئ رقم السبب فيبقى 2.15% فقط. المستوى 13 هو أسوأ نقطة له على السلم كله.",
+  "cen": "The rule system picks the right dimension 59.14% of the time and misses the reason index, landing at 2.15%. Level 13 is its worst point on the whole ladder."
+ },
+ {
+  "id": "B04",
+  "sec": "bench",
+  "tar": "أفضل مستوى لكل نظام",
+  "ten": "Each system's best level",
+  "figs": [
+   [
+    "bench.best_worst.gpt.best",
+    "GPT",
+    "GPT",
+    "9 (88.52%)"
+   ],
+   [
+    "bench.best_worst.gemini.best",
+    "Gemini",
+    "Gemini",
+    "17 (82.61%)"
+   ],
+   [
+    "bench.best_worst.rule_based.best",
+    "القاعدي",
+    "rule-based",
+    "17 (86.96%)"
+   ]
+  ],
+  "far": "أفضل مستوى (بعينة 20 جملة أو أكثر): GPT 9 بـ88.52%، Gemini 17 بـ82.61%، القاعدي 17 بـ86.96%.",
+  "fen": "best level (20+ sentences): GPT 9 at 88.52%, Gemini 17 at 82.61%, rule-based 17 at 86.96%.",
+  "aar": "أننا نستبعد المستويات التي فيها أقل من 20 جملة لتفادي نسب مبنية على ثلاث أو خمس جمل.",
+  "aen": "That levels with fewer than 20 sentences are excluded to avoid rates built on three or five sentences.",
+  "car": "النظامان اللغويان والقاعدي يتفقون على أن المستويات العليا (16-17) أسهل من المتوسطة، وهو عكس الحدس: المستويات العليا أوضح في أسبابها لأن الدليل يحددها بصرامة.",
+  "cen": "Both language models and the rule system find the top levels (16-17) easier than the middle ones, against intuition: high levels have clearer reasons because the guideline pins them down tightly."
+ },
+ {
+  "id": "B05",
+  "sec": "bench",
+  "tar": "أسوأ مستوى لكل نظام",
+  "ten": "Each system's worst level",
+  "figs": [
+   [
+    "bench.best_worst.gpt.worst",
+    "GPT",
+    "GPT",
+    "11 (13.48%)"
+   ],
+   [
+    "bench.best_worst.gemini.worst",
+    "Gemini",
+    "Gemini",
+    "5 (18.37%)"
+   ],
+   [
+    "bench.best_worst.rule_based.worst",
+    "القاعدي",
+    "rule-based",
+    "13 (2.15%)"
+   ]
+  ],
+  "far": "أسوأ مستوى: GPT 11 بـ13.48%، Gemini 5 بـ18.37%، القاعدي 13 بـ2.15%.",
+  "fen": "worst level: GPT 11 at 13.48%, Gemini 5 at 18.37%, rule-based 13 at 2.15%.",
+  "aar": "أن الأسوأ محسوب على المستويات التي فيها 20 جملة أو أكثر، فالمستويات النادرة مستبعدة.",
+  "aen": "That the worst is computed over levels with 20+ sentences, so rare levels are excluded.",
+  "car": "كل نظام ينهار في مستوى مختلف: GPT في 11، Gemini في 5، والقاعدي في 13. لا يوجد مستوى واحد يفشل فيه الجميع، وهذا يعني أن الخطأ مرتبط بطريقة كل نظام لا بالمستوى وحده.",
+  "cen": "Each system collapses at a different level: GPT at 11, Gemini at 5, the rule system at 13. No single level defeats all three, so the failure follows each system's method rather than the level alone."
+ },
+ {
+  "id": "B06",
+  "sec": "bench",
+  "tar": "مدى النظام القاعدي 98 نقطة",
+  "ten": "The rule system spans 98 points",
+  "figs": [
+   [
+    "bench.cross_level.acc_spread_rule",
+    "المدى (نقطة)",
+    "spread (points)",
+    "97.85"
+   ],
+   [
+    "bench.cross_level.acc_spread_gpt",
+    "مدى GPT",
+    "GPT spread",
+    "75.04"
+   ]
+  ],
+  "far": "97.85 نقطة للقاعدي مقابل 75.04 لـGPT.",
+  "fen": "97.85 points for the rule system against 75.04 for GPT.",
+  "aar": "أن المدى هو الفرق بين أعلى دقة وأدنى دقة على مستوى واحد من 19.",
+  "aen": "That the spread is the gap between the highest and lowest per-level accuracy across the 19 levels.",
+  "car": "القاعدي يتأرجح بين 86.96% في المستوى 17 و2.15% في 13، أي مدى 97.85 نقطة. نظام يعتمد على قواعد صريحة ينجح تمامًا حيث تنطبق القاعدة ويفشل تمامًا حيث لا تنطبق.",
+  "cen": "The rule system moves between 86.96% at level 17 and 2.15% at 13, a 97.85-point spread. A rule-based system works perfectly where its rules apply and fails completely where they do not."
+ },
+ {
+  "id": "B07",
+  "sec": "bench",
+  "tar": "المستوى 12: القاعدي يتقدم",
+  "ten": "Level 12: the rule system leads",
+  "figs": [
+   [
+    "bench.per_level.12.rule_based.exact",
+    "القاعدي",
+    "rule-based",
+    "59.81"
+   ],
+   [
+    "bench.per_level.12.gpt.exact",
+    "GPT",
+    "GPT",
+    "42.79"
+   ],
+   [
+    "bench.per_level.12.n",
+    "جمل",
+    "sentences",
+    "423"
+   ]
+  ],
+  "far": "المستوى 12 (423 جملة): القاعدي 59.81% وGPT 42.79%.",
+  "fen": "level 12 (423 sentences): rule-based 59.81%, GPT 42.79%.",
+  "aar": "أن المستوى 12 أكبر مستوى في المجموعة، فنتيجته الأكثر ثباتًا إحصائيًا بين المستويات.",
+  "aen": "That level 12 is the largest level in the set, making its result the most stable statistically.",
+  "car": "على أكبر مستوى في المجموعة يتقدم القاعدي (59.81%) على GPT (42.79%) بـ17.02 نقطة. على البيانات الأكثر ثقة، القواعد الصريحة تكسب.",
+  "cen": "On the largest level the rule system (59.81%) beats GPT (42.79%) by 17.02 points. On the most reliable data, explicit rules win."
+ },
+ {
+  "id": "B08",
+  "sec": "bench",
+  "tar": "المستوى 14: النقيضان",
+  "ten": "Level 14: the two extremes",
+  "figs": [
+   [
+    "bench.per_level.14.gpt.exact",
+    "GPT تام",
+    "GPT exact",
+    "78.34"
+   ],
+   [
+    "bench.per_level.14.rule_based.exact",
+    "القاعدي تام",
+    "rule exact",
+    "9.79"
+   ],
+   [
+    "bench.per_level.14.rule_based.category",
+    "القاعدي بُعد",
+    "rule category",
+    "93.77"
+   ]
+  ],
+  "far": "المستوى 14 (337 جملة): GPT 78.34% مقابل القاعدي 9.79%، لكن القاعدي 93.77% في تطابق البُعد.",
+  "fen": "level 14 (337 sentences): GPT 78.34% against rule-based 9.79%, though the rule system reaches 93.77% on dimension.",
+  "aar": "أن الفارق بين 9.79% و93.77% للقاعدي نفسه يعني أن السبب الخطأ هو رقم داخل البُعد الصحيح.",
+  "aen": "That the gap between 9.79% and 93.77% inside the rule system means the wrong reason number inside the right dimension.",
+  "car": "على ثاني أكبر مستوى: GPT يصيب 78.34% والقاعدي 9.79% فقط، لكنه يصيب البُعد في 93.77%. النظام يعرف أين المشكلة ويجهل أي سبب بالتحديد.",
+  "cen": "On the second largest level GPT hits 78.34% and the rule system only 9.79%, while its dimension match reaches 93.77%. It knows where the problem is and not which exact reason."
+ },
+ {
+  "id": "B09",
+  "sec": "bench",
+  "tar": "المستويات العليا أسهل على الجميع",
+  "ten": "The top levels are easier for everyone",
+  "figs": [
+   [
+    "bench.per_band.b5.gpt.exact",
+    "GPT في 16-19 (%)",
+    "GPT at 16-19 (%)",
+    "79.49"
+   ],
+   [
+    "bench.per_band.b3.gpt.exact",
+    "GPT في 10-12 (%)",
+    "GPT at 10-12 (%)",
+    "41.33"
+   ],
+   [
+    "bench.per_band.b5.rule_based.category",
+    "القاعدي بُعد في 16-19 (%)",
+    "rule category at 16-19 (%)",
+    "92.31"
+   ]
+  ],
+  "far": "GPT: 79.49% في 16-19 مقابل 41.33% في 10-12؛ القاعدي في 16-19: 92.31% تطابق بُعد.",
+  "fen": "GPT: 79.49% at 16-19 against 41.33% at 10-12; rule-based at 16-19: 92.31% dimension match.",
+  "aar": "أن الكتل الخمس مجمّعة من المستويات المتجاورة، وأن الكتلة 16-19 فيها 78 جملة فقط.",
+  "aen": "That the five bands group adjacent levels and the 16-19 band holds only 78 sentences.",
+  "car": "الكتلة 16-19 أعلى دقة من 10-12 لكل الأنظمة تقريبًا. السبب المرجح أن دليل المستويات العليا يحصر أسبابًا محددة، فيسهل على النظام أن يصيب؛ وهذا يقلب فكرة أن «الأصعب على القارئ أصعب على النظام».",
+  "cen": "The 16-19 band scores higher than 10-12 for nearly every system. The likely reason is that the guideline pins down a narrow set of reasons at high levels, making them easy to hit, which reverses the idea that what is harder for a reader is harder for a system."
+ },
+ {
+  "id": "B10",
+  "sec": "bench",
+  "tar": "الكتلة 10-12 أضعف نقطة للنماذج",
+  "ten": "The 10-12 band is the weakest for the models",
+  "figs": [
+   [
+    "bench.per_band.b3.gpt.exact",
+    "GPT",
+    "GPT",
+    "41.33"
+   ],
+   [
+    "bench.per_band.b3.gemini.exact",
+    "Gemini",
+    "Gemini",
+    "49.65"
+   ],
+   [
+    "bench.per_band.b3.n",
+    "جمل",
+    "sentences",
+    "721"
+   ]
+  ],
+  "far": "الكتلة 10-12 (721 جملة): GPT 41.33%، Gemini 49.65%، القاعدي 53.81%.",
+  "fen": "band 10-12 (721 sentences): GPT 41.33%, Gemini 49.65%, rule-based 53.81%.",
+  "aar": "أن هذه الكتلة هي الأكبر (721 جملة) فأي ضعف فيها يظهر في المتوسط العام بوضوح.",
+  "aen": "That this is the largest band (721 sentences), so weakness here shows clearly in the overall mean.",
+  "car": "الكتلة 10-12 هي الأكبر والأصعب على النماذج معًا. ولأنها 40% من المجموعة، فإن تحسين الدقة فيها يرفع المتوسط أكثر من أي كتلة أخرى.",
+  "cen": "The 10-12 band is the largest and the hardest for both models at once. At 40% of the set, improving it lifts the overall mean more than any other band."
+ },
+ {
+  "id": "B11",
+  "sec": "bench",
+  "tar": "النموذجان يفشلان في المستويات نفسها",
+  "ten": "The two models fail on the same levels",
+  "figs": [
+   [
+    "bench.cross_level.spearman_gpt_gemini",
+    "ارتباط الدقة بين GPT وGemini",
+    "accuracy correlation GPT-Gemini",
+    "0.85"
+   ],
+   [
+    "bench.cross_level.spearman_gpt_rule",
+    "بين GPT والقاعدي",
+    "GPT-rule correlation",
+    "0.24"
+   ]
+  ],
+  "far": "سبيرمان بين دقة GPT ودقة Gemini عبر 19 مستوى = 0.85، وبين GPT والقاعدي = 0.24.",
+  "fen": "Spearman between GPT and Gemini accuracy across the 19 levels = 0.85, and between GPT and the rule system = 0.24.",
+  "aar": "أن الارتباط هنا بين ملفي دقة (19 نقطة لكل منهما)، لا بين إجابات فردية.",
+  "aen": "That the correlation is between two accuracy profiles (19 points each), not between individual answers.",
+  "car": "ارتباط 0.85 يعني أن النموذجين يتعثران في المستويات نفسها، بينما 0.24 مع القاعدي يعني أن أخطاءهما لا تترابط. استخدام النظامين معًا قد يعوّض أكثر من استخدام نموذجين لغويين.",
+  "cen": "A correlation of 0.85 means the two models stumble on the same levels, while 0.24 with the rule system means their errors are unrelated. Combining a model with the rule system may cover more than combining two models."
+ },
+ {
+  "id": "B12",
+  "sec": "bench",
+  "tar": "أعلى دقة مطلقة في المجموعة",
+  "ten": "The single highest accuracy in the set",
+  "figs": [
+   [
+    "bench.per_level.9.gpt.exact",
+    "الدقة",
+    "accuracy",
+    "88.52"
+   ],
+   [
+    "bench.per_level.9.n",
+    "جمل",
+    "sentences",
+    "61"
+   ]
+  ],
+  "far": "88.52% على 61 جملة في المستوى 9.",
+  "fen": "88.52% over 61 sentences at level 9.",
+  "aar": "أن هذه أعلى نقطة في السلم كله وليست متوسطًا، وأن 61 جملة عينة متوسطة.",
+  "aen": "That this is the highest single point on the ladder, not an average, and 61 sentences is a middling sample.",
+  "car": "أعلى نقطة في المجموعة كلها 88.52% عند GPT في المستوى 9. أي أن النظام يبلغ مستوى مقبولًا في نقطة واحدة فقط، ولا يقترب منه في بقية السلم.",
+  "cen": "The highest point anywhere is 88.52% for GPT at level 9. The system reaches a workable score at one point only and comes nowhere near it elsewhere."
+ },
+ {
+  "id": "B13",
+  "sec": "bench",
+  "tar": "دقة المستوى 17 عند القاعدي",
+  "ten": "Rule-system accuracy at level 17",
+  "figs": [
+   [
+    "bench.per_level.17.rule_based.exact",
+    "القاعدي",
+    "rule-based",
+    "86.96"
+   ],
+   [
+    "bench.per_level.17.gpt.exact",
+    "GPT",
+    "GPT",
+    "86.96"
+   ],
+   [
+    "bench.per_level.17.n",
+    "جمل",
+    "sentences",
+    "23"
+   ]
+  ],
+  "far": "المستوى 17 (23 جملة): القاعدي 86.96% وGPT 86.96%.",
+  "fen": "level 17 (23 sentences): rule-based 86.96%, GPT 86.96%.",
+  "aar": "أن 23 جملة عينة صغيرة، فنقرأ النتيجة كإشارة لا كحكم نهائي.",
+  "aen": "That 23 sentences is a small sample, so the result is read as a signal, not a verdict.",
+  "car": "عند المستوى 17 يتساوى النظامان عند 86.96%. اتفاقهما هنا لا يعني صحة مطلقة بل أن أسباب هذا المستوى محددة بما يكفي ليصيبها نظامان مختلفان.",
+  "cen": "At level 17 both systems sit at 86.96%. Agreement here does not mean absolute truth, only that this level's reasons are specific enough for two different systems to hit."
+ },
+ {
+  "id": "B14",
+  "sec": "bench",
+  "tar": "أين تتقارب الأنظمة الثلاثة",
+  "ten": "Where all three systems converge",
+  "figs": [
+   [
+    "bench.per_level.17.gpt.exact",
+    "GPT",
+    "GPT",
+    "86.96"
+   ],
+   [
+    "bench.per_level.17.gemini.exact",
+    "Gemini",
+    "Gemini",
+    "82.61"
+   ],
+   [
+    "bench.per_level.17.rule_based.exact",
+    "القاعدي",
+    "rule-based",
+    "86.96"
+   ]
+  ],
+  "far": "المستوى 17: 86.96% و82.61% و86.96%.",
+  "fen": "level 17: 86.96%, 82.61%, 86.96%.",
+  "aar": "أن التقارب محسوب على 23 جملة فقط، والصدفة فيها أرحب.",
+  "aen": "That convergence rests on 23 sentences only, where chance is more generous.",
+  "car": "الأنظمة الثلاثة تلتقي عند 86.96% في المستوى 17. هذا أقرب ما في البيانات إلى «حقيقة متفق عليها»، ويصلح كعينة لاختبار أي نظام جديد قبل تعميمه.",
+  "cen": "All three meet at 86.96% at level 17. That is the closest thing in the data to an agreed truth, and a useful sample for testing a new system before scaling it."
+ },
+ {
+  "id": "B15",
+  "sec": "bench",
+  "tar": "المستوى 10: فجوة بين التام والبُعد",
+  "ten": "Level 10: a wide gap between exact and dimension",
+  "figs": [
+   [
+    "bench.per_level.10.gpt.exact",
+    "تام (%)",
+    "exact (%)",
+    "50.24"
+   ],
+   [
+    "bench.per_level.10.gpt.category",
+    "بُعد (%)",
+    "category (%)",
+    "68.9"
+   ],
+   [
+    "bench.per_level.10.n",
+    "جمل",
+    "sentences",
+    "209"
+   ]
+  ],
+  "far": "المستوى 10 (209 جملة): 68.9% − 50.24% = 18.66 نقطة.",
+  "fen": "level 10 (209 sentences): 68.9% − 50.24% = 18.66 points.",
+  "aar": "أن الفجوة تعني أن البُعد أصيب ورقم السبب أخطئ، وهو نمط متكرر في هذا القسم.",
+  "aen": "That the gap means the dimension was right and the reason index wrong, a recurring pattern in this section.",
+  "car": "في المستوى 10 يصيب GPT البُعد في 68.9% ويصيب السبب المحدد في 50.24% فقط. الفجوة 18.66 نقطة هي المسافة بين «أين» و«أي».",
+  "cen": "At level 10 GPT gets the dimension 68.9% of the time and the specific reason only 50.24%. The 18.66-point gap is the distance between \"where\" and \"which\"."
+ },
+ {
+  "id": "B16",
+  "sec": "bench",
+  "tar": "استرجاع أسباب الذهب عند GPT",
+  "ten": "GPT recall of the gold reasons",
+  "figs": [
+   [
+    "bench.per_level.12.gpt.recall",
+    "استرجاع في 12 (%)",
+    "recall at 12 (%)",
+    "57.76"
+   ],
+   [
+    "bench.per_level.14.gpt.recall",
+    "في 14 (%)",
+    "at 14 (%)",
+    "90.11"
+   ],
+   [
+    "bench.per_level.11.gpt.recall",
+    "في 11 (%)",
+    "at 11 (%)",
+    "22.85"
+   ]
+  ],
+  "far": "الاسترجاع: 57.76% في 12، 90.11% في 14، 22.85% في 11.",
+  "fen": "recall: 57.76% at 12, 90.11% at 14, 22.85% at 11.",
+  "aar": "أن الاسترجاع = تقاطع الأكواد ÷ أكواد الذهب، فالجملة بلا أكواد ذهبية تُحسب استرجاعًا كاملًا.",
+  "aen": "That recall = intersection ÷ gold codes, so a sentence with no gold codes counts as full recall.",
+  "car": "GPT يسترجع 90.11% من أسباب المستوى 14 و22.85% من أسباب 11. الاسترجاع يفسر لماذا يرتفع التطابق التام في 14: الأسباب هناك أقل تنوعًا وأسهل في التسمية.",
+  "cen": "GPT recalls 90.11% of level-14 reasons and 22.85% at level 11. Recall explains the high exact match at 14: reasons there are less varied and easier to name."
+ },
+ {
+  "id": "B17",
+  "sec": "bench",
+  "tar": "عدد الأسباب التي ينتجها كل نظام",
+  "ten": "How many reasons each system emits",
+  "figs": [
+   [
+    "bench.per_level.12.gpt.labels_mean",
+    "GPT في 12",
+    "GPT at 12",
+    "0.93"
+   ],
+   [
+    "bench.per_level.12.gemini.labels_mean",
+    "Gemini في 12",
+    "Gemini at 12",
+    "1.4"
+   ],
+   [
+    "bench.per_level.12.rule_based.labels_mean",
+    "القاعدي في 12",
+    "rule at 12",
+    "1.01"
+   ]
+  ],
+  "far": "المستوى 12: GPT 0.93 سببًا للجملة، Gemini 1.4، القاعدي 1.01؛ والذهب 1.14.",
+  "fen": "level 12: GPT 0.93 reasons per sentence, Gemini 1.4, rule 1.01; gold 1.14.",
+  "aar": "أن المتوسط محسوب على جمل المستوى 12 فقط، وأن الجملة قد تحمل أكثر من سبب.",
+  "aen": "That the mean is computed on level-12 sentences only and a sentence may carry more than one reason.",
+  "car": "في المستوى 12 ينتج Gemini أسبابًا أكثر (1.4) من GPT (0.93) رغم أن دقته التامة أقل. الإنتاج الأكثر يزيد فرصة إصابة سبب ويزيد خطر إضافة سبب زائد.",
+  "cen": "At level 12 Gemini emits more reasons (1.4) than GPT (0.93) while its exact match is lower. Producing more raises the chance of one hit and the risk of one extra."
+ },
+ {
+  "id": "B18",
+  "sec": "bench",
+  "tar": "المستويات الصغيرة لا تُحكم",
+  "ten": "The small levels cannot be judged",
+  "figs": [
+   [
+    "bench.per_level.1.n",
+    "جمل المستوى 1",
+    "sentences at level 1",
+    "4"
+   ],
+   [
+    "bench.per_level.19.n",
+    "جمل المستوى 19",
+    "sentences at level 19",
+    "5"
+   ],
+   [
+    "bench.per_level.1.gpt.exact",
+    "دقة GPT في 1 (%)",
+    "GPT at level 1 (%)",
+    "50"
+   ]
+  ],
+  "far": "المستوى 1 فيه 4 جمل والمستوى 19 فيه 5؛ دقة GPT في المستوى 1 = 50% أي جملتان من أربع.",
+  "fen": "level 1 holds 4 sentences and level 19 holds 5; GPT at level 1 = 50%, two sentences out of four.",
+  "aar": "أن أي نسبة على أربع جمل تتغير 25 نقطة بتغير جملة واحدة.",
+  "aen": "That any rate over four sentences moves 25 points with a single sentence.",
+  "car": "المستويات 1-2 و18-19 تحمل 24 جملة. نعرض دقتها للأمانة فقط ولا نبني عليها أي حكم، وهذا هو الفرق بين رقم صحيح واستنتاج صحيح.",
+  "cen": "Levels 1-2 and 18-19 hold 24 sentences. Their accuracy is shown for completeness only and nothing is concluded from it, the difference between a correct number and a correct conclusion."
+ },
+ {
+  "id": "C01",
+  "sec": "errors",
+  "tar": "سبب واحد أسهل من سببين",
+  "ten": "One reason is easier than two",
+  "figs": [
+   [
+    "bench.by_gold_count.1.gpt.exact",
+    "جملة بسبب (%)",
+    "one label (%)",
+    "61.77"
+   ],
+   [
+    "bench.by_gold_count.2.gpt.exact",
+    "جملة بسببين (%)",
+    "two labels (%)",
+    "25.65"
+   ],
+   [
+    "bench.by_gold_count.1.n",
+    "جمل بسبب واحد",
+    "one-label sentences",
+    "1,533"
+   ]
+  ],
+  "far": "61.77% عند سبب واحد مقابل 25.65% عند سببين؛ الفرق 36.12 نقطة.",
+  "fen": "61.77% with one reason against 25.65% with two; a gap of 36.12 points.",
+  "aar": "أن عدد أسباب الذهب محسوب من مجموع الأكواد في الأبعاد الستة لكل جملة.",
+  "aen": "That the gold reason count sums codes across the six dimensions for each sentence.",
+  "car": "دقة GPT تنخفض من 61.77% إلى 25.65% بمجرد أن يصبح للجملة سببان. صعوبة المهمة ليست في تحديد السبب الواحد بل في تعداد الأسباب المتعددة.",
+  "cen": "GPT drops from 61.77% to 25.65% as soon as a sentence has two reasons. The difficulty is not naming one reason but enumerating several."
+ },
+ {
+  "id": "C02",
+  "sec": "errors",
+  "tar": "ثلاثة أسباب أو أكثر: القاعدي يفشل تمامًا",
+  "ten": "Three reasons or more: the rule system fails completely",
+  "figs": [
+   [
+    "bench.by_gold_count.3.rule_based.exact",
+    "القاعدي في 3 أسباب (%)",
+    "rule at 3 labels (%)",
+    "0"
+   ],
+   [
+    "bench.by_gold_count.3.gpt.exact",
+    "GPT (%)",
+    "GPT (%)",
+    "13.33"
+   ],
+   [
+    "bench.by_gold_count.3.n",
+    "جمل",
+    "sentences",
+    "15"
+   ]
+  ],
+  "far": "على 15 جملة بثلاثة أسباب: القاعدي 0%، GPT 13.33%.",
+  "fen": "on 15 sentences with three reasons: rule-based 0%, GPT 13.33%.",
+  "aar": "أن 15 جملة عينة صغيرة جدًا، فالنسبة تُقرأ كإشارة لا كقياس.",
+  "aen": "That 15 sentences is a very small sample, so the rate is a signal rather than a measurement.",
+  "car": "القاعدي لا يصيب أي جملة من الجمل الخمس عشرة ذات الأسباب الثلاثة، بينما يصيب GPT اثنتين. النظام الذي يعيد سببًا واحدًا لكل جملة لا يمكن أن يطابق ثلاثيًا.",
+  "cen": "The rule system hits none of the fifteen three-reason sentences while GPT hits two. A system that returns one reason per sentence cannot match a triple."
+ },
+ {
+  "id": "C03",
+  "sec": "errors",
+  "tar": "الجمل بلا سبب: الأنظمة تخترع سببًا",
+  "ten": "Sentences with no reason: the systems invent one",
+  "figs": [
+   [
+    "bench.no_label_systems.gpt.empty",
+    "GPT يعيد فارغًا (%)",
+    "GPT returns empty (%)",
+    "16.67"
+   ],
+   [
+    "bench.no_label_systems.gemini.empty",
+    "Gemini (%)",
+    "Gemini (%)",
+    "16.67"
+   ],
+   [
+    "bench.no_label_systems.rule_based.empty",
+    "القاعدي (%)",
+    "rule-based (%)",
+    "25"
+   ]
+  ],
+  "far": "من 12 جملة بلا سبب في الذهب: GPT يعيد فارغًا في 16.67%، Gemini 16.67%، القاعدي 25%.",
+  "fen": "of 12 gold-empty sentences: GPT returns empty 16.67% of the time, Gemini 16.67%, rule 25%.",
+  "aar": "أن الجملة بلا سبب حالة مشروعة في الذهب، لا خطأ بيانات.",
+  "aen": "That an empty gold label set is a legitimate case, not a data error.",
+  "car": "معظم الأنظمة تخترع سببًا حيث لا سبب. هذه ليست مشكلة لغوية بل مشكلة في صياغة المهمة: النظام لم يُدرَّب على أن يقول «لا شيء».",
+  "cen": "Most systems invent a reason where gold has none. That is not a linguistic problem but a task-design one: the system was never shown that \"nothing\" is an answer."
+ },
+ {
+  "id": "C04",
+  "sec": "errors",
+  "tar": "GPT يحذف المفردات ويضيف التركيب",
+  "ten": "GPT drops vocabulary and adds syntax",
+  "figs": [
+   [
+    "bench.confusion.gpt.differs",
+    "جمل مختلفة",
+    "sentences differing",
+    "643"
+   ],
+   [
+    "c04.drop",
+    "حذف المفردات",
+    "vocabulary dropped",
+    "194"
+   ],
+   [
+    "c04.add",
+    "أضاف التركيب",
+    "syntax added",
+    "145"
+   ]
+  ],
+  "far": "في 643 جملة اختلفت مجموعة الأبعاد: حذف المفردات 194 مرة وأضاف التركيب 145 مرة.",
+  "fen": "in 643 sentences the dimension set differed: vocabulary dropped 194 times and syntax added 145 times.",
+  "aar": "أن العدّ لكل جملة اختُلف فيها البُعد، وأن الجملة قد تُحسب في أكثر من بُعد مضاف ومحذوف.",
+  "aen": "That counts cover each sentence whose dimension set differed, and one sentence can count in both an added and a dropped dimension.",
+  "car": "نمط خطأ GPT واضح: يرى بناء الجملة ويغفل مفرداتها. حذف المفردات (194) أكثر من ضعف إضافة التركيب (145)، وهو نمط يمكن تصحيحه بقاعدة واحدة.",
+  "cen": "GPT's error pattern is clear: it sees structure and misses vocabulary. Vocabulary drops (194) more than double syntax additions (145), a pattern a single rule could correct."
+ },
+ {
+  "id": "C05",
+  "sec": "errors",
+  "tar": "Gemini يضيف المفردات",
+  "ten": "Gemini adds vocabulary",
+  "figs": [
+   [
+    "c05.add",
+    "أضاف المفردات",
+    "vocabulary added",
+    "198"
+   ],
+   [
+    "c05.drop",
+    "حذف عدد الكلمات",
+    "word count dropped",
+    "78"
+   ],
+   [
+    "bench.confusion.gemini.differs",
+    "جمل مختلفة",
+    "sentences differing",
+    "631"
+   ]
+  ],
+  "far": "في 631 جملة: أضاف المفردات 198 وحذف عدد الكلمات 78.",
+  "fen": "in 631 sentences: vocabulary added 198, word count dropped 78.",
+  "aar": "أن هذه عدادات أبعاد لا أكواد، فالجملة تُحسب مرة لكل بُعد مختلف.",
+  "aen": "That these count dimensions rather than codes; a sentence counts once per differing dimension.",
+  "car": "Gemini يميل إلى الإفراط: يضيف المفردات 198 مرة مقابل حذف 78 فقط. هذا يفسر تفوقه في التشابه الجزئي وتأخره في التطابق التام.",
+  "cen": "Gemini leans to over-production: it adds vocabulary 198 times against only 78 drops. That explains its partial-overlap lead and its exact-match lag."
+ },
+ {
+  "id": "C06",
+  "sec": "errors",
+  "tar": "القاعدي يحذف التركيب",
+  "ten": "The rule system drops syntax",
+  "figs": [
+   [
+    "c06.drop",
+    "حذف التركيب",
+    "syntax dropped",
+    "218"
+   ],
+   [
+    "c06.add",
+    "أضاف المفردات",
+    "vocabulary added",
+    "125"
+   ],
+   [
+    "bench.confusion.rule_based.differs",
+    "جمل مختلفة",
+    "sentences differing",
+    "615"
+   ]
+  ],
+  "far": "في 615 جملة: حذف التركيب 218 وأضاف المفردات 125.",
+  "fen": "in 615 sentences: syntax dropped 218, vocabulary added 125.",
+  "aar": "أن القاعدي يستخرج خصائص نحوية بأدوات كامل، فتوقّع إصابة التركيب أعلى لا أدنى.",
+  "aen": "That the rule system extracts syntax with CAMeL tools, so syntax hits should be higher, not lower.",
+  "car": "القاعدي يحذف التركيب 218 مرة، أي أكثر من ضعف أي بُعد آخر. أدوات التحليل النحوي موجودة، فالخلل على الأرجح في ربط الخاصية المستخرجة بسبب الدليل.",
+  "cen": "The rule system drops syntax 218 times, more than double any other dimension. The parsing tools exist, so the fault is likely in mapping extracted features to guideline reasons."
+ },
+ {
+  "id": "C07",
+  "sec": "errors",
+  "tar": "أي نظام يختلف أكثر",
+  "ten": "Which system differs most",
+  "figs": [
+   [
+    "bench.confusion.gpt.differs",
+    "GPT",
+    "GPT",
+    "643"
+   ],
+   [
+    "bench.confusion.gemini.differs",
+    "Gemini",
+    "Gemini",
+    "631"
+   ],
+   [
+    "bench.confusion.rule_based.differs",
+    "القاعدي",
+    "rule-based",
+    "615"
+   ]
+  ],
+  "far": "643 و631 و615 من 1,793 جملة.",
+  "fen": "643, 631, 615 of 1,793 sentences.",
+  "aar": "أن الاختلاف هنا على مجموعة الأبعاد لا على الأكواد، فهو مقياس أخشن من التطابق التام.",
+  "aen": "That difference here is in the dimension set, not the codes, so it is a coarser measure than exact match.",
+  "car": "الأنظمة الثلاثة تختلف عن الذهب في نحو ثلث الجمل (34.3% إلى 35.9%). الفروق بينها صغيرة، والفجوة الحقيقية بينها وبين البشر.",
+  "cen": "All three differ from gold on about a third of sentences (34.3% to 35.9%). The differences among them are small; the real gap is to the humans."
+ },
+ {
+  "id": "C08",
+  "sec": "errors",
+  "tar": "أين تضعف المفردات في الأنظمة",
+  "ten": "Where vocabulary weakens in the systems",
+  "figs": [
+   [
+    "c08.b1",
+    "GPT مفردات 1-6 (%)",
+    "GPT vocabulary 1-6 (%)",
+    "90.85"
+   ],
+   [
+    "c08.b3",
+    "GPT مفردات 10-12 (%)",
+    "GPT vocabulary 10-12 (%)",
+    "74.9"
+   ],
+   [
+    "c08.b4",
+    "GPT مفردات 13-15 (%)",
+    "GPT vocabulary 13-15 (%)",
+    "79.01"
+   ]
+  ],
+  "far": "مفردات GPT: 90.85% في 1-6، 74.9% في 10-12، 79.01% في 13-15.",
+  "fen": "GPT vocabulary: 90.85% at 1-6, 74.9% at 10-12, 79.01% at 13-15.",
+  "aar": "أن الدقة هنا تعني تطابق أكواد بُعد المفردات تحديدًا، وليس دقة النظام الكلية.",
+  "aen": "That accuracy here means the vocabulary dimension codes match exactly, not overall system accuracy.",
+  "car": "دقة بُعد المفردات تتراوح بين 90.85% و74.9%، وهي أدنى من دقة بُعد الإملاء في كل الكتل. المفردات هي البُعد الذي يخطئ فيه النظام أكثر رغم أنه الأكثر ذكرًا في الذهب.",
+  "cen": "Vocabulary accuracy ranges from 90.85% to 74.9%, below spelling accuracy in every band. Vocabulary is where the system errs most even though gold cites it most."
+ },
+ {
+  "id": "C09",
+  "sec": "errors",
+  "tar": "التركيب في المستويات الدنيا",
+  "ten": "Syntax at the low levels",
+  "figs": [
+   [
+    "c09.b1",
+    "GPT تركيب 1-6 (%)",
+    "GPT syntax 1-6 (%)",
+    "91.46"
+   ],
+   [
+    "c09.b5",
+    "GPT تركيب 16-19 (%)",
+    "GPT syntax 16-19 (%)",
+    "100"
+   ],
+   [
+    "c09.rule_b4",
+    "القاعدي 13-15 (%)",
+    "rule 13-15 (%)",
+    "92.48"
+   ]
+  ],
+  "far": "تركيب GPT: 91.46% في 1-6 و100% في 16-19؛ والقاعدي 92.48% في 13-15.",
+  "fen": "GPT syntax: 91.46% at 1-6 and 100% at 16-19; rule-based 92.48% at 13-15.",
+  "aar": "أن الجمل القصيرة في الكتلة الأولى تجعل غياب كود التركيب هو الجواب الشائع.",
+  "aen": "That short sentences in the first band make the absence of a syntax code the common answer.",
+  "car": "دقة التركيب تتحسن مع الصعود (91.46% ثم 100%). في الكتلة الدنيا يكون الاتفاق على الغياب، وفي العليا على الحضور، وكلاهما أسهل من التمييز بين أسباب متشابهة.",
+  "cen": "Syntax accuracy improves going up (91.46% then 100%). The low band agrees on absence and the high band on presence, both easier than telling similar reasons apart."
+ },
+ {
+  "id": "C10",
+  "sec": "errors",
+  "tar": "الإملاء: نجاح سهل",
+  "ten": "Spelling: a cheap win",
+  "figs": [
+   [
+    "c10.b1",
+    "GPT إملاء 1-6 (%)",
+    "GPT spelling 1-6 (%)",
+    "73.17"
+   ],
+   [
+    "c10.b5",
+    "GPT إملاء 16-19 (%)",
+    "GPT spelling 16-19 (%)",
+    "100"
+   ],
+   [
+    "x.dim_share.spelling",
+    "حضور الإملاء (%)",
+    "spelling presence (%)",
+    "5.35"
+   ]
+  ],
+  "far": "دقة الإملاء 73.17% في 1-6 و100% في 16-19، مع حضور 5.35% فقط.",
+  "fen": "spelling accuracy 73.17% at 1-6 and 100% at 16-19, with only 5.35% presence.",
+  "aar": "أن معظم الجمل لا تحمل كود إملاء، فالاتفاق فيها اتفاق على الغياب.",
+  "aen": "That most sentences carry no spelling code, so agreement there is agreement on absence.",
+  "car": "الإملاء يتجاوز 100% في الكتلة العليا، لكن 5.35% فقط من الجمل لها كود إملائي. لا يجوز تقديم هذا الرقم كدليل على فهم النظام للإملاء.",
+  "cen": "Spelling exceeds 100% in the top band, yet only 5.35% of sentences have a spelling code. The figure is not evidence that the system understands spelling."
+ },
+ {
+  "id": "C11",
+  "sec": "errors",
+  "tar": "الفجوة بين البُعد والسبب في الكتلة العليا",
+  "ten": "The dimension-reason gap in the top band",
+  "figs": [
+   [
+    "bench.per_band.b5.rule_based.exact",
+    "القاعدي تام (%)",
+    "rule exact (%)",
+    "41.03"
+   ],
+   [
+    "bench.per_band.b5.rule_based.category",
+    "القاعدي بُعد (%)",
+    "rule category (%)",
+    "92.31"
+   ],
+   [
+    "c11.gap",
+    "الفجوة",
+    "gap (points)",
+    "51.28"
+   ]
+  ],
+  "far": "92.31% − 41.03% = 51.28 نقطة.",
+  "fen": "92.31% − 41.03% = 51.28 points.",
+  "aar": "أن الكتلة العليا فيها 78 جملة، فالفجوة ثابتة بما يكفي للقراءة.",
+  "aen": "That the top band holds 78 sentences, enough for the gap to be read.",
+  "car": "في الكتلة 16-19 يصيب القاعدي البُعد في 92.31% ويصيب السبب في 41.03% فقط. هنا يظهر أن تفصيل السبب داخل البُعد هو الحد الحقيقي للمهمة.",
+  "cen": "In the 16-19 band the rule system gets the dimension 92.31% of the time and the reason only 41.03%. This is where the real ceiling of the task shows: naming the reason inside the dimension."
+ },
+ {
+  "id": "C12",
+  "sec": "errors",
+  "tar": "دقة البُعد في الكتلة الوسطى",
+  "ten": "Dimension accuracy in the middle band",
+  "figs": [
+   [
+    "c12.gpt",
+    "GPT 10-12 بُعد (%)",
+    "GPT 10-12 category (%)",
+    "50.21"
+   ],
+   [
+    "c12.gem",
+    "Gemini (%)",
+    "Gemini (%)",
+    "60.19"
+   ],
+   [
+    "c12.rule",
+    "القاعدي (%)",
+    "rule (%)",
+    "61.86"
+   ]
+  ],
+  "far": "الكتلة 10-12: GPT 50.21%، Gemini 60.19%، القاعدي 61.86%.",
+  "fen": "band 10-12: GPT 50.21%, Gemini 60.19%, rule-based 61.86%.",
+  "aar": "أن الكتلة الوسطى أكبر كتلة (721 جملة)، فنتيجتها الأكثر موثوقية بين الكتل.",
+  "aen": "That the middle band is the largest (721 sentences), making its result the most reliable of the five.",
+  "car": "في أكبر كتلة يتقدم القاعدي على النموذجين في تطابق البُعد (61.86%). على البيانات الأكثر ثقة، القواعد الصريحة أفضل في تحديد نوع الصعوبة.",
+  "cen": "In the largest band the rule system leads both models on dimension match (61.86%). On the most reliable data, explicit rules identify the kind of difficulty better."
+ },
+ {
+  "id": "C13",
+  "sec": "errors",
+  "tar": "التطابق التام ينهار مع السبب الثاني",
+  "ten": "Exact match collapses at the second reason",
+  "figs": [
+   [
+    "c13.one",
+    "سبب واحد (%)",
+    "one reason (%)",
+    "60.27"
+   ],
+   [
+    "c13.two",
+    "سببان (%)",
+    "two reasons (%)",
+    "30.87"
+   ],
+   [
+    "c13.ratio",
+    "النسبة",
+    "ratio",
+    "1.95"
+   ]
+  ],
+  "far": "60.27 ÷ 30.87 = 1.95.",
+  "fen": "60.27 ÷ 30.87 = 1.95.",
+  "aar": "أن المقارنة على 1533 جملة بسبب واحد و230 بسببين، وكلاهما عينة كافية.",
+  "aen": "That the comparison rests on 1533 one-reason and 230 two-reason sentences, both adequate samples.",
+  "car": "دقة Gemini تنخفض إلى 51% من قيمتها عند إضافة سبب ثان. التطابق التام مقياس قاسٍ: أي سبب زائد يلغي الإصابة.",
+  "cen": "Gemini's accuracy falls to 51% of its value once a second reason appears. Exact match is a harsh measure: one extra reason voids a hit."
+ },
+ {
+  "id": "C14",
+  "sec": "errors",
+  "tar": "كم سببًا زائدًا ينتج النظام",
+  "ten": "How many extra reasons a system emits",
+  "figs": [
+   [
+    "c14.added",
+    "أسباب مضافة (Gemini)",
+    "reasons added (Gemini)",
+    "576"
+   ],
+   [
+    "c14.dropped",
+    "أسباب محذوفة",
+    "reasons dropped",
+    "272"
+   ],
+   [
+    "x.n",
+    "جمل",
+    "sentences",
+    "1,793"
+   ]
+  ],
+  "far": "576 إضافة مقابل 272 حذفًا على 1,793 جملة.",
+  "fen": "576 additions against 272 drops over 1,793 sentences.",
+  "aar": "أن العدّ يشمل كل بُعد مختلف في الجمل التي اختلفت أبعادها فقط.",
+  "aen": "That the count covers every differing dimension in the sentences whose dimension sets differed.",
+  "car": "Gemini يضيف أكثر مما يحذف (576 مقابل 272). الميل للإضافة يعني أن النظام يفضّل تغطية الأسباب على دقة تعدادها.",
+  "cen": "Gemini adds more than it drops (576 against 272). The bias to addition means the system prefers covering reasons over counting them exactly."
+ },
+ {
+  "id": "C15",
+  "sec": "errors",
+  "tar": "أفضل نظام يخطئ في سُدس الحالات على أحسن مستوى",
+  "ten": "Even the best point misses one case in six",
+  "figs": [
+   [
+    "c15.miss",
+    "الفاقد على أفضل مستوى (%)",
+    "missed at the best level (%)",
+    "11.48"
+   ],
+   [
+    "c15.n",
+    "جمل المستوى 9",
+    "sentences at level 9",
+    "61"
+   ]
+  ],
+  "far": "100% − 88.52% = 11.48% أي نحو 7 جملة من 61.",
+  "fen": "100% − 88.52% = 11.48%, about 7 of 61 sentences.",
+  "aar": "أن 88.52% هي أعلى نقطة في السلم كله، لا متوسط النظام.",
+  "aen": "That 88.52% is the single highest point on the ladder, not the system average.",
+  "car": "حتى في أفضل نقطة يفوّت النظام نحو 7 جمل من 61. لا يوجد مستوى واحد يصل فيه أي نظام إلى الكمال، وهذا يحد من أي استخدام آلي للشرح بلا مراجعة بشرية.",
+  "cen": "Even at the best point the system misses about 7 of 61 sentences. No system reaches perfection at any level, which limits any automated use of the explanations without human review."
+ },
+ {
+  "id": "C16",
+  "sec": "errors",
+  "tar": "أين يقع خطأ النظام: في النوع أم في العدد",
+  "ten": "Where the error sits: kind or count",
+  "figs": [
+   [
+    "c16.cat",
+    "أفضل دقة بُعد (%)",
+    "best category accuracy (%)",
+    "92.31"
+   ],
+   [
+    "c16.ex",
+    "أفضل دقة تامة (%)",
+    "best exact accuracy (%)",
+    "79.49"
+   ],
+   [
+    "c16.diff",
+    "الفجوة",
+    "gap (points)",
+    "12.82"
+   ]
+  ],
+  "far": "92.31% − 79.49% = 12.82 نقطة.",
+  "fen": "92.31% − 79.49% = 12.82 points.",
+  "aar": "أن هذين أفضل رقمين في كل الكتل والأنظمة، وقد يأتيان من نظامين مختلفين.",
+  "aen": "That these are the best two figures across all bands and systems, possibly from different systems.",
+  "car": "أفضل دقة بُعد في أي كتلة تبلغ 92.31% وأفضل دقة تامة 79.49%. الخطأ الأكبر في النوع لا في العدد: الأنظمة تعرف أي بُعد يشتكي، وتختلف في تسمية السبب بعينه.",
+  "cen": "The best dimension accuracy in any band is 92.31% and the best exact accuracy 79.49%. The bigger error is in kind, not count: systems know which dimension complains and differ on naming the exact reason."
+ },
+ {
+  "id": "A31",
+  "sec": "reasons",
+  "tar": "المفردات أكثر سبب يذكره المُعلِّمون",
+  "ten": "Vocabulary is the most cited reason",
+  "figs": [
+   [
+    "x.dim_share.vocabulary",
+    "نسبة الجمل",
+    "sentences with it (%)",
+    "56.89"
+   ]
+  ],
+  "far": "1,020 ÷ 1,793 × 100 = 56.89% تقريبًا، أي أن المفردات ترد في أكثر من نصف الجمل.",
+  "fen": "1,020 ÷ 1,793 × 100 = 56.89% roughly, so vocabulary appears in more than half the sentences.",
+  "aar": "أن السبب المذكور هو ما اختاره المُعلِّم من دليل المستوى، لا كل ما يمكن قياسه في الجملة.",
+  "aen": "That a cited reason is what the annotator chose from the level guideline, not everything measurable in the sentence.",
+  "car": "المفردات هي السبب الأكثر ذكرًا (56.89%)، أي أن الحكم على صعوبة الجملة العربية هنا حكم على كلماتها أولًا. هذه أهم نتيجة في هذا القسم.",
+  "cen": "Vocabulary is the most cited reason (56.89%), so judging Arabic sentence difficulty here is mainly judging its words. This is the key result of this section."
+ },
+ {
+  "id": "A32",
+  "sec": "reasons",
+  "tar": "التركيب ثاني الأسباب",
+  "ten": "Syntax comes second",
+  "figs": [
+   [
+    "x.dim_share.syntax",
+    "نسبة الجمل",
+    "sentences with it (%)",
+    "21.64"
+   ],
+   [
+    "a32.ratio",
+    "المفردات ÷ التركيب",
+    "vocabulary ÷ syntax",
+    "2.63"
+   ]
+  ],
+  "far": "56.89 ÷ 21.64 = 2.63.",
+  "fen": "56.89 ÷ 21.64 = 2.63.",
+  "aar": "أن النسب تحسب على مستوى الجملة (كم جملة تحمل هذا البُعد) لا على عدد الأكواد.",
+  "aen": "That rates count sentences carrying the dimension, not the number of codes.",
+  "car": "التركيب يظهر في 21.64% من الجمل، أي نحو نصف حضور المفردات. القارئ الذي يفشل في جملة سيعزو ذلك للمعنى غالبًا قبل البناء النحوي.",
+  "cen": "Syntax appears in 21.64% of sentences, about half the vocabulary rate. A reader who fails on a sentence will more often blame meaning than grammatical structure."
+ },
+ {
+  "id": "A33",
+  "sec": "reasons",
+  "tar": "المحتوى أقل الأسباب ذكرًا",
+  "ten": "Content is the least cited reason",
+  "figs": [
+   [
+    "x.dim_share.content",
+    "نسبة الجمل",
+    "sentences with it (%)",
+    "3.46"
+   ],
+   [
+    "x.dim_share.vocabulary",
+    "المفردات",
+    "vocabulary (%)",
+    "56.89"
+   ]
+  ],
+  "far": "3.46% مقابل 56.89%، أي فرق 53.43 نقطة مئوية.",
+  "fen": "3.46% against 56.89%, a gap of 53.43 percentage points.",
+  "aar": "أن «المحتوى» في الدليل يعني مستوى التجريد والمعرفة السابقة، وهو مفهوم يصعب إثباته من جملة واحدة.",
+  "aen": "That \"content\" in the guideline means abstraction and prior knowledge, hard to establish from a single sentence.",
+  "car": "بُعد المحتوى نادر جدًا (3.46%). حين تُقاس الصعوبة على جملة معزولة يختفي أثر المعرفة السابقة، لأن السياق الذي يجعل المحتوى صعبًا قد حُذف.",
+  "cen": "The content dimension is rare (3.46%). Measuring difficulty on an isolated sentence erases prior-knowledge effects, because the context that makes content hard has been removed."
+ },
+ {
+  "id": "A34",
+  "sec": "reasons",
+  "tar": "الإملاء والصرف",
+  "ten": "Spelling and morphology",
+  "figs": [
+   [
+    "x.dim_share.spelling",
+    "الإملاء (%)",
+    "spelling (%)",
+    "5.35"
+   ],
+   [
+    "x.dim_share.morphology",
+    "الصرف (%)",
+    "morphology (%)",
+    "14.89"
+   ]
+  ],
+  "far": "الإملاء 5.35% والصرف 14.89% من الجمل.",
+  "fen": "spelling 5.35% and morphology 14.89% of sentences.",
+  "aar": "أن أكواد الإملاء تبدأ بحرف O في المخزون، وأكواد الصرف بحرف M، وقد تحققنا من عدم اختلاطها.",
+  "aen": "That spelling codes start with O in the inventory and morphology codes with M; we verified they do not mix.",
+  "car": "الصرف يظهر في 14.89% من الجمل، أي أكثر من ضعف الإملاء (5.35%). البنية الصرفية للكلمة العربية سبب صعوبة أكبر من رسمها.",
+  "cen": "Morphology appears in 14.89% of sentences, more than double spelling (5.35%). Arabic word structure drives difficulty more than its spelling."
+ },
+ {
+  "id": "A35",
+  "sec": "reasons",
+  "tar": "عدد الكلمات كسبب صريح",
+  "ten": "Word count as an explicit reason",
+  "figs": [
+   [
+    "x.dim_share.word_count",
+    "نسبة الجمل",
+    "sentences with it (%)",
+    "8.09"
+   ],
+   [
+    "x.spearman_level_words",
+    "ارتباط الطول بالمستوى",
+    "length-level Spearman",
+    "0.67"
+   ]
+  ],
+  "far": "8.09% من الجمل تحمل سببًا صريحًا لعدد الكلمات.",
+  "fen": "8.09% of sentences carry an explicit word-count reason.",
+  "aar": "أن سبب «عدد الكلمات» يُذكر فقط عندما ينص عليه دليل المستوى، لا لكل جملة طويلة.",
+  "aen": "That a word-count reason is cited only where the level guideline names it, not for every long sentence.",
+  "car": "عدد الكلمات يُذكر كسبب في 8.09% فقط، مع أن الارتباط بين الطول والمستوى 0.67. أي أن الطول يؤثر فعليًا أكثر مما يُصرَّح به في التفسير.",
+  "cen": "Word count is cited in only 8.09% of sentences although length correlates 0.67 with level. Length matters more in practice than the explanations admit."
+ },
+ {
+  "id": "A36",
+  "sec": "reasons",
+  "tar": "سبب واحد لكل جملة تقريبًا",
+  "ten": "About one reason per sentence",
+  "figs": [
+   [
+    "x.labels_total",
+    "إجمالي الأكواد",
+    "total labels",
+    "2,050"
+   ],
+   [
+    "x.labels_mean",
+    "لكل جملة",
+    "per sentence",
+    "1.14"
+   ]
+  ],
+  "far": "2,050 كودًا ÷ 1,793 جملة = 1.143 كود للجملة.",
+  "fen": "2,050 labels ÷ 1,793 sentences = 1.143 labels per sentence.",
+  "aar": "أن كل كود يُعد مرة واحدة للجملة حتى لو تكرر في أكثر من بُعد (لم يتكرر).",
+  "aen": "That each code counts once per sentence even if listed twice (it was not).",
+  "car": "معدل 1.14 كود للجملة يعني أن الشرح مضغوط: سبب أو سببان لكل حكم. هذا يجعل التفسير سهل القراءة لكنه يخفي أسبابًا محتملة لم تُذكر.",
+  "cen": "At 1.14 labels per sentence the explanation is compact: one or two reasons per judgement. That keeps it readable but hides plausible reasons left unmentioned."
+ },
+ {
+  "id": "A37",
+  "sec": "reasons",
+  "tar": "أغلب الجمل بسبب واحد",
+  "ten": "Most sentences have exactly one reason",
+  "figs": [
+   [
+    "x.labels_dist.1",
+    "جملة بسبب واحد",
+    "one label",
+    "1,533"
+   ],
+   [
+    "a37.share",
+    "النصيب (%)",
+    "share (%)",
+    "85.5"
+   ]
+  ],
+  "far": "1,533 ÷ 1,793 × 100 = 85.50%",
+  "fen": "1,533 ÷ 1,793 × 100 = 85.50%",
+  "aar": "أن الجملة قد تحمل أكثر من سبب ووُسمت بواحد فقط لأن المُعلِّم رجّح الأظهر.",
+  "aen": "That a sentence can carry several reasons and got only one because the annotator picked the clearest.",
+  "car": "1,533 جملة (85.5%) بسبب واحد فقط. أي مقياس لـ«غنى الشرح» على هذه البيانات سيكون منخفضًا بطبيعتها.",
+  "cen": "1,533 sentences (85.5%) carry a single reason. Any measure of explanatory richness on this data is low by construction."
+ },
+ {
+  "id": "A38",
+  "sec": "reasons",
+  "tar": "جمل بلا أي سبب",
+  "ten": "Sentences with no reason at all",
+  "figs": [
+   [
+    "x.no_label_n",
+    "جمل بلا كود",
+    "sentences with no label",
+    "12"
+   ],
+   [
+    "a38.share",
+    "النصيب (%)",
+    "share (%)",
+    "0.67"
+   ]
+  ],
+  "far": "12 ÷ 1,793 × 100 = 0.67%؛ مستوياتها 2, 7, 8, 10, 12, 14.",
+  "fen": "12 ÷ 1,793 × 100 = 0.67%; their levels are 2, 7, 8, 10, 12, 14.",
+  "aar": "أن الخلو من الكود يعني أن لا سببًا في دليل ذلك المستوى ينطبق، لا أن الجملة غير موسومة.",
+  "aen": "That an empty label list means no guideline reason for that level applies, not that the sentence is unannotated.",
+  "car": "12 جملة بلا سبب، موزعة على المستويات 2, 7, 8, 10, 12, 14. وجودها يعني أن الشرح ليس إلزاميًا في كل حالة، ويجب استثناؤها من أي حساب نسبي.",
+  "cen": "12 sentences carry no reason, spread over levels 2, 7, 8, 10, 12, 14. Their existence shows explanations are not mandatory, and they must be excluded from rate denominators."
+ },
+ {
+  "id": "A39",
+  "sec": "reasons",
+  "tar": "جمل بأكثر من سبب",
+  "ten": "Sentences with more than one reason",
+  "figs": [
+   [
+    "x.multi_label_n",
+    "جمل متعددة الأسباب",
+    "multi-label sentences",
+    "248"
+   ],
+   [
+    "x.multi_label_share",
+    "النصيب (%)",
+    "share (%)",
+    "13.83"
+   ]
+  ],
+  "far": "248 ÷ 1,793 × 100 = 13.83%",
+  "fen": "248 ÷ 1,793 × 100 = 13.83%",
+  "aar": "أن الجمع بين الأسباب يأتي من اتفاق مُعلِّمين في الجمل المشتركة أو من اختيار مُعلِّم واحد لأكثر من سبب.",
+  "aen": "That combined reasons come either from annotator agreement on shared sentences or from one annotator choosing several.",
+  "car": "248 جملة (13.83%) تحمل سببين أو أكثر، وثلاث جمل فقط تحمل أربعة. تعدد الأسباب نادر نسبيًا في هذه المجموعة.",
+  "cen": "248 sentences (13.83%) carry two or more reasons and only three carry four. Multi-reason sentences are relatively rare here."
+ },
+ {
+  "id": "A40",
+  "sec": "reasons",
+  "tar": "الكود الأكثر استخدامًا",
+  "ten": "The single most used code",
+  "figs": [
+   [
+    "a40.code",
+    "الكود",
+    "code",
+    "V14-2"
+   ],
+   [
+    "a40.n",
+    "مرات",
+    "times",
+    "317"
+   ],
+   [
+    "a40.share",
+    "من كل الأكواد (%)",
+    "of all labels (%)",
+    "17.68"
+   ]
+  ],
+  "far": "317 ÷ 2,050 × 100 = 15.46%.",
+  "fen": "317 ÷ 2,050 × 100 = 15.46%.",
+  "aar": "أن الكود يخص المستوى 14 وأن كل الجمل التي حملته في المستوى 14 فعلًا (تحققنا من عدم وجود كود بمستوى مخالف).",
+  "aen": "That the code belongs to level 14 and every sentence carrying it really is level 14 (no level-mismatched codes here).",
+  "car": "الكود V14-2 وحده 15.46% من كل الأكواد. سبب واحد يفسر سُبع البيانات التفسيرية، وهذا يجعل المقياس عرضة للتركيز على ظاهرة واحدة.",
+  "cen": "Code V14-2 alone accounts for 15.46% of all labels. One reason explains a seventh of the explanatory data, making the measure vulnerable to a single phenomenon."
+ },
+ {
+  "id": "A41",
+  "sec": "reasons",
+  "tar": "الكودان الأولان معًا",
+  "ten": "The top two codes together",
+  "figs": [
+   [
+    "a41.n1",
+    "V14-2",
+    "V14-2",
+    "317"
+   ],
+   [
+    "a41.n2",
+    "V12-1",
+    "V12-1",
+    "306"
+   ],
+   [
+    "a41.share",
+    "من كل الأكواد (%)",
+    "of all labels (%)",
+    "30.39"
+   ]
+  ],
+  "far": "(317 + 306) ÷ 2,050 × 100 = 30.39%.",
+  "fen": "(317 + 306) ÷ 2,050 × 100 = 30.39%.",
+  "aar": "أن الكودين من بُعد المفردات وأن كلاهما في نطاق المستويات الكثيف (12 و14).",
+  "aen": "That both codes belong to vocabulary and both sit in the dense level range (12 and 14).",
+  "car": "الكودان V14-2 وV12-1 يمثلان 30.39% من الأكواد. أي تقييم لنظام يشرح الصعوبة سيتحدد عمليًا بقدرته على إنتاج هذين السببين.",
+  "cen": "Codes V14-2 and V12-1 make up 30.39% of all labels. A system's score is practically decided by producing these two reasons."
+ },
+ {
+  "id": "A42",
+  "sec": "reasons",
+  "tar": "المخزون أكبر من المستخدم",
+  "ten": "The inventory is larger than what is used",
+  "figs": [
+   [
+    "x.codes_distinct_used",
+    "أكواد مستخدمة",
+    "codes used",
+    "103"
+   ],
+   [
+    "x.codes_distinct_inventory",
+    "أكواد المخزون",
+    "codes in inventory",
+    "148"
+   ],
+   [
+    "a42.unused",
+    "غير مستخدمة",
+    "never used",
+    "45"
+   ]
+  ],
+  "far": "103 من 148، أي 45 كودًا لم يُستخدم في أي جملة.",
+  "fen": "103 of 148; 45 codes never appear on a sentence.",
+  "aar": "أن عدم الاستخدام لا يعني خطأً في المخزون؛ قد تكون الجمل التي تستدعيها خارج عينة الاتفاق.",
+  "aen": "That non-use is not an inventory error; the sentences that would trigger them may sit outside the agreement sample.",
+  "car": "45 كودًا (30.41% من المخزون) لا يظهر أبدًا. هذا يعني أن التغطية اللغوية للمجموعة أضيق من دليل الوسم الكامل.",
+  "cen": "45 codes (30.41% of the inventory) never appear. The set's linguistic coverage is narrower than the full guideline."
+ },
+ {
+  "id": "A45",
+  "sec": "reasons",
+  "tar": "أكواد «أخرى» بلا مستوى",
+  "ten": "Other-codes with no level",
+  "figs": [
+   [
+    "x.codes_other_suffix",
+    "أكواد بصيغة -O",
+    "codes ending -O",
+    "60"
+   ],
+   [
+    "x.codes_no_level",
+    "أكواد بمستوى فارغ",
+    "inventory codes with null level",
+    "4"
+   ]
+  ],
+  "far": "60 استخدامًا لأكواد تنتهي بـ-O، و4 كودًا في المخزون مستواه فارغ.",
+  "fen": "60 uses of codes ending in -O and 4 inventory codes with a null level.",
+  "aar": "أن كود -O يعني «سبب آخر غير مدرج»، وأنه لا ينتمي إلى مستوى محدد في الدليل.",
+  "aen": "That an -O code means \"another reason not listed\" and belongs to no specific guideline level.",
+  "car": "60 استخدامًا لأسباب خارج القائمة المرقمة. أي تحليل يربط الكود بمستواه يجب أن يستثني هذه الفئة، وإلا نسبتُها إلى المستوى صفر خطأً.",
+  "cen": "60 uses of reasons outside the numbered list. Any analysis linking a code to its level must exclude this class, or it would attribute them to level zero."
+ },
+ {
+  "id": "A47",
+  "sec": "reasons",
+  "tar": "الإملاء بأقل عدد أكواد",
+  "ten": "Spelling has the fewest codes",
+  "figs": [
+   [
+    "a47.sp",
+    "أكواد الإملاء",
+    "spelling codes",
+    "7"
+   ],
+   [
+    "a47.voc",
+    "أكواد المفردات",
+    "vocabulary codes",
+    "46"
+   ]
+  ],
+  "far": "7 أكواد إملاء مقابل 46 كود مفردات في المخزون (148 كودًا إجمالًا).",
+  "fen": "7 spelling codes against 46 vocabulary codes in the inventory (148 in total).",
+  "aar": "أن عدد الأكواد يعكس تفصيل الدليل لكل بُعد، وأن قلة الأكواد تعني وصفًا أخشن لا أهمية أقل.",
+  "aen": "That code counts mirror how finely the guideline splits each dimension; fewer codes mean coarser description, not lower importance.",
+  "car": "الفارق بين 7 أكواد إملاء و46 كود مفردات (6.57 ضعفًا) يفسر جزئيًا لماذا تبدو المفردات مهيمنة في أي حساب يعتمد على عدد الأكواد بدل عدد الجمل.",
+  "cen": "The gap between 7 spelling codes and 46 vocabulary codes (6.57 times) partly explains why vocabulary dominates any count based on codes rather than sentences."
+ },
+ {
+  "id": "A48",
+  "sec": "reasons",
+  "tar": "أكثر الأسباب في المستوى 12",
+  "ten": "The most cited reason at level 12",
+  "figs": [
+   [
+    "a48.code",
+    "الكود",
+    "code",
+    "V12-1"
+   ],
+   [
+    "a48.n",
+    "مرات",
+    "times",
+    "306"
+   ],
+   [
+    "a48.share",
+    "من جمل المستوى 12 (%)",
+    "of level-12 sentences (%)",
+    "72.34"
+   ]
+  ],
+  "far": "306 ÷ 423 × 100 = 72.34%.",
+  "fen": "306 ÷ 423 × 100 = 72.34%.",
+  "aar": "أن الكود V12-1 يخص المستوى 12 وأنه لا يظهر إلا على جمل في ذلك المستوى.",
+  "aen": "That code V12-1 belongs to level 12 and appears only on sentences at that level.",
+  "car": "306 جملة من 423 في المستوى 12 تحمل الكود V12-1 أي 72.34% منه. المستوى 12 مفسَّر في معظمه بسبب واحد محدد.",
+  "cen": "306 of the 423 level-12 sentences carry code V12-1, 72.34% of the level. Level 12 is explained mostly by one specific reason."
+ },
+ {
+  "id": "A49",
+  "sec": "systems",
+  "tar": "GPT-5.5 يطابق الشرح البشري في 56.4%",
+  "ten": "GPT-5.5 matches the human reasons 56.4% of the time",
+  "figs": [
+   [
+    "x.systems.gpt.exact",
+    "تطابق تام (%)",
+    "exact match (%)",
+    "56.44"
+   ],
+   [
+    "x.systems.gpt.exact_n",
+    "عدد الجمل",
+    "sentences",
+    "1,012"
+   ]
+  ],
+  "far": "1,012 ÷ 1,793 × 100 = 56.44%.",
+  "fen": "1,012 ÷ 1,793 × 100 = 56.44%.",
+  "aar": "أن التطابق التام يعني تطابق مجموعة الأكواد كلها (البُعد ورقمه) مع الذهب، لا مجرد الاتفاق على البُعد.",
+  "aen": "That exact match means the full set of codes (dimension and index) equals gold, not just the dimension.",
+  "car": "GPT-5.5 ينتج نفس مجموعة الأسباب في 56.44% من الحالات، أي 1,012 جملة من 1,793. هذا يطابق ما نشره أصحاب المجموعة (56.4%)، وهو تحقق مستقل لحسابنا.",
+  "cen": "GPT-5.5 returns the same reason set in 56.44% of cases, 1,012 of 1,793 sentences. This matches the figure the dataset authors report (56.4%), an independent check on our computation."
+ },
+ {
+  "id": "A50",
+  "sec": "systems",
+  "tar": "Gemini-3-Flash قريب من GPT",
+  "ten": "Gemini-3-Flash is close to GPT",
+  "figs": [
+   [
+    "x.systems.gemini.exact",
+    "تطابق تام (%)",
+    "exact match (%)",
+    "55.77"
+   ],
+   [
+    "a50.diff",
+    "الفرق عن GPT",
+    "gap to GPT (points)",
+    "0.67"
+   ]
+  ],
+  "far": "56.44 − 55.77 = 0.67 نقطة مئوية.",
+  "fen": "56.44 − 55.77 = 0.67 percentage points.",
+  "aar": "أن النموذجين تلقيا نفس المدخلات (الجملة والمستوى الذهبي) في إعداد أربع أمثلة.",
+  "aen": "That both models got the same input (sentence plus gold level) in a four-shot setting.",
+  "car": "الفارق 0.67 نقطة فقط. النموذجان يتقاسمان معظم النجاح والفشل نفسه، ولذلك لا يصح تقديم أحدهما كبديل أفضل بوضوح.",
+  "cen": "The gap is only 0.67 points. The two models share most successes and failures, so neither is clearly the better substitute."
+ },
+ {
+  "id": "A51",
+  "sec": "systems",
+  "tar": "النظام القاعدي يفوز على مستوى البُعد",
+  "ten": "The rule-based system wins at dimension level",
+  "figs": [
+   [
+    "x.systems.rule_based.category",
+    "تطابق البُعد (%)",
+    "category match (%)",
+    "65.7"
+   ],
+   [
+    "x.systems.gpt.category",
+    "GPT",
+    "GPT (%)",
+    "64.14"
+   ],
+   [
+    "x.systems.gemini.category",
+    "Gemini",
+    "Gemini (%)",
+    "64.81"
+   ]
+  ],
+  "far": "القاعدي 65.7% مقابل GPT 64.14% وGemini 64.81%.",
+  "fen": "rule-based 65.7% against GPT 64.14% and Gemini 64.81%.",
+  "aar": "أن «تطابق البُعد» يسأل فقط: هل الأبعاد المذكورة هي نفسها، بغض النظر عن رقم السبب؟",
+  "aen": "That \"category match\" asks only whether the named dimensions are the same, ignoring which numbered reason was used.",
+  "car": "النظام القاعدي، وهو بلا تدريب، يتقدم على النموذجين في تطابق البُعد (65.7%) رغم تدهوره في التطابق التام. أي أنه يعرف «أين» الصعوبة ويخطئ في «أي سبب بعينه».",
+  "cen": "The training-free rule system beats both models on dimension match (65.7%) while losing badly on exact match. It knows where the difficulty lies but misses which specific reason applies."
+ },
+ {
+  "id": "A52",
+  "sec": "systems",
+  "tar": "الفجوة بين التطابقين للنظام القاعدي",
+  "ten": "The rule system gap between the two metrics",
+  "figs": [
+   [
+    "a52.cat",
+    "تطابق البُعد (%)",
+    "category (%)",
+    "65.7"
+   ],
+   [
+    "a52.ex",
+    "تطابق تام (%)",
+    "exact (%)",
+    "40.77"
+   ],
+   [
+    "a52.gap",
+    "الفجوة",
+    "gap (points)",
+    "24.93"
+   ]
+  ],
+  "far": "65.7 − 40.77 = 24.93 نقطة.",
+  "fen": "65.7 − 40.77 = 24.93 points.",
+  "aar": "أن الفجوة تقيس القدرة على اختيار البُعد الصحيح مع الخطأ في رقم السبب داخل البُعد.",
+  "aen": "That the gap measures picking the right dimension while missing the specific reason index within it.",
+  "car": "فجوة 24.93 نقطة هي أكبر فجوة بين الأنظمة الثلاثة: النظام يعرف البُعد ويخطئ التفصيل. هذا يعني أن تفصيل الأسباب داخل البُعد هو الجزء الأصعب في المهمة.",
+  "cen": "A 24.93-point gap, the largest of the three: the system knows the dimension and misses the detail. Detailing reasons inside a dimension is the hard part of the task."
+ },
+ {
+  "id": "A53",
+  "sec": "systems",
+  "tar": "أين يتقارب النظامان اللغويان",
+  "ten": "Where the two language models converge",
+  "figs": [
+   [
+    "x.systems.pairwise.gemini|gpt",
+    "اتفاق Gemini وGPT (%)",
+    "Gemini-GPT agreement (%)",
+    "67.32"
+   ],
+   [
+    "a53.rule",
+    "اتفاق GPT والقاعدي (%)",
+    "GPT-rule agreement (%)",
+    "30.9"
+   ]
+  ],
+  "far": "اتفاق GPT مع Gemini = 67.32%، ومع القاعدي = 30.9%.",
+  "fen": "GPT agrees with Gemini 67.32% of the time and with the rule system 30.9%.",
+  "aar": "أن الاتفاق هنا على مجموعة الأكواد كاملة بين نظامين، لا على الذهب.",
+  "aen": "That agreement here is between two systems on the full code set, not against gold.",
+  "car": "النموذجان يتفقان في 67.32% من الجمل ويتفقان مع القاعدي في نحو الثلث فقط. اتفاق النموذجين أعلى من دقتهما ضد الذهب، أي أنهما يخطئان بالطريقة نفسها.",
+  "cen": "The two models agree on 67.32% of sentences but agree with the rule system only about a third of the time. Their agreement exceeds their accuracy against gold, meaning they err the same way."
+ },
+ {
+  "id": "A54",
+  "sec": "systems",
+  "tar": "أعلى تشابه جزئي",
+  "ten": "The highest partial overlap",
+  "figs": [
+   [
+    "x.systems.gemini.jaccard",
+    "تشابه Gemini (%)",
+    "Gemini Jaccard (%)",
+    "70.88"
+   ],
+   [
+    "x.systems.gpt.jaccard",
+    "GPT (%)",
+    "GPT (%)",
+    "67.07"
+   ],
+   [
+    "x.systems.rule_based.jaccard",
+    "القاعدي (%)",
+    "rule-based (%)",
+    "57.44"
+   ]
+  ],
+  "far": "جاكارد Gemini 70.88% وGPT 67.07% والقاعدي 57.44%.",
+  "fen": "Jaccard: Gemini 70.88%, GPT 67.07%, rule-based 57.44%.",
+  "aar": "أن جاكارد = التقاطع ÷ الاتحاد، فتحصل الجملة المتطابقة على 1 والفارغة على 1 أيضًا بالتعريف.",
+  "aen": "That Jaccard = intersection ÷ union, so identical sets score 1 and two empty sets also score 1 by definition.",
+  "car": "Gemini يتصدر التشابه الجزئي (70.88%) وإن لم يتصدر التطابق التام. أي أنه يقترب من الجواب أكثر من GPT لكنه يضيف أسبابًا زائدة.",
+  "cen": "Gemini leads on partial overlap (70.88%) without leading on exact match: it gets closer to the answer than GPT but adds extra reasons."
+ },
+ {
+  "id": "A55",
+  "sec": "systems",
+  "tar": "الأنظمة تبالغ في عدد الأسباب",
+  "ten": "Systems over-produce reasons",
+  "figs": [
+   [
+    "x.systems.gemini.labels_mean",
+    "Gemini",
+    "Gemini labels/sentence",
+    "1.39"
+   ],
+   [
+    "x.labels_mean",
+    "الذهب",
+    "gold labels/sentence",
+    "1.14"
+   ],
+   [
+    "x.systems.gpt.labels_mean",
+    "GPT",
+    "GPT labels/sentence",
+    "1.15"
+   ]
+  ],
+  "far": "Gemini 1.39 وGPT 1.15 مقابل الذهب 1.14 سبب لكل جملة.",
+  "fen": "Gemini 1.39, GPT 1.15 against gold 1.14 reasons per sentence.",
+  "aar": "أن متوسط الأسباب يقاس على كل الجمل بما فيها التي بلا سبب.",
+  "aen": "That the mean counts all sentences, including those with no reason.",
+  "car": "كل الأنظمة تنتج أسبابًا أكثر من البشر: Gemini يضيف 0.246 سببًا للجملة. هذا يفسر تفوقه في التشابه الجزئي وتأخره في التطابق التام.",
+  "cen": "Every system produces more reasons than the humans: Gemini adds 0.246 reasons per sentence. That explains its partial-overlap lead and its exact-match lag."
+ },
+ {
+  "id": "A56",
+  "sec": "systems",
+  "tar": "المفردات أضعف بُعد لكل الأنظمة",
+  "ten": "Vocabulary is the weakest dimension",
+  "figs": [
+   [
+    "a56.gpt",
+    "GPT في المفردات (%)",
+    "GPT vocabulary (%)",
+    "80.37"
+   ],
+   [
+    "a56.gem",
+    "Gemini",
+    "Gemini (%)",
+    "79.2"
+   ],
+   [
+    "a56.rule",
+    "القاعدي",
+    "rule-based (%)",
+    "61.91"
+   ]
+  ],
+  "far": "المفردات: GPT 80.37%، Gemini 79.2%، القاعدي 61.91%.",
+  "fen": "vocabulary: GPT 80.37%, Gemini 79.2%, rule-based 61.91%.",
+  "aar": "أن النسبة تعني تطابق مجموعة أكواد ذلك البُعد تحديدًا مع الذهب في كل جملة.",
+  "aen": "That the figure is the share of sentences where that dimension's code set equals gold.",
+  "car": "المفردات أضعف بُعد للأنظمة الثلاثة معًا، وهي أيضًا البُعد الأكثر حضورًا في الذهب. أي أن الأنظمة تفشل حيث توجد معظم الإشارة.",
+  "cen": "Vocabulary is the weakest dimension for all three systems and also the most frequent in gold. The systems fail where most of the signal sits."
+ },
+ {
+  "id": "A57",
+  "sec": "systems",
+  "tar": "الإملاء أسهل بُعد",
+  "ten": "Spelling is the easiest dimension",
+  "figs": [
+   [
+    "a57.gpt",
+    "GPT",
+    "GPT spelling (%)",
+    "96.71"
+   ],
+   [
+    "a57.gem",
+    "Gemini",
+    "Gemini (%)",
+    "96.49"
+   ],
+   [
+    "a57.rule",
+    "القاعدي",
+    "rule-based (%)",
+    "95.65"
+   ]
+  ],
+  "far": "الإملاء: GPT 96.71%، Gemini 96.49%، القاعدي 95.65%.",
+  "fen": "spelling: GPT 96.71%, Gemini 96.49%, rule-based 95.65%.",
+  "aar": "أن معظم الجمل لا تحمل كود إملاء أصلًا، فالتطابق يتحقق غالبًا بالغياب.",
+  "aen": "That most sentences carry no spelling code at all, so agreement is often agreement on absence.",
+  "car": "الإملاء يتجاوز 96.71% للجميع، لكن هذا نجاح سهل: 5.35% فقط من الجمل لها كود إملائي. الاتفاق هنا يعني غالبًا «لا شيء».",
+  "cen": "Spelling scores above 96.71% for everyone, but that is cheap: only 5.35% of sentences have a spelling code. Agreement here mostly means agreeing on nothing."
+ },
+ {
+  "id": "A58",
+  "sec": "systems",
+  "tar": "أين يتفوق النظام القاعدي",
+  "ten": "Where the rule system leads",
+  "figs": [
+   [
+    "a58.rule",
+    "أعلى بُعد للقاعدي (%)",
+    "rule best dimension (%)",
+    "96.54"
+   ],
+   [
+    "a58.gpt",
+    "GPT في البُعد نفسه (%)",
+    "GPT same dimension (%)",
+    "94.37"
+   ]
+  ],
+  "far": "أعلى بُعد للنظام القاعدي = 96.54%، وهو content.",
+  "fen": "rule-based best dimension = 96.54% (content).",
+  "aar": "أن النظام القاعدي يستخرج خصائص صرفية ونحوية بأدوات كامل، فتفوقه متوقع في الأبعاد القابلة للقياس الآلي.",
+  "aen": "That the rule system extracts features with CAMeL tools, so strength in machine-measurable dimensions is expected.",
+  "car": "القاعدي يتفوق في content (96.54%) لأنه يقيسها بقواعد صريحة. تفوقه يقتصر على ما يمكن عده، لا ما يحتاج فهمًا.",
+  "cen": "It leads on content (96.54%) because it measures that dimension with explicit rules. Its lead covers what can be counted, not what needs understanding."
+ },
+ {
+  "id": "A59",
+  "sec": "systems",
+  "tar": "كم جملة يفوتها أفضل نظام",
+  "ten": "How many sentences the best system misses",
+  "figs": [
+   [
+    "a59.miss",
+    "جمل خاطئة",
+    "sentences wrong",
+    "781"
+   ],
+   [
+    "a59.share",
+    "النصيب (%)",
+    "share (%)",
+    "43.56"
+   ]
+  ],
+  "far": "(1,793 − 1,012) ÷ 1,793 × 100 = 43.56%.",
+  "fen": "(1,793 − 1,012) ÷ 1,793 × 100 = 43.56%.",
+  "aar": "أن «خاطئة» تعني أن مجموعة الأسباب مختلفة ولو بسبب واحد.",
+  "aen": "That \"wrong\" means a different reason set, even by one code.",
+  "car": "أفضل نظام يخالف البشر في 781 جملة (43.56%). شرح الصعوبة بالعربية ما زال مهمة غير محلولة لأي نظام.",
+  "cen": "The best system disagrees with the humans on 781 sentences (43.56%). Explaining Arabic difficulty remains unsolved for every system tested."
+ },
+ {
+  "id": "A60",
+  "sec": "systems",
+  "tar": "النظام القاعدي بلا تدريب يقارب النماذج",
+  "ten": "A training-free system nearly matches the models",
+  "figs": [
+   [
+    "a60.rule_cat",
+    "القاعدي (بُعد)",
+    "rule-based category (%)",
+    "65.7"
+   ],
+   [
+    "a60.gpt_cat",
+    "GPT (بُعد)",
+    "GPT category (%)",
+    "64.14"
+   ],
+   [
+    "a60.diff",
+    "الفرق",
+    "gap (points)",
+    "-1.56"
+   ]
+  ],
+  "far": "64.14 − 65.7 = -1.56 نقطة لصالح GPT.",
+  "fen": "64.14 − 65.7 = -1.56 points for GPT.",
+  "aar": "أن القاعدي لا يتدرب ولا يرى أمثلة، بل يستخدم خصائص مستخرجة من الجملة والمستوى المعطى.",
+  "aen": "That the rule system trains on nothing and sees no examples; it uses features extracted from the sentence and the given level.",
+  "car": "الفارق -1.56 نقطة فقط بين نموذج ضخم ونظام قواعد صريح. هذا يعني أن جزءًا كبيرًا من المهمة قابل للتفسير المباشر بخصائص لغوية.",
+  "cen": "Only -1.56 points separate a large model from an explicit rule system. A large part of the task is directly explainable with linguistic features."
+ },
+ {
+  "id": "A61",
+  "sec": "systems",
+  "tar": "أي بُعد يخطئ فيه الجميع",
+  "ten": "Which dimension all systems miss",
+  "figs": [
+   [
+    "a61.dim",
+    "البُعد",
+    "dimension",
+    "spelling"
+   ],
+   [
+    "a61.avg",
+    "أدنى متوسط (%)",
+    "lowest average (%)",
+    "73.83"
+   ]
+  ],
+  "far": "متوسط الأنظمة الثلاثة لكل بُعد؛ الأدنى = 73.83%.",
+  "fen": "average of the three systems per dimension; the lowest is 73.83%.",
+  "aar": "أن المتوسط الحسابي للأنظمة الثلاثة وزن متساوٍ لكل نظام بلا اعتبار لحجمه أو نوعه.",
+  "aen": "That the arithmetic mean gives each system equal weight regardless of type.",
+  "car": "البُعد الأدنى متوسطًا هو vocabulary. هذا هو المكان الذي يجب أن يبدأ فيه أي تحسين للنظام.",
+  "cen": "The lowest-averaging dimension is vocabulary. That is where any system improvement should start."
+ },
+ {
+  "id": "A62",
+  "sec": "systems",
+  "tar": "لا نظام يبلغ نصف البشر",
+  "ten": "No system reaches half the humans",
+  "figs": [
+   [
+    "a62.max",
+    "أفضل تطابق تام (%)",
+    "best exact (%)",
+    "56.44"
+   ],
+   [
+    "a62.gold",
+    "الذهب",
+    "gold baseline (%)",
+    "100"
+   ]
+  ],
+  "far": "أفضل نظام 56.44% مقابل 100% للبشر.",
+  "fen": "best system 56.44% against 100% for the humans.",
+  "aar": "أن «الذهب» هنا هو حكم الأغلبية أو حكم مُعلِّم واحد، وليس حقيقة مطلقة عن النص.",
+  "aen": "That gold here is a majority or single-annotator judgement, not an absolute truth about the text.",
+  "car": "أعلى نتيجة 56.44% تعني أن أكثر من 43.56% من الشروح تختلف عن البشر. ومن يقرأ هذا الرقم يجب أن يتذكر أن البشر أنفسهم اختلفوا في 300 جملة مشتركة.",
+  "cen": "The best score of 56.44% means over 43.56% of explanations differ from the humans. And the humans themselves disagreed on the 300 shared sentences."
+ },
+ {
+  "id": "A63",
+  "sec": "docs",
+  "tar": "حجم مدونة المسابقة",
+  "ten": "How large the shared-task corpus is",
+  "figs": [
+   [
+    "d.n",
+    "المستندات",
+    "documents",
+    "1,922"
+   ],
+   [
+    "d.split_n.train",
+    "التدريب",
+    "train",
+    "1,518"
+   ]
+  ],
+  "far": "عدد المستندات في الملفات الثلاثة = 1,922 (تدريب 1,518 + تحقق 194 + اختبار 210).",
+  "fen": "documents across the three files = 1,922 (train 1,518 + validation 194 + test 210).",
+  "aar": "أن كل صف مستند كامل، وأن المستند لا يتكرر بين الملفات (تحققنا: لا تكرار في المعرّف ولا في النص).",
+  "aen": "That each row is a whole document and no document repeats across files (checked: no duplicate ID and no duplicate text).",
+  "car": "1,922 مستندًا مقابل 1,793 جملة في بارك-إكس. المدونة أكبر من حيث المادة النصية بمرات، لكنها موسومة على مستوى المستند لا الجملة.",
+  "cen": "1,922 documents against 1,793 sentences in BAREC-X. The corpus is far larger in text, but it is labelled at document level, not sentence level."
+ },
+ {
+  "id": "A64",
+  "sec": "docs",
+  "tar": "متوسط مستوى المستند",
+  "ten": "Average document level",
+  "figs": [
+   [
+    "d.mean_level",
+    "المتوسط",
+    "mean",
+    "14.46"
+   ],
+   [
+    "d.median_level",
+    "الوسيط",
+    "median",
+    "14"
+   ]
+  ],
+  "far": "مجموع المستويات ÷ 1,922 = 14.46؛ والوسيط 14.",
+  "fen": "sum of levels ÷ 1,922 = 14.46; median 14.",
+  "aar": "أن مستوى المستند مأخوذ من عمود Readability_Level_19 كما نشره المصدر.",
+  "aen": "That the document level is taken from the Readability_Level_19 column as published.",
+  "car": "متوسط 14.46 أي أن المستند النموذجي في المدونة عند المستوى 14: نصوص متقدمة لا مواد تعليمية مبسطة. هذا فرق جوهري عن بارك-إكس (11.02).",
+  "cen": "A mean of 14.46 puts the typical document at level 14: advanced text, not simplified teaching material. That is a fundamental difference from BAREC-X (11.02)."
+ },
+ {
+  "id": "A65",
+  "sec": "docs",
+  "tar": "قمة المستوى 14",
+  "ten": "The level-14 spike",
+  "figs": [
+   [
+    "d.level_counts.14",
+    "مستندات 14",
+    "level-14 documents",
+    "623"
+   ],
+   [
+    "d.level_share.14",
+    "النصيب (%)",
+    "share (%)",
+    "32.41"
+   ]
+  ],
+  "far": "623 ÷ 1,922 × 100 = 32.41%",
+  "fen": "623 ÷ 1,922 × 100 = 32.41%",
+  "aar": "أن ارتفاع المستوى 14 يعود إلى أن مستوى المستند يُشتق من أصعب جملة فيه، وأصعب جملة في نص طويل تكون متقدمة عادة.",
+  "aen": "That the level-14 spike follows from deriving the document level from its hardest sentence; the hardest sentence of a long text is usually advanced.",
+  "car": "ثلث المستندات (32.41%) في مستوى واحد. هذا يجعل أي متوسط أو تصنيف على المدونة شبه قياس للمستوى 14 نفسه.",
+  "cen": "A third of the documents (32.41%) sit in one level, so any average or classifier over this corpus is nearly a measurement of level 14 itself."
+ },
+ {
+  "id": "A66",
+  "sec": "docs",
+  "tar": "خمسة مستويات غائبة",
+  "ten": "Five levels are missing",
+  "figs": [
+   [
+    "d.levels_absent",
+    "مستويات غائبة",
+    "absent levels",
+    "1, 2, 4, 5, 6"
+   ],
+   [
+    "d.n_levels_absent",
+    "عدد الغائب",
+    "how many are absent",
+    "5"
+   ],
+   [
+    "d.levels_present",
+    "عدد الحاضر",
+    "levels present",
+    "14"
+   ]
+  ],
+  "far": "الحاضر 14 من 19؛ الغائب 1, 2, 4, 5, 6.",
+  "fen": "14 of 19 present; absent: 1, 2, 4, 5, 6.",
+  "aar": "أن الغياب حقيقي في الملفات المنشورة لا في تصفيتنا، وقد تحققنا منه في كل الملفات الثلاثة.",
+  "aen": "That the absence is real in the published files, not in our filtering, and we checked it across all three files.",
+  "car": "المستويات 1, 2, 4, 5, 6 غير موجودة إطلاقًا. أي نموذج يتدرب على هذه المدونة لا يرى نصوصًا للمبتدئين، ولذلك لا يمكن الحكم على أدائه في القراءة المبكرة.",
+  "cen": "Levels 1, 2, 4, 5, 6 do not appear at all. A model trained on this corpus never sees beginner text, so its early-reading performance cannot be judged."
+ },
+ {
+  "id": "A67",
+  "sec": "docs",
+  "tar": "ربع المدونة في أعلى السلم",
+  "ten": "A quarter of the corpus sits at the top",
+  "figs": [
+   [
+    "d.hard_share_16plus",
+    "نسبة ≥16 (%)",
+    "share ≥16 (%)",
+    "24.35"
+   ],
+   [
+    "a67.n",
+    "مستندات ≥16",
+    "documents ≥16",
+    "468"
+   ]
+  ],
+  "far": "468 ÷ 1,922 × 100 = 24.35%",
+  "fen": "468 ÷ 1,922 × 100 = 24.35%",
+  "aar": "أن الحد 16 مأخوذ من سلم بارك نفسه، أي مستوى جامعي متقدم وما فوق.",
+  "aen": "That the threshold 16 comes from the BAREC ladder itself: advanced university and above.",
+  "car": "468 مستندًا (24.35%) عند 16 أو أعلى. المدونة في جوهرها مجموعة نصوص جامعية، لا مجموعة قراءة عامة.",
+  "cen": "468 documents (24.35%) at level 16 or above. The corpus is essentially a university-reading collection, not general reading."
+ },
+ {
+  "id": "A68",
+  "sec": "docs",
+  "tar": "ما يقع في النصف السهل",
+  "ten": "What sits in the easy half",
+  "figs": [
+   [
+    "d.easy_share_12minus",
+    "نسبة ≤12 (%)",
+    "share ≤12 (%)",
+    "11.86"
+   ],
+   [
+    "a68.n",
+    "مستندات ≤12",
+    "documents ≤12",
+    "228"
+   ]
+  ],
+  "far": "228 ÷ 1,922 × 100 = 11.86%",
+  "fen": "228 ÷ 1,922 × 100 = 11.86%",
+  "aar": "أن 12 هو منتصف السلم تقريبًا وأن ما دونه يُعد مادة مدرسية.",
+  "aen": "That 12 is roughly the middle of the ladder and below it counts as school material.",
+  "car": "228 مستندًا (11.86%) فقط عند 12 أو أقل. النصف السهل من المدونة شبه فارغ، وهذا يحد من أي تحليل للقراءة المدرسية.",
+  "cen": "Only 228 documents (11.86%) are at level 12 or below. The easy half of the corpus is nearly empty, which limits any analysis of school-level reading."
+ },
+ {
+  "id": "A69",
+  "sec": "docs",
+  "tar": "مليون كلمة معلنة",
+  "ten": "The declared million words",
+  "figs": [
+   [
+    "d.words_total",
+    "مجموع حقل الكلمات",
+    "sum of Word_Count",
+    "1,039,371"
+   ],
+   [
+    "d.tokens_total",
+    "كلمات النص الفعلية",
+    "actual whitespace tokens",
+    "868,325"
+   ]
+  ],
+  "far": "حقل Word_Count يعطي 1,039,371 كلمة؛ العدّ المباشر من النص يعطي 868,325.",
+  "fen": "the Word_Count field sums to 1,039,371; counting the text directly gives 868,325.",
+  "aar": "أن حقل Word_Count هو ما نشره المصدر، وأن العدّ المباشر يعد كل ما يفصله فراغ.",
+  "aen": "That Word_Count is as published and the direct count splits on whitespace.",
+  "car": "المصدر يعلن «أكثر من مليون كلمة» (1,039,371). العدّ المباشر 868,325 أي أقل بـ171,046 كلمة. نستخدم رقم المصدر عند الحديث عن الحجم ونذكر الفرق دائمًا.",
+  "cen": "The source claims \"over 1M words\" (1,039,371). A direct count gives 868,325, 171,046 fewer. We use the published figure for size and always state the gap."
+ },
+ {
+  "id": "A70",
+  "sec": "docs",
+  "tar": "طول المستند النموذجي",
+  "ten": "Typical document length",
+  "figs": [
+   [
+    "d.words_mean",
+    "المتوسط",
+    "mean words",
+    "540.78"
+   ],
+   [
+    "d.words_median",
+    "الوسيط",
+    "median words",
+    "568.5"
+   ],
+   [
+    "d.words_max",
+    "الأقصى",
+    "max words",
+    "3,083"
+   ]
+  ],
+  "far": "1,039,371 ÷ 1,922 = 540.776 كلمة للمستند؛ الوسيط 568.5.",
+  "fen": "1,039,371 ÷ 1,922 = 540.776 words per document; median 568.5.",
+  "aar": "أن الطول مأخوذ من الحقل المنشور، وأن الوسيط محسوب على المستندات لا على الكلمات.",
+  "aen": "That length comes from the published field and the median is over documents, not words.",
+  "car": "الوسيط (568.5) أعلى من المتوسط (540.78): المستندات القصيرة الكثيرة تسحب المتوسط لأسفل. أطول مستند 3,083 كلمة، أي نحو خمسة أضعاف الوسيط.",
+  "cen": "The median (568.5) exceeds the mean (540.78): many short documents pull the mean down. The longest document holds 3,083 words, about five times the median."
+ },
+ {
+  "id": "A71",
+  "sec": "docs",
+  "tar": "قلة من المستندات تحمل أغلب الكلمات",
+  "ten": "Few documents hold most of the words",
+  "figs": [
+   [
+    "d.long_docs",
+    "مستندات ≥500 كلمة",
+    "documents ≥500 words",
+    "1,081"
+   ],
+   [
+    "d.long_docs_word_share",
+    "نصيبها من الكلمات (%)",
+    "their share of words (%)",
+    "81.27"
+   ]
+  ],
+  "far": "1,081 ÷ 1,922 × 100 = 56.24% من المستندات، وتحمل 81.27% من الكلمات.",
+  "fen": "1,081 ÷ 1,922 × 100 = 56.24% of documents, holding 81.27% of the words.",
+  "aar": "أن عتبة 500 كلمة اختيرت للوصف فقط، ولا تعني حدًا رسميًا في المصدر.",
+  "aen": "That the 500-word threshold is descriptive only and is not an official cut in the source.",
+  "car": "1,081 مستندًا (56.24%) تحمل 81.27% من الكلمات. أي متوسط على مستوى المستند يزن المستندات القصيرة أكثر من وزنها في المادة النصية.",
+  "cen": "1,081 documents (56.24%) carry 81.27% of the words. Document-level averages over-weight short documents relative to their share of text."
+ },
+ {
+  "id": "A72",
+  "sec": "docs",
+  "tar": "طول الجملة داخل المستندات",
+  "ten": "Sentence length inside documents",
+  "figs": [
+   [
+    "d.wps_mean",
+    "متوسط كلمات/جملة",
+    "mean words per sentence",
+    "14.97"
+   ],
+   [
+    "d.sent_mean",
+    "متوسط الجمل/مستند",
+    "mean sentences per document",
+    "36.13"
+   ]
+  ],
+  "far": "1,039,371 كلمة ÷ 69,440 جملة ≈ 14.97 كلمة للجملة.",
+  "fen": "1,039,371 words ÷ about 69,440 sentences = 14.97 words per sentence.",
+  "aar": "أن الجملة تُعد بسطر جديد في حقل النص، وأن Sentence_Count يطابق عدد الأسطر غير الفارغة في كل المستندات.",
+  "aen": "That a sentence is one line in the text field and Sentence_Count equals the non-empty line count in every document.",
+  "car": "جملة المستند (14.97 كلمة) أطول من جملة بارك-إكس (12.27). هذا يفسر جزءًا من فرق المستوى بين المجموعتين: المدونة نصوص كاملة بجمل مركبة.",
+  "cen": "A document sentence (14.97 words) is longer than a BAREC-X sentence (12.27). That explains part of the level gap: the corpus holds full texts with compound sentences."
+ },
+ {
+  "id": "A73",
+  "sec": "docs",
+  "tar": "علاقة طول المستند بمستواه",
+  "ten": "Document length against level",
+  "figs": [
+   [
+    "d.spearman_level_words",
+    "سبيرمان (كلمات)",
+    "Spearman (words)",
+    "0.45"
+   ],
+   [
+    "d.spearman_level_wps",
+    "سبيرمان (كلمات/جملة)",
+    "Spearman (words per sentence)",
+    "0.41"
+   ]
+  ],
+  "far": "سبيرمان مع عدد الكلمات = 0.45، ومع متوسط الجملة = 0.41.",
+  "fen": "Spearman with word count = 0.45, with words per sentence = 0.41.",
+  "aar": "أن الارتباط على مستوى المستند يتأثر بحقيقة أن المستوى مأخوذ من أصعب جملة.",
+  "aen": "That document-level correlation is affected by the level being taken from the hardest sentence.",
+  "car": "الارتباط الموجب (0.45) أضعف من نظيره في بارك-إكس (0.67). المستند الطويل قد يحمل جملة واحدة صعبة ترفع مستواه كله، فينفصل الطول عن الصعوبة.",
+  "cen": "The positive association (0.45) is weaker than in BAREC-X (0.67). A long document may hold one hard sentence that lifts its level, decoupling length from difficulty."
+ },
+ {
+  "id": "A74",
+  "sec": "docs",
+  "tar": "الآداب والعلوم الإنسانية تهيمن",
+  "ten": "Arts and humanities dominate",
+  "figs": [
+   [
+    "d.domain_n.Arts & Humanities",
+    "الآداب",
+    "arts & humanities",
+    "1,367"
+   ],
+   [
+    "a74.share",
+    "النصيب (%)",
+    "share (%)",
+    "71.12"
+   ]
+  ],
+  "far": "1,367 ÷ 1,922 × 100 = 71.12%",
+  "fen": "1,367 ÷ 1,922 × 100 = 71.12%",
+  "aar": "أن حقل Domain يأتي من المصدر بثلاث قيم فقط، وأن كل مستند يحمل قيمة واحدة.",
+  "aen": "That Domain comes from the source with exactly three values and one value per document.",
+  "car": "71.12% من المستندات في الآداب والعلوم الإنسانية. أي حديث عن «صعوبة النصوص العربية» من هذه المدونة هو في معظمه حديث عن نصوص أدبية وإنسانية.",
+  "cen": "71.12% of documents are arts and humanities. Talk of \"Arabic text difficulty\" from this corpus is mostly talk about literary and humanistic prose."
+ },
+ {
+  "id": "A79",
+  "sec": "docs",
+  "tar": "تركّز المصادر",
+  "ten": "Source concentration",
+  "figs": [
+   [
+    "d.n_sources",
+    "المصادر",
+    "sources",
+    "30"
+   ],
+   [
+    "d.top5_share",
+    "نصيب أكبر خمسة (%)",
+    "top five share (%)",
+    "62.8"
+   ],
+   [
+    "d.hhi_sources",
+    "مؤشر هرشمان",
+    "HHI",
+    "991.9"
+   ]
+  ],
+  "far": "مؤشر هرشمان = مجموع مربعات أنصبة المصادر بالمئة = 991.9؛ وأكبر خمسة تحمل 62.8%.",
+  "fen": "Herfindahl index = sum of squared percentage shares = 991.9; the top five sources hold 62.8%.",
+  "aar": "أن المؤشر محسوب على عدد المستندات لا على عدد الكلمات.",
+  "aen": "That the index is computed on document counts, not word counts.",
+  "car": "30 مصدرًا لكن أكبر خمسة تحمل 62.8% من المستندات (المؤشر 991.9). التنوع المصدرى أضيق مما يوحي عدد المصادر.",
+  "cen": "30 sources, but the top five hold 62.8% of documents (HHI 991.9). Source diversity is narrower than the source count suggests."
+ },
+ {
+  "id": "A80",
+  "sec": "docs",
+  "tar": "أكبر مصدر بالكلمات",
+  "ten": "The largest source by words",
+  "figs": [
+   [
+    "a80.name",
+    "المصدر",
+    "source",
+    "Hindawi"
+   ],
+   [
+    "a80.words",
+    "كلماته",
+    "its words",
+    "227,677"
+   ],
+   [
+    "a80.share",
+    "من كلمات المدونة (%)",
+    "of corpus words (%)",
+    "21.91"
+   ]
+  ],
+  "far": "227,677 ÷ 1,039,371 × 100 = 21.91%.",
+  "fen": "227,677 ÷ 1,039,371 × 100 = 21.91%.",
+  "aar": "أن الحجم بالكلمات قد يختلف عن الحجم بعدد المستندات، وأن الاثنين مذكوران.",
+  "aen": "That size by words can differ from size by document count; both are reported.",
+  "car": "«Hindawi» أكبر مصدر بالكلمات (227,677 كلمة، 21.91% من المدونة) رغم أن أكبر مصدر بعدد المستندات هو «ArabicMMLU» (344 مستندًا). الترتيب يتغير بحسب وحدة القياس.",
+  "cen": "\"Hindawi\" is the largest source by words (227,677, 21.91% of the corpus) although the largest by document count is \"ArabicMMLU\" (344 documents). The ranking changes with the unit."
+ },
+ {
+  "id": "A81",
+  "sec": "docs",
+  "tar": "أصعب مصدر في المدونة",
+  "ten": "The hardest source",
+  "figs": [
+   [
+    "a81.name",
+    "المصدر",
+    "source",
+    "Hanging Odes"
+   ],
+   [
+    "a81.level",
+    "متوسط مستواه",
+    "mean level",
+    "19"
+   ],
+   [
+    "a81.n",
+    "مستنداته",
+    "documents",
+    "10"
+   ]
+  ],
+  "far": "متوسط مستوى «Hanging Odes» = 19 على 10 مستندًا.",
+  "fen": "mean level of \"Hanging Odes\" = 19 over 10 documents.",
+  "aar": "أن المتوسط محسوب على كل مستندات المصدر في الملفات الثلاثة، وأن العينة صغيرة.",
+  "aen": "That the mean covers all the source's documents in the three files and that the sample is small.",
+  "car": "«Hanging Odes» عند 19 من 19 على 10 مستندات، أي أعلى مستوى ممكن. الشعر القديم يقع في قمة السلم، وهذا متوقع لغويًا لكنه يجعل المصدر غير صالح لقياس التدرج.",
+  "cen": "\"Hanging Odes\" sits at 19 of 19 across 10 documents, the top of the ladder. Classical poetry lands at the ceiling, expected linguistically but making the source useless for measuring gradation."
+ },
+ {
+  "id": "A82",
+  "sec": "docs",
+  "tar": "مجلة ماجد عبر 32 سنة",
+  "ten": "Majed magazine across 32 years",
+  "figs": [
+   [
+    "d.majed.n",
+    "مستندات ماجد",
+    "Majed documents",
+    "294"
+   ],
+   [
+    "d.majed.first_year",
+    "أول سنة",
+    "first year",
+    "1,983"
+   ],
+   [
+    "d.majed.last_year",
+    "آخر سنة",
+    "last year",
+    "2,015"
+   ],
+   [
+    "d.majed.spearman_year_level",
+    "سبيرمان سنة~مستوى",
+    "Spearman year~level",
+    "-0.06"
+   ]
+  ],
+  "far": "من 1,983 إلى 2,015 (32 سنة) على 294 مستندًا؛ سبيرمان بين السنة والمستوى = -0.06.",
+  "fen": "1,983 to 2,015 (32 years) over 294 documents; Spearman between year and level = -0.06.",
+  "aar": "أن السنة مأخوذة من اسم ملف المصدر لا من عمود في البيانات، وأن الأعداد لكل سنة صغيرة (25-40 مستندًا).",
+  "aen": "That the year is parsed from the source file name, not a data column, and that per-year counts are small (25-40 documents).",
+  "car": "لا اتجاه واضح في مستوى «ماجد» عبر السنين (-0.06). المتوسط يبقى بين 13.11 و13.77. المجلة حافظت على مستوى قراءة ثابت تقريبًا ثلاثة عقود.",
+  "cen": "No clear trend in Majed's level over time (-0.06); the yearly mean stays between 13.11 and 13.77. The magazine held a nearly constant reading level for three decades."
+ },
+ {
+  "id": "A83",
+  "sec": "docs",
+  "tar": "بيانات ناقصة في المؤلف والكتاب",
+  "ten": "Missing author and book fields",
+  "figs": [
+   [
+    "d.author_hash",
+    "مؤلف = '#'",
+    "author = '#'",
+    "1,539"
+   ],
+   [
+    "d.author_hash_share",
+    "النصيب (%)",
+    "share (%)",
+    "80.07"
+   ],
+   [
+    "d.book_hash_share",
+    "كتاب = '#' (%)",
+    "book = '#' (%)",
+    "29.71"
+   ]
+  ],
+  "far": "المؤلف غير معروف في 1,539 مستندًا (80.07%)، والكتاب في 29.71%.",
+  "fen": "author is '#' in 1,539 documents (80.07%) and book in 29.71%.",
+  "aar": "أن الرمز # يعني «غير متاح» في المصدر، وأن غيابه لا يعني عدم وجود مؤلف.",
+  "aen": "That # means \"not available\" in the source, not that no author exists.",
+  "car": "أربعة أخماس المستندات بلا مؤلف (80.07%). أي تحليل بأسلوب المؤلف أو بفروق المؤلفين غير ممكن على هذه المدونة؛ وهذا قيد حقيقي على ما يمكن قياسه.",
+  "cen": "Four fifths of documents carry no author (80.07%). Author-style analysis is impossible on this corpus, a real limit on what can be measured."
+ },
+ {
+  "id": "A84",
+  "sec": "docs",
+  "tar": "مستندات من جملة واحدة",
+  "ten": "Single-sentence documents",
+  "figs": [
+   [
+    "d.one_sentence_docs",
+    "مستندات جملة واحدة",
+    "one-sentence documents",
+    "2"
+   ],
+   [
+    "d.sent_max",
+    "أطول مستند (جمل)",
+    "most sentences in a document",
+    "391"
+   ]
+  ],
+  "far": "2 مستندًا من جملة واحدة، وأطول مستند 391 جملة.",
+  "fen": "2 documents hold one sentence; the longest holds 391.",
+  "aar": "أن الجملة سطر واحد في حقل النص، وهو ما تحققنا منه مقابل Sentence_Count.",
+  "aen": "That a sentence is one line in the text field, verified against Sentence_Count.",
+  "car": "وجود مستندات من جملة واحدة يعني أن «مستوى المستند» في هذه الحالات هو مستوى جملة. المدونة تخلط وحدتين تحت اسم واحد، وينبغي الانتباه عند المقارنة.",
+  "cen": "One-sentence documents mean \"document level\" is a sentence level in those cases. The corpus mixes two units under one label, which matters when comparing."
+ },
+ {
+  "id": "A85",
+  "sec": "split",
+  "tar": "أحجام التقسيمات الثلاثة",
+  "ten": "The three split sizes",
+  "figs": [
+   [
+    "d.split_n.train",
+    "تدريب",
+    "train",
+    "1,518"
+   ],
+   [
+    "d.split_n.validation",
+    "تحقق",
+    "validation",
+    "194"
+   ],
+   [
+    "d.split_n.test",
+    "اختبار",
+    "test",
+    "210"
+   ]
+  ],
+  "far": "1,518 + 194 + 210 = 1,922 مستندًا.",
+  "fen": "1,518 + 194 + 210 = 1,922 documents.",
+  "aar": "أن التقسيمات منشورة في ثلاثة ملفات منفصلة وأنها لا تتقاطع (تحققنا من المعرّف والنص).",
+  "aen": "That the splits are published as three files and do not overlap (checked by ID and text).",
+  "car": "التدريب 1,518 والتحقق 194 والاختبار 210. مجموعة الاختبار صغيرة (210 مستندًا) فأي دقة عليها تتقلب بسهولة بفارق مستندات قليلة.",
+  "cen": "Train 1,518, validation 194, test 210. The test set is small (210 documents), so its accuracy swings on a handful of documents."
+ },
+ {
+  "id": "A86",
+  "sec": "split",
+  "tar": "الانحراف عن 80/10/10",
+  "ten": "Deviation from 80/10/10",
+  "figs": [
+   [
+    "a86.train",
+    "تدريب (%)",
+    "train (%)",
+    "78.98"
+   ],
+   [
+    "a86.dev",
+    "انحراف التدريب",
+    "train deviation",
+    "-1.02"
+   ],
+   [
+    "a86.test",
+    "انحراف الاختبار",
+    "test deviation",
+    "0.93"
+   ]
+  ],
+  "far": "التدريب 78.98% بدل 80% (انحراف -1.02 نقطة)، والاختبار 10.93% بدل 10% (0.93 نقطة).",
+  "fen": "train 78.98% instead of 80% (deviation -1.02 points), test 10.93% instead of 10% (0.93 points).",
+  "aar": "أن 80/10/10 هي النسب المعلنة في بطاقة البيانات، وأن الانحراف محسوب على المستندات.",
+  "aen": "That 80/10/10 is the ratio declared in the dataset card and the deviation is computed on documents.",
+  "car": "النسب قريبة من المعلنة بانحراف أقل من نقطة مئوية واحدة. الادعاء «80/10/10» صحيح تقريبًا لا بالضبط، وهذا فرق يستحق الذكر لا التصحيح الصامت.",
+  "cen": "The ratios are within one percentage point of the declared 80/10/10. The claim is approximately right rather than exact, a difference worth stating, not silently correcting."
+ },
+ {
+  "id": "A87",
+  "sec": "split",
+  "tar": "هل التقسيم متوازن في المستويات؟",
+  "ten": "Are the splits balanced across levels?",
+  "figs": [
+   [
+    "d.chi2_level_split",
+    "كاي مربع",
+    "chi-square",
+    "36.86"
+   ],
+   [
+    "d.chi2_df",
+    "درجات الحرية",
+    "degrees of freedom",
+    "26"
+   ]
+  ],
+  "far": "كاي مربع = 36.86 بدرجات حرية 26 (المستويات الحاضرة ناقص واحد × التقسيمات ناقص واحد).",
+  "fen": "chi-square = 36.86 on 26 degrees of freedom (levels present minus one × splits minus one).",
+  "aar": "أن كاي مربع يقيس استقلال المستوى عن التقسيم، وأن القيم المتوقعة صغيرة في المستويات النادرة فتضعف الحساسية.",
+  "aen": "That chi-square tests independence of level and split, and expected counts in rare levels are small, weakening sensitivity.",
+  "car": "القيمة 36.86 أقل من الحد الحرج التقريبي 38.9 عند 26 درجة حرية ومستوى 5%، فلا دليل على اختلال توازن المستويات بين التقسيمات. الادعاء «متوازنة» يصمد إحصائيًا.",
+  "cen": "The value 36.86 is below the approximate critical value of 38.9 for 26 degrees of freedom at 5%, so there is no evidence of level imbalance across splits. The claim of balance holds statistically."
+ },
+ {
+  "id": "A88",
+  "sec": "split",
+  "tar": "متوسط المستوى في كل تقسيم",
+  "ten": "Mean level per split",
+  "figs": [
+   [
+    "a88.train",
+    "تدريب",
+    "train",
+    "14.45"
+   ],
+   [
+    "a88.dev",
+    "تحقق",
+    "validation",
+    "14.43"
+   ],
+   [
+    "a88.test",
+    "اختبار",
+    "test",
+    "14.56"
+   ]
+  ],
+  "far": "التدريب 14.45، التحقق 14.43، الاختبار 14.56.",
+  "fen": "train 14.45, validation 14.43, test 14.56.",
+  "aar": "أن المتوسط غير مرجح بعدد المستندات في كل تقسيم، بل متوسط بسيط داخله.",
+  "aen": "That each mean is simple within its split, not weighted across splits.",
+  "car": "الفروق بين التقسيمات صغيرة (أقل من مستوى واحد). أي فرق في أداء نموذج بين التدريب والاختبار لا يمكن تفسيره بصعوبة المستندات.",
+  "cen": "Differences across splits are small (under one level). A model's train-test gap cannot be explained by document difficulty."
+ },
+ {
+  "id": "A89",
+  "sec": "split",
+  "tar": "مدى المستويات في الاختبار",
+  "ten": "The level range in the test set",
+  "figs": [
+   [
+    "a89.lo",
+    "أدنى مستوى",
+    "lowest level",
+    "9"
+   ],
+   [
+    "a89.hi",
+    "أعلى مستوى",
+    "highest level",
+    "19"
+   ],
+   [
+    "a89.n",
+    "مستندات",
+    "documents",
+    "210"
+   ]
+  ],
+  "far": "مدى مستويات الاختبار 9-19 على 210 مستندًا.",
+  "fen": "test levels span 9-19 over 210 documents.",
+  "aar": "أن المدى يعني أدنى وأعلى مستوى ظاهر، لا توزيعًا متساويًا بينهما.",
+  "aen": "That a range is the lowest and highest level present, not an even spread between them.",
+  "car": "الاختبار يبدأ من المستوى 9 ولا يحتوي مستويات أدنى. تقييم نموذج على هذا الاختبار يقيس النصوص المتقدمة فقط، والنتيجة لا تنطبق على القراءة المدرسية.",
+  "cen": "The test set starts at level 9 with nothing below. Scoring a model on it measures advanced text only; the result says nothing about school-level reading."
+ },
+ {
+  "id": "A90",
+  "sec": "split",
+  "tar": "فئات القراءة في التقسيمات",
+  "ten": "Readership classes across splits",
+  "figs": [
+   [
+    "a90.train",
+    "تأسيسي في التدريب (%)",
+    "foundational in train (%)",
+    "33.33"
+   ],
+   [
+    "a90.test",
+    "تأسيسي في الاختبار (%)",
+    "foundational in test (%)",
+    "30.95"
+   ],
+   [
+    "a90.spec",
+    "تخصصي في الاختبار (%)",
+    "specialized in test (%)",
+    "32.86"
+   ]
+  ],
+  "far": "نصيب التأسيسي 33.33% في التدريب و30.95% في الاختبار.",
+  "fen": "foundational is 33.33% of train and 30.95% of test.",
+  "aar": "أن النسب محسوبة داخل كل تقسيم على حدة، لا على المدونة كلها.",
+  "aen": "That shares are computed inside each split, not over the whole corpus.",
+  "car": "الفئات موزعة توزيعًا متقاربًا بين التقسيمات مع ميل بسيط لمزيد من التخصصي في الاختبار (32.86% مقابل 28.59% في التدريب).",
+  "cen": "Classes are distributed similarly across splits with a slight lean toward specialized in test (32.86% against 28.59% in train)."
+ },
+ {
+  "id": "A91",
+  "sec": "split",
+  "tar": "مصادر في تقسيم واحد فقط",
+  "ten": "Sources in one split only",
+  "figs": [
+   [
+    "a91.n",
+    "عدد المصادر",
+    "sources",
+    "9"
+   ],
+   [
+    "a91.list",
+    "أمثلة",
+    "examples",
+    "Hayy ibn Yaqdhan, Mama Makes Bread, My Language Sings, Poems and News"
+   ]
+  ],
+  "far": "9 مصدرًا من 30 يظهر في تقسيم واحد فقط.",
+  "fen": "9 of 30 sources appear in only one split.",
+  "aar": "أن الظهور في تقسيم واحد يشمل مصادر صغيرة العدد قد لا تتسع لتقسيم ثلاثة.",
+  "aen": "That single-split appearance includes tiny sources that cannot fill three splits.",
+  "car": "9 مصدرًا محصور في تقسيم واحد، منها «Hayy ibn Yaqdhan». التقسيم متوازن في المستويات لكنه ليس متوازنًا في المصادر، فالنموذج قد يحفظ أسلوب مصدر بدل أن يتعلم الصعوبة.",
+  "cen": "9 sources are confined to one split, including \"Hayy ibn Yaqdhan\". The splits are balanced in levels but not in sources, so a model can memorise a source's style instead of learning difficulty."
+ },
+ {
+  "id": "A92",
+  "sec": "split",
+  "tar": "مصادر غائبة عن الاختبار",
+  "ten": "Sources absent from the test set",
+  "figs": [
+   [
+    "a92.n",
+    "مصادر بلا اختبار",
+    "sources without test docs",
+    "8"
+   ],
+   [
+    "a92.share",
+    "من المصادر (%)",
+    "of sources (%)",
+    "26.67"
+   ]
+  ],
+  "far": "8 ÷ 30 × 100 = 26.67%.",
+  "fen": "8 ÷ 30 × 100 = 26.67%.",
+  "aar": "أن الغياب عن الاختبار يعني صفر مستندات لا مستندات قليلة.",
+  "aen": "That absence from test means zero documents, not few.",
+  "car": "8 مصدرًا (26.67%) بلا أي مستند اختبار. منها الحديث والقرآن والترجمة، أي نطاقات لغوية كاملة لا تُقاس في الاختبار.",
+  "cen": "8 sources (26.67%) have no test document, among them Hadith and Quran text. Whole linguistic ranges go unmeasured at test time."
+ },
+ {
+  "id": "A93",
+  "sec": "split",
+  "tar": "أصغر عينات الاختبار",
+  "ten": "The thinnest test cells",
+  "figs": [
+   [
+    "a93.n",
+    "مستندات الاختبار",
+    "test documents",
+    "210"
+   ],
+   [
+    "a93.levels",
+    "مستويات فيه",
+    "levels present",
+    "10"
+   ]
+  ],
+  "far": "210 مستندًا موزعة على 10 مستوى؛ متوسط 21.00 مستندًا للمستوى.",
+  "fen": "210 documents across 10 levels; 21.00 documents per level on average.",
+  "aar": "أن التوزيع غير متساوٍ داخل الاختبار، فبعض المستويات فيه مستند أو مستندان.",
+  "aen": "That the spread inside the test set is uneven; some levels hold one or two documents.",
+  "car": "متوسط 21.00 مستند لكل مستوى في الاختبار يعني أن دقة مستوى واحد قد تتحدد بمستند واحد. أي مقارنة بين نموذجين على مستوى معين في الاختبار غير موثوقة.",
+  "cen": "An average of 21.00 documents per level means a single level's accuracy can rest on one document. Per-level model comparisons on this test set are unreliable."
+ },
+ {
+  "id": "A94",
+  "sec": "split",
+  "tar": "كم من بارك-إكس يقع في مستندات الاختبار",
+  "ten": "How much of BAREC-X sits inside test documents",
+  "figs": [
+   [
+    "c.overlap_by_split.test",
+    "جمل في مستندات الاختبار",
+    "sentences in test documents",
+    "248"
+   ],
+   [
+    "c.overlap_by_split.train",
+    "في التدريب",
+    "in train",
+    "1,826"
+   ]
+  ],
+  "far": "مستندات الاختبار تحتوي 248 جملة من بارك-إكس، والتدريب 1,826.",
+  "fen": "test documents contain 248 BAREC-X sentences, train 1,826.",
+  "aar": "أن العدّ يحسب كل ظهور، فالجملة الواحدة قد تظهر في أكثر من مستند.",
+  "aen": "That the count is per appearance, so one sentence can appear in several documents.",
+  "car": "248 جملة من مجموعة الشرح تقع داخل مستندات اختبار المسابقة. من يستخدم بارك-إكس للتدريب والمسابقة للاختبار سيتدرب على نص موجود في اختباره.",
+  "cen": "248 explanation-set sentences sit inside shared-task test documents. Training on BAREC-X while testing on the shared task means training on text that appears in the test."
+ },
+ {
+  "id": "A95",
+  "sec": "cross",
+  "tar": "فرق المستوى بين المجموعتين",
+  "ten": "The level gap between the two corpora",
+  "figs": [
+   [
+    "c.mean_diff",
+    "فرق المتوسطات",
+    "mean gap",
+    "3.44"
+   ],
+   [
+    "x.mean_level",
+    "بارك-إكس",
+    "BAREC-X",
+    "11.02"
+   ],
+   [
+    "d.mean_level",
+    "المدونة",
+    "documents",
+    "14.46"
+   ]
+  ],
+  "far": "14.46 − 11.02 = 3.440 مستوى.",
+  "fen": "14.46 − 11.02 = 3.440 levels.",
+  "aar": "أن المجموعتين تستخدمان السلم نفسه (1-19)، فالمقارنة المباشرة مشروعة.",
+  "aen": "That both use the same 1-19 ladder, so a direct comparison is legitimate.",
+  "car": "المدونة أعلى بـ3.44 مستوى من مجموعة الشرح. هذا ليس اختلافًا في الوسم بل في الوحدة: جملة معزولة مقابل نص كامل بمستواه الأصعب.",
+  "cen": "The corpus sits 3.44 levels above the explanation set. That is a difference of unit, not of labelling: an isolated sentence against a whole text labelled by its hardest sentence."
+ },
+ {
+  "id": "A97",
+  "sec": "cross",
+  "tar": "المستويات الدنيا",
+  "ten": "The low levels",
+  "figs": [
+   [
+    "c.x_share_low",
+    "بارك-إكس ≤9 (%)",
+    "BAREC-X ≤9 (%)",
+    "27.27"
+   ],
+   [
+    "c.d_share_low",
+    "المدونة ≤9 (%)",
+    "corpus ≤9 (%)",
+    "0.26"
+   ],
+   [
+    "a97.ratio",
+    "النسبة",
+    "ratio",
+    "104.9"
+   ]
+  ],
+  "far": "27.27% ÷ 0.26% = 104.9 ضعفًا.",
+  "fen": "27.27% ÷ 0.26% = 104.9 times.",
+  "aar": "أن العتبة 9 هي نهاية المرحلة الابتدائية في سلم بارك.",
+  "aen": "That level 9 marks the end of primary schooling on the BAREC ladder.",
+  "car": "المستويات 9 أو أقل تمثل 27.27% من جمل بارك-إكس و0.26% فقط من مستندات المدونة. المادتان لا تخدم نفس القارئ إطلاقًا.",
+  "cen": "Levels 9 or below make up 27.27% of BAREC-X sentences and only 0.26% of corpus documents. The two sets do not serve the same reader at all."
+ },
+ {
+  "id": "A98",
+  "sec": "cross",
+  "tar": "المستويات العليا",
+  "ten": "The high levels",
+  "figs": [
+   [
+    "c.x_share_high",
+    "بارك-إكس ≥16 (%)",
+    "BAREC-X ≥16 (%)",
+    "4.35"
+   ],
+   [
+    "c.d_share_high",
+    "المدونة ≥16 (%)",
+    "corpus ≥16 (%)",
+    "24.35"
+   ]
+  ],
+  "far": "24.35% ÷ 4.35% = 5.60 ضعفًا.",
+  "fen": "24.35% ÷ 4.35% = 5.60 times.",
+  "aar": "أن المستويات 16-19 هي أعلى السلم (جامعي متقدم وما فوق).",
+  "aen": "That levels 16-19 are the top of the ladder (advanced university and above).",
+  "car": "المدونة تضاعف نصيب المستويات العليا 5.6 مرة مقارنة ببارك-إكس (24.35% مقابل 4.35%). المدونة مادة متقدمة، ومجموعة الشرح عينة متوازنة قصدًا.",
+  "cen": "The corpus carries 5.6 times the share of top levels that BAREC-X does (24.35% against 4.35%). The corpus is advanced material; the explanation set is a deliberately balanced sample."
+ },
+ {
+  "id": "A100",
+  "sec": "cross",
+  "tar": "التداخل النصي بين المجموعتين",
+  "ten": "The textual overlap",
+  "figs": [
+   [
+    "c.overlap_sentences",
+    "جمل بارك-إكس في المدونة",
+    "BAREC-X sentences found in documents",
+    "1,555"
+   ],
+   [
+    "c.overlap_share",
+    "النصيب (%)",
+    "share (%)",
+    "89.99"
+   ],
+   [
+    "x.distinct_sentences",
+    "الجمل الفريدة",
+    "distinct sentences",
+    "1,728"
+   ]
+  ],
+  "far": "1,555 ÷ 1,728 × 100 = 89.99%.",
+  "fen": "1,555 ÷ 1,728 × 100 = 89.99%.",
+  "aar": "أن المطابقة نصية حرفية بعد حذف المسافات الطرفية، وأن الجمل القصيرة جدًا قد تُطابق بالصدفة.",
+  "aen": "That matching is exact after trimming, and very short sentences can match by chance.",
+  "car": "1,555 جملة (89.99%) من مجموعة الشرح موجودة حرفيًا في المدونة. المجموعتان ليستا مستقلتين: بارك-إكس عينة مشروحة من النص نفسه.",
+  "cen": "1,555 sentences (89.99%) of the explanation set appear verbatim in the corpus. The two are not independent: BAREC-X is an explained sample of the same text."
+ },
+ {
+  "id": "A101",
+  "sec": "cross",
+  "tar": "كم مستندًا يحتوي جملة مشروحة",
+  "ten": "How many documents contain an explained sentence",
+  "figs": [
+   [
+    "c.docs_with_overlap",
+    "مستندات",
+    "documents",
+    "1,134"
+   ],
+   [
+    "c.docs_with_overlap_share",
+    "النصيب (%)",
+    "share (%)",
+    "59"
+   ]
+  ],
+  "far": "1,134 ÷ 1,922 × 100 = 59.00%",
+  "fen": "1,134 ÷ 1,922 × 100 = 59.00%",
+  "aar": "أن المستند يُعد مرة واحدة مهما احتوى من جمل مشروحة.",
+  "aen": "That a document counts once however many explained sentences it holds.",
+  "car": "1,134 مستندًا (59%) تحمل جملة مشروحة واحدة على الأقل. أكثر من نصف المدونة موصول بمجموعة الشرح.",
+  "cen": "1,134 documents (59%) hold at least one explained sentence. More than half the corpus connects to the explanation set."
+ },
+ {
+  "id": "A102",
+  "sec": "cross",
+  "tar": "اختبار قاعدة «أصعب جملة»",
+  "ten": "Testing the hardest-sentence rule",
+  "figs": [
+   [
+    "c.multi_hit_n",
+    "مستندات فيها جملتان مشروحتان أو أكثر",
+    "documents with 2+ explained sentences",
+    "572"
+   ],
+   [
+    "c.doc_eq_max",
+    "مستوى المستند = أصعبها",
+    "document level equals the hardest",
+    "72"
+   ],
+   [
+    "c.doc_eq_max_share",
+    "النصيب (%)",
+    "share (%)",
+    "12.59"
+   ]
+  ],
+  "far": "72 ÷ 572 × 100 = 12.59%.",
+  "fen": "72 ÷ 572 × 100 = 12.59%.",
+  "aar": "أننا نختبر القاعدة على الجمل المشروحة فقط، وهي جزء من جمل كل مستند لا كلها.",
+  "aen": "That the rule is tested only on explained sentences, a subset of each document's sentences.",
+  "car": "في 72 مستندًا فقط (12.59%) يطابق مستوى المستند أصعب جملة مشروحة فيه. القاعدة لا تُثبت من هذه البيانات وحدها، لأن الجمل غير المشروحة قد تكون أصعب.",
+  "cen": "In only 72 documents (12.59%) does the document level equal its hardest explained sentence. The rule cannot be confirmed from this data alone, since unlabelled sentences may be harder."
+ },
+ {
+  "id": "A103",
+  "sec": "cross",
+  "tar": "مستوى المستند لا يقل عن أصعب جملة",
+  "ten": "The document level never drops below the hardest sentence",
+  "figs": [
+   [
+    "c.doc_below_max",
+    "مستندات مستواها أقل",
+    "documents below the hardest",
+    "0"
+   ],
+   [
+    "c.doc_above_max",
+    "مستندات مستواها أعلى",
+    "documents above the hardest",
+    "500"
+   ]
+  ],
+  "far": "من 572 مستندًا: 0 مستواها أقل من أصعب جملة، و500 أعلى.",
+  "fen": "of 572 documents: 0 sit below their hardest sentence and 500 above.",
+  "aar": "أن «أصعب جملة مشروحة» هو أعلى مستوى بين جمل بارك-إكس الموجودة في المستند.",
+  "aen": "That \"hardest explained sentence\" is the highest BAREC-X level found inside the document.",
+  "car": "لا يوجد مستند واحد مستواه أقل من أصعب جملة فيه (0 من 572). هذا يتوافق مع قاعدة «أصعب جملة» لكنه لا يثبتها، لأن التوافق يمكن أن يأتي من قاعدة أعلى مثل «متوسط أعلى الجمل».",
+  "cen": "Not one document sits below its hardest sentence (0 of 572). That is consistent with the hardest-sentence rule but does not prove it, since a stricter rule would produce the same pattern."
+ },
+ {
+  "id": "A104",
+  "sec": "cross",
+  "tar": "كم يعلو المستند على أصعب جملة",
+  "ten": "How far documents sit above their hardest sentence",
+  "figs": [
+   [
+    "c.level_gap_mean",
+    "متوسط الفرق",
+    "mean gap (levels)",
+    "3.34"
+   ],
+   [
+    "c.doc_above_max",
+    "مستندات أعلى",
+    "documents above",
+    "500"
+   ]
+  ],
+  "far": "متوسط (مستوى المستند − أصعب جملة مشروحة) = 3.34 مستوى على 572 مستندًا.",
+  "fen": "mean of (document level − hardest explained sentence) = 3.34 levels over 572 documents.",
+  "aar": "أن الفرق موجب بالضرورة هنا لأن الجمل المشروحة عينة، والجمل غير المشروحة قد ترفع المستوى.",
+  "aen": "That the gap is necessarily positive here because explained sentences are a sample; unlabelled ones can raise the level.",
+  "car": "المستند يعلو 3.34 مستوى في المتوسط على أصعب جملة مشروحة فيه. هذا يقدّر كمية الصعوبة غير المرئية في بارك-إكس: الشرح يغطي جزءًا فقط من النص.",
+  "cen": "Documents sit 3.34 levels above their hardest explained sentence on average. That estimates how much difficulty is invisible in BAREC-X: the explanations cover only part of the text."
+ },
+ {
+  "id": "A105",
+  "sec": "cross",
+  "tar": "فرق وحدة القياس",
+  "ten": "A difference of unit",
+  "figs": [
+   [
+    "c.ratio_words",
+    "نسبة الطول",
+    "length ratio",
+    "44.09"
+   ],
+   [
+    "x.words_mean",
+    "جملة بارك-إكس",
+    "BAREC-X sentence",
+    "12.27"
+   ],
+   [
+    "d.words_mean",
+    "مستند المدونة",
+    "corpus document",
+    "540.78"
+   ]
+  ],
+  "far": "540.78 ÷ 12.27 = 44.09.",
+  "fen": "540.78 ÷ 12.27 = 44.09.",
+  "aar": "أن المقارنة بين متوسط طول الجملة ومتوسط طول المستند تقارن وحدتين مختلفتين.",
+  "aen": "That comparing mean sentence length with mean document length compares two different units.",
+  "car": "المستند أطول من الجملة 44.1 مرة. أي مقارنة مستوى بين المجموعتين يجب أن تذكر هذه الوحدة، وإلا بدت المدونة «أصعب» لمجرد أنها نصوص كاملة.",
+  "cen": "A document is 44.1 times longer than a sentence. Any level comparison between the two must state this, or the corpus looks \"harder\" merely for holding whole texts."
+ },
+ {
+  "id": "A106",
+  "sec": "cross",
+  "tar": "مجموع المادتين",
+  "ten": "Both corpora together",
+  "figs": [
+   [
+    "c.total_words_both",
+    "إجمالي الكلمات",
+    "total words",
+    "1,061,362"
+   ],
+   [
+    "x.words_total",
+    "بارك-إكس",
+    "BAREC-X",
+    "21,991"
+   ],
+   [
+    "d.words_total",
+    "المدونة",
+    "corpus",
+    "1,039,371"
+   ]
+  ],
+  "far": "21,991 + 1,039,371 = 1,061,362 كلمة.",
+  "fen": "21,991 + 1,039,371 = 1,061,362 words.",
+  "aar": "أن مجموع الكلمات يستخدم حقل المصدر للمدونة والعدّ المباشر لبارك-إكس.",
+  "aen": "That the total uses the published field for the corpus and a direct count for BAREC-X.",
+  "car": "المجموعتان معًا 1,061,362 كلمة، منها 97.93% في المدونة. المادة النصية في هذه الدراسة كلها نحو مليون كلمة.",
+  "cen": "Together they hold 1,061,362 words, 97.93% of it in the corpus. All the text in this study is about one million words."
+ },
+ {
+  "id": "A107",
+  "sec": "cross",
+  "tar": "ما تغطيه إحداهما ولا تغطيه الأخرى",
+  "ten": "What one covers and the other does not",
+  "figs": [
+   [
+    "c.x_levels_absent_in_d",
+    "مستويات في بارك-إكس فقط",
+    "levels only in BAREC-X",
+    "1, 2, 4, 5, 6"
+   ],
+   [
+    "c.d_levels_absent_in_x",
+    "مستويات في المدونة فقط",
+    "levels only in the corpus",
+    "لا شيء / none"
+   ]
+  ],
+  "far": "مستويات موجودة في بارك-إكس وغائبة عن المدونة: 1, 2, 4, 5, 6.",
+  "fen": "levels present in BAREC-X and absent from the corpus: 1, 2, 4, 5, 6.",
+  "aar": "أن الغياب محسوب على المستويات الظاهرة في الملفات المنشورة.",
+  "aen": "That absence is computed on levels visible in the published files.",
+  "car": "بارك-إكس يغطي المستويات 1, 2, 4, 5, 6 والمدونة لا تغطيها إطلاقًا. من يريد تغطية السلم كاملًا يحتاج المجموعتين معًا لا واحدة منهما.",
+  "cen": "BAREC-X covers levels 1, 2, 4, 5, 6 that the corpus does not reach at all. Covering the ladder needs both sets, not either one."
+ },
+ {
+  "id": "A108",
+  "sec": "cross",
+  "tar": "أي مجموعة تصلح لأي سؤال",
+  "ten": "Which set answers which question",
+  "figs": [
+   [
+    "x.n",
+    "جمل مشروحة",
+    "explained sentences",
+    "1,793"
+   ],
+   [
+    "d.n",
+    "مستندات موسومة",
+    "labelled documents",
+    "1,922"
+   ]
+  ],
+  "far": "1,793 جملة بأسباب مقابل 1,922 مستندًا بمستوى واحد لكل مستند.",
+  "fen": "1,793 sentences with reasons against 1,922 documents with one level each.",
+  "aar": "أن كل مجموعة صُممت لسؤال مختلف، وأن الجمع بينهما لا يعني أنهما قابلتان للتبادل.",
+  "aen": "That each set was designed for a different question and combining them does not make them interchangeable.",
+  "car": "بارك-إكس يجيب «لماذا هذه الجملة صعبة»، والمدونة تجيب «كم يصعب هذا النص». استخدام إحداهما للإجابة عن سؤال الأخرى هو أكثر خطأ متوقع في هذه البيانات.",
+  "cen": "BAREC-X answers \"why is this sentence hard\"; the corpus answers \"how hard is this text\". Using one to answer the other's question is the likeliest mistake with this data."
+ },
+ {
+  "id": "A109",
+  "sec": "quality",
+  "tar": "حقل عدد الكلمات لا يُعاد إنتاجه",
+  "ten": "The word-count field cannot be reproduced",
+  "figs": [
+   [
+    "d.wc_mismatch_n",
+    "مستندات مختلفة",
+    "documents that differ",
+    "1,636"
+   ],
+   [
+    "d.wc_mismatch_share",
+    "النصيب (%)",
+    "share (%)",
+    "85.12"
+   ],
+   [
+    "d.wc_ratio_median",
+    "وسيط النسبة",
+    "median ratio",
+    "1.17"
+   ]
+  ],
+  "far": "1,636 ÷ 1,922 × 100 = 85.12% من المستندات يختلف فيها حقل Word_Count عن عدّ النص.",
+  "fen": "1,636 ÷ 1,922 × 100 = 85.12% of documents have a Word_Count that differs from counting the text.",
+  "aar": "أن العدّ المباشر يفصل على المسافات فقط؛ المصدر قد يستخدم مُقطِّعًا مختلفًا يعد علامات الترقيم أو يفصل الضمائر.",
+  "aen": "That the direct count splits on whitespace only; the source may use a different tokeniser that counts punctuation or splits clitics.",
+  "car": "في 85.12% من المستندات لا يمكن إعادة إنتاج الحقل من النص، ووسيط النسبة 1.17 (أي أن الحقل أكبر بنحو سُدس). لا نصحح الحقل ولا نتهمه: نستخدمه كما هو ونذكر الفرق.",
+  "cen": "In 85.12% of documents the field cannot be reproduced from the text, with a median ratio of 1.17 (the field runs about a sixth higher). We neither correct nor condemn it: we use it as published and state the gap."
+ },
+ {
+  "id": "A110",
+  "sec": "quality",
+  "tar": "عمود موصوف وغير موجود",
+  "ten": "A documented column that is missing",
+  "figs": [
+   [
+    "a110.flag",
+    "العمود num_sentences",
+    "num_sentences column",
+    "غير موجود / absent"
+   ],
+   [
+    "x.codes_distinct_inventory",
+    "صفوف المخزون",
+    "inventory rows",
+    "148"
+   ]
+  ],
+  "far": "بطاقة بيانات بارك-إكس تصف عمود num_sentences في جدول labels؛ الملف المنشور يحتوي 148 صفًا بأعمدة code وdimension وlevel وdescription_ar فقط.",
+  "fen": "The BAREC-X dataset card documents a num_sentences column in the labels table; the published file has 148 rows with code, dimension, level and description_ar only.",
+  "aar": "أننا نقرأ الملف الفعلي لا الوصف، وأن العمود قد يُضاف لاحقًا.",
+  "aen": "That we read the actual file rather than the description, and the column may be added later.",
+  "car": "العمود num_sentences غير موجود في labels.parquet. أعدنا حسابه من annotations.parquet بدلًا منه، وهذا فرق بين التوثيق والملف نذكره بدلًا من تمريره بصمت.",
+  "cen": "The num_sentences column is absent from labels.parquet. We recomputed counts from annotations.parquet instead; this documentation-versus-file gap is reported rather than passed over."
+ },
+ {
+  "id": "A111",
+  "sec": "quality",
+  "tar": "أكواد بمستوى مخالف",
+  "ten": "Codes carrying a different level",
+  "figs": [
+   [
+    "x.wrong_level_codes",
+    "أكواد مخالفة",
+    "mismatched codes",
+    "8"
+   ],
+   [
+    "a111.example",
+    "مثال",
+    "example",
+    "O2-1 @ 3"
+   ]
+  ],
+  "far": "8 كودًا يحمل رقم مستوى يختلف عن مستوى الجملة، مثال: O2-1 على جملة مستواها 3.",
+  "fen": "8 codes carry a level number different from the sentence's level, e.g. O2-1 on a level-3 sentence.",
+  "aar": "أن رقم الكود يجب أن يطابق مستوى الجملة بحسب قاعدة الترميز (حرف البُعد ثم المستوى ثم الترتيب).",
+  "aen": "That the code number should equal the sentence level under the coding rule (dimension letter, level, index).",
+  "car": "8 حالة من 2,050 كودًا (0.39%) تخالف قاعدة الترميز. أبقيناها كما هي ولم نصححها، واستثنيناها من أي حساب يربط الكود بمستواه.",
+  "cen": "8 cases out of 2,050 codes (0.39%) break the coding rule. We left them untouched, and excluded them from any computation linking a code to its level."
+ },
+ {
+  "id": "A112",
+  "sec": "quality",
+  "tar": "جمل موسومة بلا سبب",
+  "ten": "Labelled sentences with no reason",
+  "figs": [
+   [
+    "x.no_label_n",
+    "جمل بلا كود",
+    "sentences with no code",
+    "12"
+   ],
+   [
+    "a112.share",
+    "النصيب (%)",
+    "share (%)",
+    "0.67"
+   ]
+  ],
+  "far": "12 ÷ 1,793 × 100 = 0.67%.",
+  "fen": "12 ÷ 1,793 × 100 = 0.67%.",
+  "aar": "أن الجملة بلا سبب ليست خطأً بالضرورة؛ قد لا ينطبق عليها أي سبب في دليل مستواها.",
+  "aen": "That a sentence with no reason is not necessarily an error; no guideline reason for its level may apply.",
+  "car": "12 جملة موسومة بمستوى وبلا أي سبب. هذا يخلق حالة في التقييم: نظام يخرج قائمة فارغة يصيب فيها، ونظام يذكر سببًا يخطئ. أي مقياس دقة يجب أن يفصح عن معاملته لهذه الحالات.",
+  "cen": "12 sentences have a level and no reason. That creates an evaluation trap: a system returning nothing scores a hit and one naming a reason scores a miss. Any accuracy figure must disclose how it treats these cases."
+ },
+ {
+  "id": "A113",
+  "sec": "quality",
+  "tar": "ثلاثون في المئة من المخزون غير مستخدم",
+  "ten": "Thirty percent of the inventory is unused",
+  "figs": [
+   [
+    "a113.unused",
+    "أكواد غير مستخدمة",
+    "unused codes",
+    "45"
+   ],
+   [
+    "a113.share",
+    "من المخزون (%)",
+    "of inventory (%)",
+    "30.41"
+   ]
+  ],
+  "far": "45 ÷ 148 × 100 = 30.41%.",
+  "fen": "45 ÷ 148 × 100 = 30.41%.",
+  "aar": "أن عدم الاستخدام محسوب على هذه المجموعة فقط، وقد تُستخدم الأكواد في أجزاء أخرى من بارك.",
+  "aen": "That non-use is computed on this set only; the codes may be used elsewhere in BAREC.",
+  "car": "45 كودًا من 148 لا يظهر في أي جملة (30.41%). تغطية الشرح أضيق من دليل الوسم، وأي ادعاء عن «كل أسباب الصعوبة» يتجاوز ما في البيانات.",
+  "cen": "45 of 148 codes never appear (30.41%). Explanations cover less than the full guideline, so claims about \"all reasons for difficulty\" go beyond the data."
+ },
+ {
+  "id": "A114",
+  "sec": "quality",
+  "tar": "مستويات ناقصة في المدونة",
+  "ten": "Missing levels in the corpus",
+  "figs": [
+   [
+    "d.levels_absent",
+    "غائبة",
+    "absent",
+    "1, 2, 4, 5, 6"
+   ],
+   [
+    "a114.tiny",
+    "مستندات المستويات 3-9",
+    "documents at levels 3-9",
+    "5"
+   ]
+  ],
+  "far": "المستويات 1, 2, 4, 5, 6 غائبة، والمستويات 3-9 معًا تحمل 5 مستندًا فقط.",
+  "fen": "levels 1, 2, 4, 5, 6 are absent, and levels 3-9 together hold only 5 documents.",
+  "aar": "أن الغياب في الملفات المنشورة لا في تصفيتنا؛ فحصنا الملفات الثلاثة كلها.",
+  "aen": "That the absence is in the published files, not our filtering; all three files were checked.",
+  "car": "المدونة تصف نفسها بأن التقسيمات «متوازنة عبر مستويات القراءة»، لكن المستويات 1 و2 و4 و5 و6 غير موجودة و3-9 فيها 5 مستندات. التوازن المعلن لا يشمل النصف السهل من السلم.",
+  "cen": "The corpus describes its splits as \"balanced across readability levels\", yet levels 1, 2, 4, 5 and 6 are absent and 3-9 hold 5 documents. The declared balance does not extend to the easy half of the ladder."
+ },
+ {
+  "id": "A115",
+  "sec": "quality",
+  "tar": "النسب المعلنة والتقسيم الفعلي",
+  "ten": "Declared ratios against the actual split",
+  "figs": [
+   [
+    "a115.train",
+    "تدريب (%)",
+    "train (%)",
+    "78.98"
+   ],
+   [
+    "a115.dev",
+    "تحقق (%)",
+    "validation (%)",
+    "10.09"
+   ],
+   [
+    "a115.test",
+    "اختبار (%)",
+    "test (%)",
+    "10.93"
+   ]
+  ],
+  "far": "1,518 و194 و210 من 1,922 = 78.98% و10.09% و10.93%.",
+  "fen": "1,518, 194 and 210 of 1,922 = 78.98%, 10.09%, 10.93%.",
+  "aar": "أن 80/10/10 نسب معلنة في بطاقة البيانات، وأن الفعلي محسوب على المستندات.",
+  "aen": "That 80/10/10 is declared in the dataset card and the actual figures are computed on documents.",
+  "car": "الفعلي 78.98/10.09/10.93 بدل 80/10/10. الفرق صغير لكنه حقيقي، وذكرناه بدل تدوير الأرقام إلى النسب المعلنة.",
+  "cen": "Actual 78.98/10.09/10.93 instead of 80/10/10. The gap is small but real, and we state it instead of rounding to the declared ratios."
+ },
+ {
+  "id": "A116",
+  "sec": "quality",
+  "tar": "مصادر في تقسيم واحد",
+  "ten": "Sources confined to one split",
+  "figs": [
+   [
+    "a116.n",
+    "عددها",
+    "count",
+    "9"
+   ],
+   [
+    "a116.ex",
+    "أمثلة",
+    "examples",
+    "Hayy ibn Yaqdhan, Mama Makes Bread, My Language Sings"
+   ]
+  ],
+  "far": "9 مصدرًا من 30 في تقسيم واحد فقط: Hayy ibn Yaqdhan, Mama Makes Bread, My Language Sings وغيرها.",
+  "fen": "9 of 30 sources sit in one split only: Hayy ibn Yaqdhan, Mama Makes Bread, My Language Sings and others.",
+  "aar": "أن المصادر الصغيرة قد لا تكفي لتقسيمها على ثلاثة أجزاء.",
+  "aen": "That small sources may not have enough documents to appear in three parts.",
+  "car": "9 مصدرًا محصور في تقسيم واحد. التقسيم متوازن في المستويات (36.86 كاي مربع) وغير متوازن في المصادر، وهذا يفتح باب الحفظ بدل التعلم.",
+  "cen": "9 sources are confined to one split. The split is balanced in levels (chi-square 36.86) and unbalanced in sources, which opens the door to memorisation instead of learning."
+ },
+ {
+  "id": "A117",
+  "sec": "quality",
+  "tar": "جمل مكررة في بارك-إكس",
+  "ten": "Repeated sentences in BAREC-X",
+  "figs": [
+   [
+    "x.dup_rows",
+    "صفوف مكررة",
+    "repeated rows",
+    "65"
+   ],
+   [
+    "x.distinct_sentences",
+    "نصوص فريدة",
+    "distinct texts",
+    "1,728"
+   ],
+   [
+    "x.dup_level_consistent",
+    "المستوى متسق",
+    "level consistent",
+    "نعم / yes"
+   ]
+  ],
+  "far": "1,793 صفًا مقابل 1,728 نصًا فريدًا = 65 صفًا مكررًا، وكلها بمستوى متسق.",
+  "fen": "1,793 rows against 1,728 distinct texts = 65 repeated rows, all with a consistent level.",
+  "aar": "أن التكرار لا يضر إذا عُدّ النص مرة واحدة، وهو ما نفعله عند الحديث عن النصوص الفريدة.",
+  "aen": "That repeats do no harm if each text counts once, which is what we do when discussing distinct texts.",
+  "car": "التكرار متسق المستوى (لا تعارض) لكنه يضخم وزن نصوص قصيرة مثل الترويسات. أبلغناه ولم نحذف شيئًا من الملفات، وحسبنا المعدلات على الصفوف مع ذكر العدد الفريد.",
+  "cen": "The repeats are level-consistent (no contradiction) but inflate the weight of short texts such as headers. We report it, delete nothing from the files, and compute rates on rows while stating the distinct count."
+ },
+ {
+  "id": "A118",
+  "sec": "quality",
+  "tar": "مؤلف وكتاب غير متاحين",
+  "ten": "Author and book not available",
+  "figs": [
+   [
+    "d.author_hash_share",
+    "مؤلف = '#' (%)",
+    "author = '#' (%)",
+    "80.07"
+   ],
+   [
+    "d.book_hash_share",
+    "كتاب = '#' (%)",
+    "book = '#' (%)",
+    "29.71"
+   ]
+  ],
+  "far": "1,539 مستندًا بمؤلف «#» (80.07%) و571 بكتاب «#» (29.71%).",
+  "fen": "1,539 documents carry author '#' (80.07%) and 571 book '#' (29.71%).",
+  "aar": "أن «#» علامة غياب في المصدر لا اسم مؤلف.",
+  "aen": "That # is the source's missing-value marker, not an author name.",
+  "car": "غياب المؤلف في 80.07% من المستندات يلغي أي تحليل بأسلوب الكاتب أو بفروق المؤلفين. هذا حد للبيانات لا للتحليل، ونقولها صريحة بدلًا من استنتاج أسماء.",
+  "cen": "A missing author in 80.07% of documents rules out any author-style analysis. That is a limit of the data, not of the analysis, and we say so plainly instead of inferring names."
+ },
+ {
+  "id": "A119",
+  "sec": "quality",
+  "tar": "لا يوجد حقل بلد",
+  "ten": "There is no country field",
+  "figs": [
+   [
+    "a119.countries",
+    "حقل بلد",
+    "country field",
+    "غير موجود / absent"
+   ],
+   [
+    "a119.sources",
+    "حقل مصدر",
+    "source field",
+    "30 قيمة / values"
+   ]
+  ],
+  "far": "لا يوجد في المجموعتين أي عمود للبلد أو الجغرافيا؛ الموجود حقل Source بـ30 قيمة هي أسماء إصدارات ومصادر نصية.",
+  "fen": "Neither dataset has a country or geography column; what exists is a Source field with 30 values that are publication and text-source names.",
+  "aar": "أن أسماء المصادر مثل Majed أو Hindawi أو Quran هي تسميات نصية لا دول، ولا تُترجم إلى بلد دون مصدر خارجي.",
+  "aen": "That source names such as Majed, Hindawi or Quran are text labels, not countries, and cannot be turned into countries without an outside source.",
+  "car": "لذلك لا يوجد في هذا التطبيق أي تحليل «مصري» أو «عربي» بحسب البلد. البيانات عربية اللغة بالكامل، وهذا هو البعد العربي الوحيد الموجود فعلًا، وأي تصنيف قُطري سيكون تخمينًا.",
+  "cen": "So this app contains no country breakdown. The data is Arabic by language, and that is the only Arab dimension actually present; any country classification would be a guess."
+ },
+ {
+  "id": "A120",
+  "sec": "quality",
+  "tar": "مستندان قصيران جدًا",
+  "ten": "Two very short documents",
+  "figs": [
+   [
+    "a120.min",
+    "أقصر مستند (كلمات)",
+    "shortest document (words)",
+    "4"
+   ],
+   [
+    "a120.n",
+    "مستندات <10 كلمات",
+    "documents <10 words",
+    "2"
+   ]
+  ],
+  "far": "أقصر مستند 4 كلمات، وهناك مستندان تحت 10 كلمات.",
+  "fen": "the shortest document holds 4 words, and two documents are under 10 words.",
+  "aar": "أن المستند القصير جدًا قد يكون عنوانًا أو سطرًا مفردًا في المصدر الأصلي.",
+  "aen": "That a very short document may be a heading or single line in its source.",
+  "car": "مستندان بطول 4 كلمات أو أقل يحملان «مستوى مستند» كاملًا. مستوى من أربع كلمات لا يقيس قراءة نص، وينبغي استثناؤه من أي تحليل للمستند.",
+  "cen": "Two documents of 4 words or fewer carry a full \"document level\". A level assigned to four words does not measure reading a text and should be excluded from document analyses."
+ },
+ {
+  "id": "A121",
+  "sec": "quality",
+  "tar": "أين تتعارض الوثيقة مع الملف",
+  "ten": "Where the documentation and the files disagree",
+  "figs": [
+   [
+    "a121.claims",
+    "بنود متعارضة",
+    "disagreeing items",
+    "3"
+   ],
+   [
+    "a121.checked",
+    "ما تحقق",
+    "what was checked",
+    "الأعمدة، النسب، التغطية / columns, ratios, coverage"
+   ]
+  ],
+  "far": "ثلاثة بنود: عمود num_sentences المفقود، ونسب 80/10/10، وادعاء التوازن عبر المستويات مع غياب خمسة مستويات.",
+  "fen": "three items: the missing num_sentences column, the 80/10/10 ratios, and the balance claim against five absent levels.",
+  "aar": "أننا نتحقق من كل ادعاء في البطاقة مقابل الملف نفسه قبل استخدامه.",
+  "aen": "That every claim in a dataset card is checked against the file before use.",
+  "car": "ثلاثة ادعاءات في البطاقات لا تطابق الملفات. أبقينا البيانات كما هي، وذكرنا التعارض في موضعه، واستخدمنا الرقم المحسوب من الملفات عند التعارض.",
+  "cen": "Three claims in the dataset cards do not match the files. The data is left as published, the conflict is stated where it arises, and the file-derived figure is used where they disagree."
+ },
+ {
+  "id": "A122",
+  "sec": "quality",
+  "tar": "ما لا يمكن التحقق منه",
+  "ten": "What cannot be verified here",
+  "figs": [
+   [
+    "a122.items",
+    "بنود غير قابلة للتحقق",
+    "unverifiable items",
+    "3"
+   ],
+   [
+    "a122.rule",
+    "قاعدة الاشتقاق",
+    "derivation rule",
+    "غير قابلة للاختبار كاملة / not fully testable"
+   ]
+  ],
+  "far": "ثلاثة بنود: قاعدة «أصعب جملة»، اتفاق المُعلِّمين 93.3%، وتوزيع المستويات في بارك الكامل.",
+  "fen": "three items: the hardest-sentence rule, the 93.3% annotator agreement, and the level mix of full BAREC.",
+  "aar": "أن هذه البنود تحتاج بيانات غير منشورة في هذين الملفين (وسوم جمل المستندات، وسوم المُعلِّمين الفردية).",
+  "aen": "That these need data not present in these two releases (per-sentence document labels, individual annotator labels).",
+  "car": "لا نستطيع تأكيد قاعدة اشتقاق مستوى المستند ولا نسبة اتفاق المُعلِّمين من هذه الملفات. أشرنا إلى ما يتوافق معها وما لا يكفي لإثباتها، ولم نقدم أي منها كحقيقة محققة.",
+  "cen": "Neither the document-level derivation rule nor the annotator agreement rate can be confirmed from these files. We show what is consistent with them and what falls short of proof, and present neither as established."
+ }
+]

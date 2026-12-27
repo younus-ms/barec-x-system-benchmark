@@ -1,0 +1,12 @@
+{
+ "recomputed": 485,
+ "compared": 120,
+ "ok": 120,
+ "fail": 0,
+ "skipped": 365,
+ "analyses": 117,
+ "simulations": 4,
+ "explanations": 131,
+ "no_network": true,
+ "failures": []
+}

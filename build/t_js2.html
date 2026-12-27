@@ -1,0 +1,261 @@
+<script>
+"use strict";
+var X = DATA.x, D = DATA.d, C = DATA.c, M = DATA.meta, BX = DATA.bands.x, BD = DATA.bands.d, B = DATA.bench;
+var RX = DATA.rows.x, RD = DATA.rows.d, SRC = DATA.rows.sources, SPLITS = DATA.rows.splits, DOMAINS = DATA.rows.domains, CLASSES = DATA.rows.classes;
+var LEVELS = []; for (var i = 1; i <= 19; i++) LEVELS.push(i);
+var SYSK = ['gpt', 'gemini', 'rule_based'];
+var SYSN = {gpt:'GPT-5.5', gemini:'Gemini-3-Flash', rule_based:'rule'};
+var SYSC = {gpt:'bar', gemini:'bar2', rule_based:'bar3'};
+var PL = B.per_level, PB = B.per_band, GC = B.by_gold_count, CF = B.confusion, BW = B.best_worst;
+
+function fig(k, v, unit){
+  return '<span class="fig" data-fig="' + k + '" data-v="' + v + '"><b>' + nf(v) + (unit||'') + '</b></span>';
+}
+function kpi(k, v, label, note, unit){
+  return '<div class="card kpi"><div class="k" data-fig="' + k + '" data-v="' + v + '">' + nf(v) + (unit||'') + '</div>' +
+    '<div class="l">' + label + '</div><div class="n">' + note + '</div></div>';
+}
+function secLabel(s){
+  var m = {bench:['دقة الأنظمة بحسب المستوى','Accuracy by level'], errors:['بنية الأخطاء','Error structure'],
+           reasons:['أسباب الصعوبة','Reasons'], systems:['الأنظمة مقابل البشر','Systems vs humans'],
+           docs:['المدونة','The corpus'], split:['التقسيمات','Splits'],
+           cross:['المجموعتان','The two sets'], quality:['مشكلات البيانات','Data problems']};
+  return m[s] ? L(m[s][0], m[s][1]) : s;
+}
+function sysName(k){ return SYSN[k]; }
+function siblingNote(){
+  return '<div class="note">' + L('سجل مستويات بارك نفسه — توزيعها، وطول الجملة مقابل المستوى، وصعوبة المجالات وفئات القراءة — محلَّل في المشروع الشقيق «مدونة بارك العربية — BAREC Arabic readability corpus» داخل مجلد البيانات المفتوحة. هذا المشروع لا يعيده: يأخذ المستوى كمعطى ويسأل كيف تتغير دقة الأنظمة عليه.',
+    'The level census itself — its distribution, sentence length against level, domain and reader-group difficulty — is analysed in the sibling project \u2066مدونة بارك العربية — BAREC Arabic readability corpus\u2069 in the same open-data folder. This project does not repeat it: it takes the level as given and asks how system accuracy changes with it.') + '</div>';
+}
+
+function renderHeader(){
+  document.documentElement.lang = state.lang;
+  document.documentElement.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
+  $('#hTitle').textContent = L('قابلية القراءة العربية: مقياس الأنظمة على سلم بارك-إكس ومدونة ٢٠٢٦',
+    'Arabic readability: benchmarking systems on the BAREC-X ladder and the 2026 corpus');
+  $('#hSub').textContent = L('تطبيق تحليلي يعمل بلا إنترنت — كل رقم من الملفات المنشورة على Hugging Face، منزّلة في ٢٧ ديسمبر ٢٠٢٦',
+    'An offline analysis app — every number from the files published on Hugging Face, downloaded 27 December 2026');
+  $('#langLbl').textContent = L('اللغة', 'Language');
+  $('#btnSave').textContent = L('احفظ كافتراضي', 'Save as default');
+  $('#langSel').value = state.lang;
+  $('#tabs').innerHTML = SCREENS.map(function(s){
+    return '<button type="button" data-screen="' + s.id + '" role="tab" class="' + (state.screen===s.id?'on':'') + '" aria-selected="' + (state.screen===s.id) + '">' + L(s.ar, s.en) + '</button>';
+  }).join('');
+  $$('#tabs button').forEach(function(b){ b.onclick = function(){ go(b.getAttribute('data-screen')); }; });
+  $('#foot').innerHTML = L('بُني من ملفات بارك-إكس ومسابقة بارك ٢٠٢٦ المنشورة تحت رخصة CC BY-SA 4.0. لا اتصال شبكي وقت التشغيل: كل البيانات والأشكال داخل هذا الملف.',
+    'Built from the BAREC-X and BAREC Shared Task 2026 files published under CC BY-SA 4.0. No network access at runtime: all data and charts live inside this file.');
+}
+function go(id){
+  state.screen = id;
+  $$('section.screen').forEach(function(s){ s.classList.toggle('on', s.id === 's-' + id); });
+  $$('#tabs button').forEach(function(b){ var on = b.getAttribute('data-screen') === id; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+  if (!window.__rendered) window.__rendered = {};
+  if (!window.__rendered[id]) { renderScreen(id); window.__rendered[id] = true; }
+  window.scrollTo(0, 0);
+}
+function renderScreen(id){
+  if (id === 'overview') renderOverview();
+  else if (id === 'series') renderSeries();
+  else if (id === 'compare') renderCompare();
+  else if (id === 'sim') renderSim();
+  else if (id === 'analyses') renderAnalyses();
+  else if (id === 'sources') renderSources();
+  else if (id === 'method') renderMethod();
+}
+function rerenderAll(){
+  window.__rendered = {};
+  renderHeader();
+  renderScreen(state.screen);
+  window.__rendered[state.screen] = true;
+}
+
+/* ============ OVERVIEW ============ */
+function renderOverview(){
+  var series = SYSK.map(function(k){
+    return {name: sysName(k), cls: SYSC[k], values: LEVELS.map(function(l){ return PL[String(l)] ? PL[String(l)][k].exact : 0; })};
+  });
+  var h = '';
+  h += '<h2>' + L('نظرة عامة', 'Overview') + '</h2>';
+  h += '<p class="lead">' + L('بارك-إكس يعطي كل جملة مستوى من 1 إلى 19 وأسبابًا لغوية لذلك المستوى، ثم يطلب من ثلاثة أنظمة أن تنتج الأسباب نفسها. هذا التطبيق يقيس دقة كل نظام عند كل مستوى، ويعيد كل رقم إلى ملفه.',
+    'BAREC-X gives every sentence a 1-19 level and the linguistic reasons for that level, then asks three systems to produce the same reasons. This app measures each system\'s accuracy at each level and traces every figure back to its file.') + '</p>';
+  h += siblingNote();
+  h += '<div class="grid g4">' +
+    kpi('x.n', X.n, L('جملة موسومة ومشروحة', 'sentences labelled and explained'), L('كل جملة بمستوى و' + nf(X.labels_total) + ' كودًا إجمالًا', 'each with a level, ' + nf(X.labels_total) + ' codes in total')) +
+    kpi('x.systems.gpt.exact', X.systems.gpt.exact, L('تطابق GPT-5.5 التام (%)', 'GPT-5.5 exact match (%)'), L('مطابق لما نشره أصحاب المجموعة', 'matches the figure the authors report'), '٪') +
+    kpi('x.systems.rule_based.category', X.systems.rule_based.category, L('تطابق القاعدي في البُعد (%)', 'rule-based dimension match (%)'), L('أعلى من النموذجين في تحديد نوع الصعوبة', 'higher than both models at naming the kind of difficulty'), '٪') +
+    kpi('bench.cross_level.acc_spread_gpt', B.cross_level.acc_spread_gpt, L('مدى دقة GPT بين المستويات (نقطة)', 'GPT accuracy spread across levels (points)'), L('من ' + nf(PL['9'].gpt.exact) + '٪ في 9 إلى ' + nf(PL['11'].gpt.exact) + '٪ في 11', 'from ' + nf(PL['9'].gpt.exact) + '% at 9 to ' + nf(PL['11'].gpt.exact) + '% at 11')) +
+    '</div>';
+  h += '<h3>' + L('دقة الأنظمة الثلاثة في كل مستوى', 'Accuracy of the three systems at every level') + '</h3>';
+  h += '<figure>' + barsGrouped(LEVELS.map(String), series, {h:340, label:L('الدقة بحسب المستوى','accuracy by level')}) +
+    '<figcaption>' + L('التطابق التام مع أسباب المُعلِّمين، لكل مستوى على حدة. الفجوات الحادة هي موضوع هذا التطبيق.',
+      'Exact match against the annotators\' reasons, level by level. The sharp gaps are what this app is about.') + '</figcaption>' +
+    exp('ov-acc', {
+      what: 'نسبة الجمل التي أنتج فيها النظام مجموعة الأسباب نفسها التي أنتجها البشر، محسوبة داخل كل مستوى على حدة.',
+      analogy: 'مثل امتحان بدرجات مختلفة: المعدل العام لا يقول شيئًا عن الدرجة التي رسبت فيها.',
+      where: 'مقارنة ملفات gpt.parquet وgemini.parquet وrule_based.parquet بملف annotations.parquet في مستودع CAMeL-Lab/BAREC-X.',
+      why: 'لأن المتوسط الواحد يخفي أن النظام قد يكون ممتازًا في مستوى وسيئًا في آخر مجاور، وهذا يغير كيف يُستخدم.'
+    }, {
+      what: 'The share of sentences where the system produced the same reason set as the humans, computed inside each level separately.',
+      analogy: 'An exam with separate papers: the overall average says nothing about the paper you failed.',
+      where: 'Comparing gpt.parquet, gemini.parquet and rule_based.parquet against annotations.parquet in the CAMeL-Lab/BAREC-X repository.',
+      why: 'A single average hides that a system can be excellent at one level and poor at the next, which changes how it should be used.'
+    }) + '</figure>';
+  h += '<h3>' + L('خمس نتائج أساسية', 'Five headline results') + '</h3><div class="grid g2">';
+  var finds = [
+    ['1', L('الدقة تتغير ' + nf(B.cross_level.acc_spread_gpt) + ' نقطة بين مستوى ومستوى', 'Accuracy moves ' + nf(B.cross_level.acc_spread_gpt) + ' points between levels'),
+      L('GPT-5.5 يصيب ' + nf(PL['9'].gpt.exact) + '٪ في المستوى 9 و' + nf(PL['11'].gpt.exact) + '٪ في المستوى 11، والمتوسط ' + nf(X.systems.gpt.exact) + '٪ يخفي الفرق.',
+        'GPT-5.5 hits ' + nf(PL['9'].gpt.exact) + '% at level 9 and ' + nf(PL['11'].gpt.exact) + '% at level 11; the ' + nf(X.systems.gpt.exact) + '% mean hides it.')],
+    ['2', L('كل نظام ينهار في مستوى مختلف', 'Each system collapses at a different level'),
+      L('GPT في 11 (' + nf(PL['11'].gpt.exact) + '٪)، Gemini في 5 (' + nf(PL['5'].gemini.exact) + '٪)، والقاعدي في 13 (' + nf(PL['13'].rule_based.exact) + '٪).',
+        'GPT at 11 (' + nf(PL['11'].gpt.exact) + '%), Gemini at 5 (' + nf(PL['5'].gemini.exact) + '%), the rule system at 13 (' + nf(PL['13'].rule_based.exact) + '%).')],
+    ['3', L('الخطأ في «أي سبب» لا في «أي بُعد»', 'The error is in which reason, not which dimension'),
+      L('تطابق البُعد للقاعدي ' + nf(X.systems.rule_based.category) + '٪ مقابل ' + nf(X.systems.rule_based.exact) + '٪ تام: يعرف أين الصعوبة ويجهل تسميتها.',
+        'The rule system matches the dimension ' + nf(X.systems.rule_based.category) + '% against ' + nf(X.systems.rule_based.exact) + '% exact: it knows where the difficulty is and not its name.')],
+    ['4', L('النموذجان يفشلان معًا والقواعد تفشل وحدها', 'The two models fail together, the rules fail alone'),
+      L('ارتباط دقة GPT وGemini عبر المستويات ' + nf(B.cross_level.spearman_gpt_gemini) + '، ومع القاعدي ' + nf(B.cross_level.spearman_gpt_rule) + '.',
+        'Accuracy correlates ' + nf(B.cross_level.spearman_gpt_gemini) + ' between GPT and Gemini across levels, and ' + nf(B.cross_level.spearman_gpt_rule) + ' with the rule system.')],
+    ['5', L('بارك-إكس ليس مستقلًا عن مدونة المسابقة', 'BAREC-X is not independent of the shared-task corpus'),
+      L(nf(C.overlap_sentences) + ' جملة (' + pc(C.overlap_share) + ') من مجموعة الشرح موجودة حرفيًا في مستندات المدونة، ' + nf(C.overlap_by_split.test) + ' منها في مستندات الاختبار.',
+        nf(C.overlap_sentences) + ' sentences (' + pc(C.overlap_share) + ') of the explanation set appear verbatim in corpus documents, ' + nf(C.overlap_by_split.test) + ' of them in test documents.')]
+  ];
+  finds.forEach(function(f){
+    h += '<div class="card"><div class="kpi"><div class="k" style="font-size:15px;color:var(--amber)">' + f[0] + '</div>' +
+      '<div style="font-weight:700;margin-top:2px">' + f[1] + '</div><div class="n">' + f[2] + '</div></div></div>';
+  });
+  h += '</div>';
+  h += '<h3>' + L('ما يجب أن يعرفه القارئ قبل الأرقام', 'What to know before the numbers') + '</h3>';
+  h += '<div class="warn">' + L('مشكلات موثقة في البيانات: حقل عدد الكلمات لا يُعاد إنتاجه في ' + pc(D.wc_mismatch_share) + ' من المستندات، وعمود موصوف غير موجود، وخمسة مستويات غائبة من المدونة، و' + nf(X.wrong_level_codes) + ' كودًا بمستوى مخالف، و' + nf(X.no_label_n) + ' جملة بلا سبب تجعل «الإجابة الفارغة» تصيب أحيانًا. كلها في قسم مشكلات البيانات، ولم نصحح شيئًا بصمت.',
+    'Documented data problems: the word-count field cannot be reproduced in ' + pc(D.wc_mismatch_share) + ' of documents, a documented column is missing, five levels are absent from the corpus, ' + nf(X.wrong_level_codes) + ' codes carry a mismatched level, and ' + nf(X.no_label_n) + ' sentences with no reason make an empty answer correct sometimes. All are in the data-problems section, and nothing was silently corrected.') + '</div>';
+  h += exp('ov-warn', {
+    what: 'قائمة بالمشكلات التي وجدناها في الملفات المنشورة، لا في تحليلنا.',
+    analogy: 'مثل كيس أرز مكتوب عليه كيلو والوزن ٨٥٠ جرامًا: تستخدمه وتذكر الفرق.',
+    where: 'مقارنة كل حقل منشور ببطاقة البيانات وبالنص نفسه.',
+    why: 'لأن تمرير هذه الفروق بصمت يجعل كل رقم لاحق يبدو أدق مما هو.'
+  }, {
+    what: 'A list of problems found in the published files, not in our analysis.',
+    analogy: 'A bag of rice labelled one kilo weighing 850 grams: you use it and state the gap.',
+    where: 'Comparing each published field against the dataset card and the text itself.',
+    why: 'Passing over these gaps silently makes every later number look more exact than it is.'
+  });
+  $('#s-overview').innerHTML = h;
+}
+
+/* ============ SERIES ============ */
+var SERIES_CHARTS = [
+  {id:'acc',      ar:'دقة التطابق التام بحسب المستوى', en:'Exact-match accuracy by level'},
+  {id:'cat',      ar:'دقة تطابق البُعد بحسب المستوى', en:'Dimension accuracy by level'},
+  {id:'recall',   ar:'استرجاع أسباب الذهب بحسب المستوى', en:'Recall of gold reasons by level'},
+  {id:'labdens',  ar:'عدد الأسباب لكل جملة بحسب المستوى', en:'Reasons per sentence by level'},
+  {id:'goldcount',ar:'الدقة بحسب عدد أسباب الذهب', en:'Accuracy by gold reason count'},
+  {id:'banddim',  ar:'الدقة حسب البُعد في الكتلة 10-12', en:'Accuracy by dimension in band 10-12'},
+  {id:'majed',    ar:'مجلة ماجد: المستوى عبر السنين', en:'Majed magazine: level by year'},
+  {id:'sources',  ar:'أكبر المصادر بالكلمات', en:'Largest sources by words'},
+  {id:'splits',   ar:'ملامح المستويات في التقسيمات', en:'Level profiles across splits'}
+];
+function renderSeries(){
+  var h = '';
+  h += '<h2>' + L('السلاسل', 'Series') + '</h2>';
+  h += '<p class="lead">' + L('كل شكل مبني من الصفوف نفسها، وتحته جدول القيم نفسه للمطابقة.',
+    'Every chart is built from the same rows, with its value table underneath for checking.') + '</p>';
+  h += '<div class="card"><div class="inp"><label for="serSel">' + L('اختر الشكل', 'Choose a chart') + '</label>' +
+    '<select id="serSel">' + SERIES_CHARTS.map(function(c){ return '<option value="' + c.id + '"' + (state.seriesChart===c.id?' selected':'') + '>' + L(c.ar, c.en) + '</option>'; }).join('') + '</select>' +
+    '<button type="button" id="serNext">' + L('التالي', 'Next') + '</button></div></div>';
+  h += '<div id="serChart"></div><div id="serTable"></div>';
+  h += exp('ser-ctl', {
+    what: 'قائمة اختيار تحدد أي شكل وبياناته يُعرض الآن، وزر يمر على القوائم بالترتيب.',
+    analogy: 'مثل ريموت: القناة تتغير والمحتوى من المصدر نفسه.',
+    where: 'الأشكال مبنية من نتائج مقارنة ملفات الأنظمة بالملف الذهبي، ومن أعمدة المدونة.',
+    why: 'لأن نمطًا واحدًا لا يكفي؛ والقائمة تتيح المرور على كل الزوايا بلا اتصال شبكي.'
+  }, {
+    what: 'A selector for which chart and numbers are shown, plus a button that walks the list in order.',
+    analogy: 'A remote control: the channel changes, the source material does not.',
+    where: 'Charts come from scoring the system files against the gold file, plus corpus columns.',
+    why: 'One view is never enough, and the selector walks every angle with no network.'
+  });
+  $('#s-series').innerHTML = h;
+  $('#serSel').onchange = function(){ state.seriesChart = this.value; drawSeries(); };
+  $('#serNext').onclick = function(){
+    var ids = SERIES_CHARTS.map(function(c){ return c.id; });
+    state.seriesChart = ids[(ids.indexOf(state.seriesChart) + 1) % ids.length];
+    $('#serSel').value = state.seriesChart; drawSeries();
+  };
+  drawSeries();
+}
+function sysSeries(metric){
+  return SYSK.map(function(k){
+    return {name: sysName(k), cls: SYSC[k], values: LEVELS.map(function(l){ return PL[String(l)] ? PL[String(l)][k][metric] : 0; })};
+  });
+}
+function drawSeries(){
+  var id = state.seriesChart, ch = '', tb = '';
+  if (id === 'acc' || id === 'cat' || id === 'recall'){
+    var metric = id === 'acc' ? 'exact' : id === 'cat' ? 'category' : 'recall';
+    ch = '<figure>' + barsGrouped(LEVELS.map(String), sysSeries(metric), {h:340, label:id}) +
+      '<figcaption>' + L('النسبة المئوية لكل نظام داخل كل مستوى. المصدر: ملفات الأنظمة مقابل الذهب.',
+        'Percentage per system inside each level. Source: system files against gold.') + '</figcaption></figure>';
+    tb = tableOf(['المستوى','جمل','GPT ٪','Gemini ٪','القاعدي ٪'], LEVELS.map(function(l){
+      var r = PL[String(l)]; return [l, nf(r.n), nf(r.gpt[metric]), nf(r.gemini[metric]), nf(r.rule_based[metric])];
+    }));
+  } else if (id === 'labdens'){
+    ch = '<figure>' + barsGrouped(LEVELS.map(String), SYSK.map(function(k){
+        return {name: sysName(k), cls: SYSC[k], values: LEVELS.map(function(l){ return PL[String(l)] ? PL[String(l)][k].labels_mean : 0; })};
+      }), {h:340, label:'labels per sentence'}) +
+      '<figcaption>' + L('متوسط عدد الأسباب التي ينتجها كل نظام في كل مستوى. المتوسط الذهبي العام ' + nf(X.labels_mean) + ' سببًا للجملة.',
+        'Mean reasons each system emits per level. The overall gold mean is ' + nf(X.labels_mean) + ' reasons per sentence.') + '</figcaption></figure>';
+    tb = tableOf(['المستوى','GPT','Gemini','القاعدي'], LEVELS.map(function(l){
+      var r = PL[String(l)]; return [l, nf(r.gpt.labels_mean), nf(r.gemini.labels_mean), nf(r.rule_based.labels_mean)];
+    }));
+  } else if (id === 'goldcount'){
+    var cats = Object.keys(GC);
+    ch = '<figure>' + barsGrouped(cats.map(function(c){ return c; }), SYSK.map(function(k){
+        return {name: sysName(k), cls: SYSC[k], values: cats.map(function(c){ return GC[c][k].exact; })};
+      }), {h:300, label:'accuracy by gold count'}) +
+      '<figcaption>' + L('الدقة التامة بحسب عدد أسباب الذهب في الجملة (0 إلى 4).',
+        'Exact accuracy by the number of gold reasons in the sentence (0 to 4).') + '</figcaption></figure>';
+    tb = tableOf(['أسباب الذهب','جمل','GPT ٪','Gemini ٪','القاعدي ٪'], cats.map(function(c){
+      return [c, nf(GC[c].n), nf(GC[c].gpt.exact), nf(GC[c].gemini.exact), nf(GC[c].rule_based.exact)];
+    }));
+  } else if (id === 'banddim'){
+    var dims = [['spelling','الإملاء','spelling'],['word_count','عدد الكلمات','word count'],['morphology','الصرف','morphology'],['syntax','التركيب','syntax'],['vocabulary','المفردات','vocabulary'],['content','المحتوى','content']];
+    var m = SYSK.map(function(k){ return dims.map(function(d){ return PB['b3'][k].per_dim[d[0]]; }); });
+    ch = '<figure>' + heat(SYSK.map(sysName), dims.map(function(d){ return L(d[1], d[2]); }), m, {label:'dimension accuracy'}) +
+      '<figcaption>' + L('دقة كل نظام في كل بُعد داخل الكتلة 10-12 (أكبر كتلة، ' + nf(PB['b3'].n) + ' جملة). كل خلية نسبة مئوية.',
+        'Each system\'s accuracy per dimension inside band 10-12 (the largest band, ' + nf(PB['b3'].n) + ' sentences). Each cell is a percentage.') + '</figcaption></figure>';
+    tb = tableOf(['البُعد','GPT ٪','Gemini ٪','القاعدي ٪'], dims.map(function(d){
+      return [L(d[1], d[2]), nf(PB['b3'].gpt.per_dim[d[0]]), nf(PB['b3'].gemini.per_dim[d[0]]), nf(PB['b3'].rule_based.per_dim[d[0]])];
+    }));
+  } else if (id === 'majed'){
+    var ys = D.majed.years.map(String);
+    ch = '<figure>' + lineChart(ys, D.majed.years.map(function(y){ return D.majed.by_year[String(y)].mean_level; }), {y0:12, ylab:L('متوسط المستوى','mean level')}) +
+      '<figcaption>' + L('متوسط مستوى مستندات «ماجد» لكل سنة مأخوذة من اسم الملف. الخط شبه أفقي.',
+        'Mean level of Majed documents per year, taken from the file name. The line is nearly flat.') + '</figcaption></figure>';
+    tb = tableOf(['السنة','الأعداد','العدد','متوسط المستوى','متوسط الكلمات'], D.majed.years.map(function(y){
+      var p = D.majed.by_year[String(y)]; return [y, p.issues.join(', '), nf(p.n), nf(p.mean_level), nf(p.mean_words)];
+    }));
+  } else if (id === 'sources'){
+    var top = D.top_sources_words.slice(0, 10);
+    ch = '<figure>' + hbar(top.map(function(s){ return s[0].length > 26 ? s[0].slice(0, 25) + '…' : s[0]; }), top.map(function(s){ return s[1].words; }), {label:'sources by words'}) +
+      '<figcaption>' + L('أكبر عشرة مصادر بعدد الكلمات في المدونة.', 'The ten largest sources by word count.') + '</figcaption></figure>';
+    tb = tableOf(['المصدر','المستندات','الكلمات','متوسط المستوى'], D.top_sources_docs.map(function(s){
+      var v = s[1]; return [s[0], nf(v.n), nf(v.words), nf(v.mean_level)];
+    }));
+  } else {
+    ch = '<figure>' + barsGrouped(LEVELS.map(String), SPLITS.map(function(sp, j){
+        return {name: L(sp==='train'?'تدريب':sp==='validation'?'تحقق':'اختبار', sp), cls: j===0?'bar':j===1?'bar2':'bar3',
+          values: LEVELS.map(function(l){ return D.level_counts_by_split[sp][String(l)] || 0; })};
+      }), {h:340, label:'splits'}) +
+      '<figcaption>' + L('عدد المستندات لكل مستوى داخل كل تقسيم. كاي مربع ' + nf(D.chi2_level_split) + ' على ' + nf(D.chi2_df) + ' درجة حرية: لا دليل على اختلال التوازن.',
+        'Documents per level inside each split. Chi-square ' + nf(D.chi2_level_split) + ' on ' + nf(D.chi2_df) + ' degrees of freedom: no evidence of imbalance.') + '</figcaption></figure>';
+    tb = tableOf(['المستوى','تدريب','تحقق','اختبار'], LEVELS.map(function(l){
+      return [l, nf(D.level_counts_by_split.train[String(l)]||0), nf(D.level_counts_by_split.validation[String(l)]||0), nf(D.level_counts_by_split.test[String(l)]||0)];
+    }));
+  }
+  $('#serChart').innerHTML = ch;
+  $('#serTable').innerHTML = '<div class="card"><h3 style="margin-top:0">' + L('جدول القيم', 'Value table') + '</h3>' + tb + '</div>';
+}
+function tableOf(head, rows){
+  var h = '<div class="tw"><table><thead><tr><th>' + head[0] + '</th>' + head.slice(1).map(function(x){ return '<th class="num">' + x + '</th>'; }).join('') + '</tr></thead><tbody>';
+  rows.forEach(function(r){ h += '<tr><td>' + esc(r[0]) + '</td>' + r.slice(1).map(function(x){ return '<td class="num">' + x + '</td>'; }).join('') + '</tr>'; });
+  return h + '</tbody></table></div>';
+}
+</script>

@@ -1,0 +1,199 @@
+<script>
+"use strict";
+/* ============ ANALYSES ============ */
+var SECTIONS = ['bench','errors','reasons','systems','docs','split','cross','quality'];
+var ANA = (typeof ANALYSES !== 'undefined') ? ANALYSES : [];
+function renderAnalyses(){
+  var h = '';
+  h += '<h2>' + L('التحليلات المرقّمة', 'Numbered analyses') + '</h2>';
+  h += '<p class="lead">' + L('كل تحليل يعرض أرقامه المحسوبة، وصيغته بالأرقام الحقيقية، والافتراض الذي يقوم عليه، ثم استنتاجًا من هذه الأرقام.',
+    'Each analysis shows its computed figures, its formula with real numbers substituted, the assumption behind it, and a conclusion drawn from those numbers.') + '</p>';
+  h += '<div class="card"><div class="inp">' +
+    '<label for="anSec">' + L('القسم', 'Section') + '</label><select id="anSec"><option value="all">' + L('كل الأقسام','All sections') + '</option>' +
+    SECTIONS.map(function(s){ return '<option value="' + s + '">' + secLabel(s) + '</option>'; }).join('') + '</select>' +
+    '<label for="anQ">' + L('بحث', 'Search') + '</label><input id="anQ" type="search" placeholder="' + L('كلمة في العنوان أو الاستنتاج','a word in the title or conclusion') + '" value="' + esc(state.anQuery) + '">' +
+    '<button type="button" id="anOpen">' + L('افتح كل الشروح','Open all explanations') + '</button>' +
+    '<span id="anCount" style="font-size:12.5px;color:var(--muted)"></span></div>' +
+    exp('an-ctl', {
+      what: 'ثلاثة أدوات: تصفية بالقسم، بحث نصي، وزر يفتح كل الشروح المخفية مرة واحدة.',
+      analogy: 'مثل فهرس كتاب: تختار بابًا أو تكتب كلمة فتظهر الصفحات التي فيها.',
+      where: 'البحث يعمل داخل هذا الملف على النص العربي والإنجليزي للعناوين والاستنتاجات، بلا أي اتصال خارجي.',
+      why: 'لأن ' + nf(ANA.length) + ' تحليلًا لا تُقرأ بالتسلسل، والقارئ يحتاج الوصول إلى ما يهمه في خطوتين.'
+    }, {
+      what: 'Three tools: filter by section, text search, and a button that opens every hidden explanation at once.',
+      analogy: 'A book index: pick a chapter or type a word and the matching pages appear.',
+      where: 'Search runs inside this file over the Arabic and English titles and conclusions, with no outside connection.',
+      why: nf(ANA.length) + ' analyses are not read in sequence; the reader needs to reach what matters in two steps.'
+    }) + '</div>';
+  h += '<div id="anList"></div>';
+  $('#s-analyses').innerHTML = h;
+  $('#anSec').onchange = function(){ state.anSection = this.value; drawAnalyses(); };
+  $('#anQ').oninput = function(){ state.anQuery = this.value; drawAnalyses(); };
+  $('#anOpen').onclick = function(){
+    state.anOpen = !state.anOpen;
+    $$('#anList details.exp').forEach(function(d){ d.open = state.anOpen; });
+    this.textContent = state.anOpen ? L('أغلق كل الشروح','Close all explanations') : L('افتح كل الشروح','Open all explanations');
+  };
+  drawAnalyses();
+}
+function drawAnalyses(){
+  var q = state.anQuery.trim().toLowerCase();
+  var list = ANA.filter(function(a){
+    if (state.anSection !== 'all' && a.sec !== state.anSection) return false;
+    if (!q) return true;
+    return (a.tar + ' ' + a.ten + ' ' + a.car + ' ' + a.cen + ' ' + a.far + ' ' + a.fen).toLowerCase().indexOf(q) >= 0;
+  });
+  var h = '';
+  var cur = '';
+  list.forEach(function(a){
+    if (a.sec !== cur){
+      cur = a.sec;
+      h += '<h3 id="sec-' + cur + '">' + secLabel(cur) + ' — ' + nf(ANA.filter(function(x){ return x.sec === cur; }).length) + ' ' + L('تحليلًا','analyses') + '</h3>';
+    }
+    var figs = a.figs.map(function(fg){
+      return '<span class="fig">' + esc(state.lang === 'ar' ? fg[1] : fg[2]) + ': <b data-fig="' + esc(fg[0]) + '" data-v="' + esc(fg[3]) + '">' + esc(fg[3]) + '</b></span>';
+    }).join('');
+    h += '<div class="an" id="an-' + a.id + '" data-sec="' + a.sec + '">' +
+      '<h4><span class="id">' + a.id + '</span>' + esc(state.lang === 'ar' ? a.tar : a.ten) + '</h4>' +
+      '<div class="figs">' + figs + '</div>' +
+      '<div class="ln"><div class="lb">' + L('الصيغة','Formula') + '</div><div class="fml" dir="auto">' + esc(state.lang === 'ar' ? a.far : a.fen) + '</div></div>' +
+      '<div class="ln"><div class="lb">' + L('الافتراض','Assumption') + '</div><div>' + esc(state.lang === 'ar' ? a.aar : a.aen) + '</div></div>' +
+      '<div class="ln"><div class="lb">' + L('الاستنتاج','Conclusion') + '</div><div class="concl">' + esc(state.lang === 'ar' ? a.car : a.cen) + '</div></div>' +
+      exp('an-' + a.id, {
+        what: (state.lang === 'ar' ? a.tar : a.ten) + ' — ' + (state.lang === 'ar' ? a.far : a.fen),
+        analogy: sectionAnalogy(a.sec),
+        where: L('أرقام محسوبة من ملفات بارك-إكس ومسابقة ٢٠٢٦ المنشورة، بالطريقة الموضحة في شاشة «الطريقة».',
+                 'Figures computed from the published BAREC-X and shared-task files, by the method shown on the Method screen.'),
+        why: state.lang === 'ar' ? a.car : a.cen
+      }, {
+        what: a.ten + ' — ' + a.fen,
+        analogy: sectionAnalogy(a.sec),
+        where: 'Figures computed from the published BAREC-X and shared-task files, by the method shown on the Method screen.',
+        why: a.cen
+      }) + '</div>';
+  });
+  if (!list.length) h = '<div class="card">' + L('لا نتائج مطابقة.', 'No matching analyses.') + '</div>';
+  $('#anList').innerHTML = h;
+  $('#anCount').textContent = nf(list.length) + ' / ' + nf(ANA.length);
+}
+function sectionAnalogy(sec){
+  var m = {
+    bench: ['مثل درجات طالب في مواد مختلفة: المعدل يخفي المادة التي رسب فيها.', 'A student\'s marks across subjects: the average hides the subject they failed.'],
+    errors: ['مثل مصحح يعرف أن الخطأ في الفقرة الثانية ويخطئ في تحديد الكلمة.', 'A marker who knows the error is in the second paragraph and misses the word.'],
+    reasons: ['مثل تشخيص الطبيب: يقول أي عضو يشتكي، لا يقول فقط أن المريض تعبان.', 'A doctor\'s diagnosis: it names the organ, not merely that the patient is unwell.'],
+    systems: ['مثل ثلاثة طلاب يشرحون قصيدة: قد يتفقون على الموضوع ويختلفون في البيت الصعب.', 'Three students explaining a poem: they may agree on the theme and differ on the hard line.'],
+    docs: ['مثل مكتبة: عدد الكتب لا يقيس صعوبتها، لكن توزيعها يقول الكثير.', 'A library: the book count does not measure difficulty, but the distribution says a lot.'],
+    split: ['مثل تقطيع كعكة إلى ثلاث قطع: الأحجام تختلف قليلًا، والمهم ألا تكون قطعة منها كل الكعكة.', 'Cutting a cake into three: sizes differ slightly, and what matters is that no piece is the whole cake.'],
+    cross: ['مثل مقارنة قاموس بكتاب: القاموس كلمات والكتاب جمل، والمقارنة تحتاج وعيًا بالوحدة.', 'Comparing a dictionary with a book: words against sentences, and the comparison needs unit awareness.'],
+    quality: ['مثل مراجعة فاتورة: الرقم مطبوع، لكن جمع البنود لا يطابقه، فتقول ذلك ولا تغيّر الفاتورة.', 'Checking an invoice: the total is printed, the line items do not add up, so you say so and do not rewrite the invoice.']
+  };
+  return L(m[sec][0], m[sec][1]);
+}
+
+/* ============ SOURCES ============ */
+function renderSources(){
+  var h = '';
+  h += '<h2>' + L('المصادر والملفات', 'Sources and files') + '</h2>';
+  h += '<p class="lead">' + L('كل ملف مستخدم مذكور برابطه وحجمه وبصمته، والرخصة كما نشرها المصدر بالحرف.',
+    'Every file used is listed with its URL, size and hash, and the licence exactly as the publisher states it.') + '</p>';
+  M.sources.forEach(function(s){
+    h += '<div class="card" style="margin-bottom:12px"><h3 style="margin-top:0">' + esc(s.name) + '</h3>' +
+      '<div class="ln"><div class="lb">' + L('المستودع','Repo') + '</div><div><code>' + esc(s.repo) + '</code></div></div>' +
+      '<div class="ln"><div class="lb">' + L('الرابط','URL') + '</div><div><a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.url) + '</a></div></div>' +
+      '<div class="ln"><div class="lb">' + L('الرخصة','Licence') + '</div><div>' + esc(s.licence) + '</div></div>' +
+      '<div class="ln"><div class="lb">' + L('الملفات','Files') + '</div><div>' + s.files.map(function(f){ return '<code>' + esc(f) + '</code>'; }).join(' ') + '</div></div>' +
+      '<div class="ln"><div class="lb">' + L('الصفوف','Rows') + '</div><div>' + Object.keys(s.rows).map(function(k){ return esc(k) + '=' + nf(s.rows[k]); }).join(' · ') + '</div></div>' +
+      '<div class="ln"><div class="lb">' + L('الورقة','Paper') + '</div><div>' + esc(s.paper) + ' — <a href="' + esc(s.paper_url) + '" target="_blank" rel="noopener">' + esc(s.paper_url) + '</a></div></div>' +
+      '</div>';
+  });
+  h += '<h3>' + L('بصمات الملفات المنزّلة', 'Hashes of the downloaded files') + '</h3><div class="card">' + tableOf(['الملف','البايت','SHA-256'], M.files.map(function(f){ return [f.name, nf(f.bytes), f.sha256]; })) + '</div>';
+  h += '<h3>' + L('سكربت التنزيل', 'Fetch script') + '</h3><div class="card"><p>' + L('السكربت الكامل موجود في ملف المصدر المرفق (fetch.sh). هذه أسطره الأساسية:',
+    'The full script ships in the attached source zip (fetch.sh). These are its core lines:') + '</p><pre class="fml">' + esc(FETCH_SCRIPT) + '</pre></div>';
+  h += exp('src-exp', {
+    what: 'قائمة المصادر بروابطها ورخصها وبصمات ملفاتها، وسكربت إعادة تنزيلها.',
+    analogy: 'مثل صفحة المصادر في بحث: تسمح لأي قارئ أن يعيد جمع المادة نفسها ويتحقق.',
+    where: 'واجهة Hugging Face العامة لمستودعي CAMeL-Lab، وتاريخ التنزيل ' + M.fetched + '.',
+    why: 'لأن أي رقم في هذا التطبيق يجب أن يكون قابلًا لإعادة الحساب من الملف نفسه، والبصمة تكشف أي تغيير لاحق في المصدر.'
+  }, {
+    what: 'The source list with URLs, licences and file hashes, plus a script that re-downloads them.',
+    analogy: 'A bibliography page: it lets any reader rebuild the same material and check it.',
+    where: 'The public Hugging Face interface of the two CAMeL-Lab repositories, downloaded on ' + M.fetched + '.',
+    why: 'Every number here must be recomputable from the same files, and a hash exposes any later change at the source.'
+  });
+  $('#s-sources').innerHTML = h;
+}
+var FETCH_SCRIPT = [
+  'B=https://huggingface.co/datasets/CAMeL-Lab',
+  'curl -sSL $B/BAREC-X/resolve/main/annotations.parquet -o BAREC-X__annotations.parquet',
+  'curl -sSL $B/BAREC-X/resolve/main/gpt.parquet         -o BAREC-X__gpt.parquet',
+  'curl -sSL $B/BAREC-X/resolve/main/gemini.parquet      -o BAREC-X__gemini.parquet',
+  'curl -sSL $B/BAREC-X/resolve/main/rule_based.parquet  -o BAREC-X__rule_based.parquet',
+  'curl -sSL $B/BAREC-X/resolve/main/labels.parquet      -o BAREC-X__labels.parquet',
+  'curl -sSL $B/BAREC-X/resolve/main/README.md           -o BAREC-X__README.md',
+  'for s in train validation test; do',
+  '  curl -sSL $B/BAREC-Shared-Task-2026-doc/resolve/main/data/$s-00000-of-00001.parquet \\',
+  '       -o BAREC-Shared-Task-2026-doc__$s-00000-of-00001.parquet',
+  'done',
+  'curl -sSL $B/BAREC-Shared-Task-2026-doc/resolve/main/README.md -o BAREC-Shared-Task-2026-doc__README.md',
+  'sha256sum *'
+].join('\n');
+
+/* ============ METHOD ============ */
+function renderMethod(){
+  var h = '';
+  h += '<h2>' + L('الطريقة', 'Method') + '</h2>';
+  h += '<p class="lead">' + L('كل حساب هنا مكتوب بصيغته، وكل افتراض معلن، وكل ما لم نستطع التحقق منه مذكور.',
+    'Every computation is stated as a formula, every assumption is declared, and everything we could not verify is listed.') + '</p>';
+  var items = [
+    [L('النسب المئوية','Percentages'), 'part ÷ whole × 100', L('المقام هو عدد الصفوف في المجموعة المعنية، ومذكور مع كل رقم.','The denominator is the row count of the relevant set, stated with every figure.')],
+    [L('المتوسط والوسيط','Mean and median'), 'sum ÷ n ; middle value after sorting', L('نستخدم الوسيط دائمًا بجانب المتوسط لأن التوزيعات منحرفة.','The median always accompanies the mean because the distributions are skewed.')],
+    [L('ارتباط سبيرمان','Spearman correlation'), 'ρ = 1 − 6Σd²/(n(n²−1)) بالرتب', L('مناسب لسلم ترتيبي من 19 مستوى، ولا يفترض خطية.','Suits a 19-step ordinal ladder and assumes no linearity.')],
+    [L('الانحدار الخطي','Linear regression'), 'y = a + b·x (least squares), R² = 1 − SSres/SStot', L('يستخدم للمحاكاة فقط، ويُعرض مع R² لأنه يفسر جزءًا من التباين.','Used for simulation only, shown with R² because it explains only part of the variance.')],
+    [L('جاكارد','Jaccard'), '|A ∩ B| ÷ |A ∪ B|', L('مجموعتا الأكواد فارغتان تُحسبان متطابقتين بالتعريف.','Two empty code sets count as identical by definition.')],
+    [L('مسافة جنسن-شانون','Jensen-Shannon distance'), '√(½KL(P‖M) + ½KL(Q‖M)), M = (P+Q)/2', L('تقارن شكل توزيعين بعد تطبيعهما، من 0 إلى 1.','Compares two normalised distributions, from 0 to 1.')],
+    [L('كاي مربع','Chi-square'), 'χ² = Σ(O−E)²/E', L('لاختبار استقلال المستوى عن التقسيم، مع تحذير الخلايا الصغيرة.','Tests independence of level and split, with a warning about small cells.')],
+    [L('مؤشر هرشمان','Herfindahl index'), 'Σ share² (بالنسب المئوية)', L('يقيس تركّز المصادر، وارتفاعه يعني هيمنة قلة.','Measures source concentration; a high value means a few dominate.')]
+  ];
+  h += '<div class="card">' + tableOf([L('المقياس','Measure'), L('الصيغة','Formula'), L('ملاحظة','Note')], items.map(function(i){ return [i[0], i[1], i[2]]; })) + '</div>';
+  h += '<h3>' + L('الافتراضات المعلنة', 'Declared assumptions') + '</h3><div class="card"><ul style="margin:0;padding-inline-start:20px;font-size:13px">' +
+    [
+      L('الكلمة = ما يفصله فراغ. لا تجريد للسوابق ولا فصل للضمائر.', 'A word is whatever whitespace separates. No clitic splitting.'),
+      L('الجملة في المدونة = سطر واحد في حقل النص، وقد تحققنا من مطابقته لعمود Sentence_Count في كل المستندات.', 'A corpus sentence is one line in the text field; we verified it matches Sentence_Count in every document.'),
+      L('المستوى رقم ترتيبي متساوي المسافات عند حساب المتوسطات، وهذا تبسيط معلن.', 'The level is treated as an equally spaced ordinal when averaging, a declared simplification.'),
+      L('سرعة القراءة في المحاكاة الثالثة افتراض خارجي (150 كلمة/دقيقة افتراضيًا) وليست مقاسة.', 'Reading speed in the third simulation is an outside assumption (150 wpm default), not measured.'),
+      L('لا يوجد أي حقل بلد أو جغرافيا في المجموعتين، فلا تحليل قطري في هذا التطبيق.', 'Neither set has a country or geography field, so this app has no country breakdown.')
+    ].map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ul></div>';
+  h += '<h3>' + L('مشكلات البيانات التي وجدناها', 'Data problems we found') + '</h3><div class="warn"><ul style="margin:0;padding-inline-start:20px;font-size:13px">' +
+    [
+      L('حقل Word_Count لا يُعاد إنتاجه من النص في ' + pc(D.wc_mismatch_share) + ' من المستندات (وسيط النسبة ' + nf(D.wc_ratio_median) + ').', 'The Word_Count field cannot be reproduced from the text in ' + pc(D.wc_mismatch_share) + ' of documents (median ratio ' + nf(D.wc_ratio_median) + ').'),
+      L('عمود num_sentences الموصوف في بطاقة بارك-إكس غير موجود في labels.parquet.', 'The num_sentences column documented for BAREC-X is absent from labels.parquet.'),
+      L(nf(X.wrong_level_codes) + ' كودًا يحمل مستوى يخالف مستوى جملته، و' + nf(X.no_label_n) + ' جملة موسومة بلا أي سبب.', nf(X.wrong_level_codes) + ' codes carry a level that differs from their sentence, and ' + nf(X.no_label_n) + ' labelled sentences carry no reason.'),
+      L('خمسة مستويات (1، 2، 4، 5، 6) غائبة تمامًا من المدونة رغم وصف التقسيمات بالتوازن عبر المستويات.', 'Five levels (1, 2, 4, 5, 6) are entirely absent from the corpus although the splits are described as balanced across levels.'),
+      L('النسب الفعلية ' + nf(D.split_share.train) + '/' + nf(D.split_share.validation) + '/' + nf(D.split_share.test) + ' بدل 80/10/10 المعلنة.', 'Actual ratios ' + nf(D.split_share.train) + '/' + nf(D.split_share.validation) + '/' + nf(D.split_share.test) + ' instead of the declared 80/10/10.'),
+      L(nf(X.dup_rows) + ' صفًا مكررًا في بارك-إكس (' + pc(X.dup_rows_share) + ') بمستوى متسق، و' + nf(D.sources_single_split.length) + ' مصدرًا محصورًا في تقسيم واحد.', nf(X.dup_rows) + ' repeated rows in BAREC-X (' + pc(X.dup_rows_share) + ') with consistent levels, and ' + nf(D.sources_single_split.length) + ' sources confined to one split.'),
+      L('المؤلف غير متاح في ' + pc(D.author_hash_share) + ' من المستندات، والكتاب في ' + pc(D.book_hash_share) + '.', 'Author is unavailable in ' + pc(D.author_hash_share) + ' of documents and book in ' + pc(D.book_hash_share) + '.')
+    ].map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ul></div>';
+  h += '<h3>' + L('ما لم نستطع التحقق منه', 'What we could not verify') + '</h3><div class="card"><ul style="margin:0;padding-inline-start:20px;font-size:13px">' +
+    [
+      L('قاعدة اشتقاق مستوى المستند من أصعب جملة: متوافقة مع البيانات لكن غير مثبتة، لأن الجمل غير المشروحة قد تكون أصعب.', 'The rule deriving a document level from its hardest sentence: consistent with the data but unproven, since unlabelled sentences may be harder.'),
+      L('نسبة اتفاق المُعلِّمين 93.3% المذكورة في الورقة: تحتاج وسوم المُعلِّمين الفردية، وهي غير منشورة في هذين الملفين.', 'The 93.3% annotator agreement in the paper needs individual annotator labels, not published in these two files.'),
+      L('توزيع المستويات في بارك الكامل: بارك-إكس عينة اتفاق فقط، فلا يمثل المدونة كلها.', 'The level mix of full BAREC: BAREC-X is an agreement sample only and does not represent the whole corpus.')
+    ].map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ul></div>';
+  h += '<h3>' + L('التحقق', 'Verification') + '</h3><div class="card"><p style="font-size:13px;margin:0">' +
+    L('تحقق مستقل: سكربت منفصل لا يشارك هذا التطبيق أي سطر برمجي يعيد حساب ' + nf(VERIFY_N) + ' رقمًا من الملفات الخام ويقارنها بما يطبعه الصفحة في متصفح بلا واجهة. اختبار ذاتي: يمر على كل شاشة وأداة وتحليل بالعربية والإنجليزية ويسجل أي خطأ جافاسكربت. سجل النتائج في LOG.md داخل مجلد المشروع.',
+      'Independent check: a separate script sharing no code with this app recomputes ' + nf(VERIFY_N) + ' figures from the raw files and compares them with what the page prints in headless Chrome. Self-test: it visits every screen, control and analysis in Arabic and English and records any JavaScript error. Results are logged in LOG.md inside the project folder.') +
+    '</p></div>';
+  h += exp('method-exp', {
+    what: 'هذه الشاشة تشرح كيف حُسب كل شيء، وما افترضناه، وما فشلنا في التحقق منه.',
+    analogy: 'مثل ورقة طريقة في تقرير مخبري: بدونها تصدق الرقم، ومعها تستطيع تكراره.',
+    where: 'صيغ رياضية قياسية مطبقة على الملفات المنشورة، وسكربتات التحقق المرفقة في ملف المصدر.',
+    why: 'لأن الرقم الذي لا يمكن تكراره ليس دليلًا، والمشكلة التي لا تُذكر تصبح خطأً في المرة القادمة.'
+  }, {
+    what: 'This screen explains how everything was computed, what we assumed, and what we failed to verify.',
+    analogy: 'A methods page in a lab report: without it you trust the number; with it you can repeat it.',
+    where: 'Standard formulas applied to the published files, plus the verification scripts in the source zip.',
+    why: 'A number that cannot be reproduced is not evidence, and an unmentioned problem becomes an error next time.'
+  });
+  $('#s-method').innerHTML = h;
+}
+</script>
