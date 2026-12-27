@@ -1,5 +1,10 @@
 # مقياس الأنظمة على سلم بارك-إكس — BAREC-X and the 2026 corpus: a system benchmark by readability level
 
+![لقطة من البرنامج / Screenshot](screenshots/en-overview.png)
+
+**أسئلة يجيبها:** أي نظام أقرب للحكم البشري؟ وأين يخطئ الجميع؟
+**Questions it answers:** Which system comes closest to human judgement, and where do all of them miss?
+
 ## العربية
 
 هذا المشروع تطبيق تحليلي يعمل بلا إنترنت، يقيس **دقة ثلاثة أنظمة** في شرح صعوبة الجملة العربية على **سلم بارك ذي التسعة عشر مستوى**، ثم يقارن المجموعتين النصيتين اللتين تأتي منهما البيانات.
